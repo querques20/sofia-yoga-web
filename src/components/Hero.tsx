@@ -183,7 +183,7 @@ export function Hero({ t }: { t: TextosHero }) {
     <section ref={raiz} id="inicio" data-hero className="relative min-h-svh overflow-clip" style={UNIDAD}>
       <div data-hero-copy className="hero-texto text-center">
         {/* el espacio después de cada línea es para quien lee el HTML sin estilos: las líneas son bloques */}
-        <h1 className="hero-titulo titre entra">
+        <h1 className="hero-titulo titre entra text-verde-vivo">
           {t.lineas.map((linea) => (
             <span key={linea} className="hero-linea">
               <span>{linea}</span>{" "}
