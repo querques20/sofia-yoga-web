@@ -15,6 +15,7 @@ import { Sources } from "@/components/pagina/Sources";
 import { SurCettePage } from "@/components/pagina/SurCettePage";
 import { Souligne } from "@/components/pagina/Souligne";
 import { AvantDeVenir, type TextosAvantDeVenir } from "@/components/prenatal/AvantDeVenir";
+import { TrimesterScene, type TextosTrimesterScene } from "@/components/programme/TrimesterScene";
 import { enlaceWhatsApp, MENSAJES } from "@/lib/contacto";
 import { idiomaActual } from "@/lib/idioma-actual";
 import { rutaEn, type Idioma } from "@/lib/idiomas";
@@ -150,39 +151,42 @@ const fr = {
     cierre: "Arrête la séance et appelle ta sage-femme ou ta gynécologue. Une douleur dans la poitrine est une urgence : appelle le 144.",
     fuente: "HAS, 2022 ; ACOG, 2020",
   },
-  // qué suele cambiar en cada trimestre y cómo se adapta la práctica, según las recomendaciones
-  trimestres: {
-    titulo: "Trimestre par trimestre",
-    intro: "Chaque grossesse est différente. Voici ce qui change souvent, et comment la pratique s’adapte selon les recommandations.",
-    etiquetas: [
-      <Fragment key="t1">
-        1<sup className="sufijo">er</sup> trimestre
-      </Fragment>,
-      <Fragment key="t2">
-        2<sup className="sufijo">e</sup> trimestre
-      </Fragment>,
-      <Fragment key="t3">
-        3<sup className="sufijo">e</sup> trimestre
-      </Fragment>,
+  // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
+  // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
+  escena: {
+    titulo: ["Ton corps, trimestre par", "trimestre"],
+    intro: [
+      "Chaque grossesse est différente. Voici ce qui change souvent, et comment la pratique s’adapte.",
+      "Toujours avec l’accord de ta sage-femme ou de ta gynécologue.",
     ],
-    reperes: [
+    trimestre: "trimestre",
+    cuerpo: "Ton corps",
+    practica: "La pratique",
+    trimestres: [
       {
-        texto:
-          "Les nausées et la grande fatigue sont fréquentes : les jours difficiles, une pratique douce suffit. Si tu faisais déjà du yoga, tu peux continuer. Et on évite la chaleur : pas de yoga chaud.",
-        fuente: "INSPQ ; OMS, 2020 ; ACOG",
+        n: "1",
+        sufijo: "er",
+        mois: "Mois 1 à 3",
+        cuerpo: "Les nausées et la grande fatigue sont fréquentes.",
+        practica: "Les jours difficiles, une pratique douce suffit. Et on évite la chaleur : pas de yoga chaud.",
       },
       {
-        texto:
-          "Le ventre s’arrondit et déplace le centre de gravité vers l’avant : l’équilibre change. Les ligaments deviennent souvent plus souples, alors on ne force pas les étirements. Et on évite les exercices allongée sur le dos, comme le conseille l’OMS après le premier trimestre.",
-        fuente: "HAS, 2019 ; OMS, 2020",
+        n: "2",
+        sufijo: "e",
+        mois: "Mois 4 à 6",
+        cuerpo: "Le ventre s’arrondit et déplace le centre de gravité vers l’avant. Les ligaments deviennent souvent plus souples.",
+        practica: "L’équilibre change : on ne force pas les étirements et on évite les exercices allongée sur le dos.",
       },
       {
-        texto:
-          "Le ventre prend de la place : on adapte les postures et on garde des appuis stables. On continue à respirer pendant l’effort, sans bloquer son souffle, et on écoute la fatigue.",
-        fuente: "HAS, 2019 et 2022",
+        n: "3",
+        sufijo: "e",
+        mois: "Mois 7 à 9",
+        cuerpo: "Le ventre prend de la place.",
+        practica: "On adapte les postures, on garde des appuis stables et on continue à respirer pendant l’effort.",
       },
     ],
-  },
+    trimestresAria: "Les trois trimestres",
+  } satisfies TextosTrimesterScene,
   // lo que sabemos del curso; lo demás lo tiene que confirmar Sofía
   infos: {
     datos: [
@@ -355,37 +359,41 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       cierre: "Stop the session and call your midwife or gynaecologist. Chest pain is an emergency: call 144.",
       fuente: "HAS, 2022; ACOG, 2020",
     },
-    trimestres: {
-      titulo: "Trimester by trimester",
-      intro: "Every pregnancy is different. Here is what often changes, and how the practice adapts according to the recommendations.",
-      etiquetas: [
-        <Fragment key="t1">
-          1<sup className="sufijo">st</sup> trimester
-        </Fragment>,
-        <Fragment key="t2">
-          2<sup className="sufijo">nd</sup> trimester
-        </Fragment>,
-        <Fragment key="t3">
-          3<sup className="sufijo">rd</sup> trimester
-        </Fragment>,
+    // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
+    // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
+    escena: {
+      titulo: ["Your body, trimester by", "trimester"],
+      intro: [
+        "Every pregnancy is different. Here is what often changes, and how the practice adapts.",
+        "Always with the go-ahead of your midwife or gynaecologist.",
       ],
-      reperes: [
+      trimestre: "trimester",
+      cuerpo: "Your body",
+      practica: "The practice",
+      trimestres: [
         {
-          texto:
-            "Nausea and heavy tiredness are common: on difficult days, a gentle practice is enough. If you were already doing yoga, you can carry on. And we avoid heat: no hot yoga.",
-          fuente: "INSPQ; WHO, 2020; ACOG",
+          n: "1",
+          sufijo: "st",
+          mois: "Months 1 to 3",
+          cuerpo: "Nausea and heavy tiredness are common.",
+          practica: "On difficult days, a gentle practice is enough. And we avoid heat: no hot yoga.",
         },
         {
-          texto:
-            "Your belly rounds out and shifts your centre of gravity forwards: your balance changes. Ligaments often become more supple, so we don’t force the stretches. And we avoid exercises lying on your back, as the WHO advises after the first trimester.",
-          fuente: "HAS, 2019; WHO, 2020",
+          n: "2",
+          sufijo: "nd",
+          mois: "Months 4 to 6",
+          cuerpo: "Your belly rounds out and shifts your centre of gravity forwards. Ligaments often become more supple.",
+          practica: "Your balance changes: we don’t force the stretches and we avoid exercises lying on your back.",
         },
         {
-          texto:
-            "Your belly takes up more room: we adapt the postures and keep stable support points. We keep breathing through the effort, without holding our breath, and we listen to fatigue.",
-          fuente: "HAS, 2019 and 2022",
+          n: "3",
+          sufijo: "rd",
+          mois: "Months 7 to 9",
+          cuerpo: "Your belly takes up more room.",
+          practica: "We adapt the postures, keep stable support points and keep breathing through the effort.",
         },
       ],
+      trimestresAria: "The three trimesters",
     },
     infos: {
       datos: [
@@ -555,37 +563,41 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       cierre: "Detén la sesión y llama a tu matrona o a tu ginecóloga. Un dolor en el pecho es una urgencia: llama al 144.",
       fuente: "HAS, 2022; ACOG, 2020",
     },
-    trimestres: {
-      titulo: "Trimestre a trimestre",
-      intro: "Cada embarazo es diferente. Esto es lo que suele cambiar, y cómo se adapta la práctica según las recomendaciones.",
-      etiquetas: [
-        <Fragment key="t1">
-          1.<sup className="sufijo">er</sup> trimestre
-        </Fragment>,
-        <Fragment key="t2">
-          2.<sup className="sufijo">º</sup> trimestre
-        </Fragment>,
-        <Fragment key="t3">
-          3.<sup className="sufijo">er</sup> trimestre
-        </Fragment>,
+    // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
+    // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
+    escena: {
+      titulo: ["Tu cuerpo, trimestre a", "trimestre"],
+      intro: [
+        "Cada embarazo es diferente. Esto es lo que suele cambiar, y cómo se adapta la práctica.",
+        "Siempre con el visto bueno de tu matrona o de tu ginecóloga.",
       ],
-      reperes: [
+      trimestre: "trimestre",
+      cuerpo: "Tu cuerpo",
+      practica: "La práctica",
+      trimestres: [
         {
-          texto:
-            "Las náuseas y el mucho cansancio son frecuentes: los días difíciles, basta con una práctica suave. Si ya hacías yoga, puedes continuar. Y se evita el calor: nada de yoga caliente.",
-          fuente: "INSPQ; OMS, 2020; ACOG",
+          n: "1",
+          sufijo: "er",
+          mois: "Meses 1 a 3",
+          cuerpo: "Las náuseas y el mucho cansancio son frecuentes.",
+          practica: "Los días difíciles, basta con una práctica suave. Y se evita el calor: nada de yoga caliente.",
         },
         {
-          texto:
-            "El vientre se redondea y desplaza el centro de gravedad hacia adelante: el equilibrio cambia. Los ligamentos suelen volverse más flexibles, así que no se fuerzan los estiramientos. Y se evitan los ejercicios acostada boca arriba, como aconseja la OMS después del primer trimestre.",
-          fuente: "HAS, 2019; OMS, 2020",
+          n: "2",
+          sufijo: "º",
+          mois: "Meses 4 a 6",
+          cuerpo: "El vientre se redondea y desplaza el centro de gravedad hacia adelante. Los ligamentos suelen volverse más flexibles.",
+          practica: "El equilibrio cambia: no se fuerzan los estiramientos y se evitan los ejercicios acostada boca arriba.",
         },
         {
-          texto:
-            "El vientre ocupa más espacio: se adaptan las posturas y se mantienen apoyos estables. Se sigue respirando durante el esfuerzo, sin bloquear la respiración, y se escucha el cansancio.",
-          fuente: "HAS, 2019 y 2022",
+          n: "3",
+          sufijo: "er",
+          mois: "Meses 7 a 9",
+          cuerpo: "El vientre ocupa más espacio.",
+          practica: "Se adaptan las posturas, se mantienen apoyos estables y se sigue respirando durante el esfuerzo.",
         },
       ],
+      trimestresAria: "Los tres trimestres",
     },
     infos: {
       datos: [
@@ -702,12 +714,10 @@ export default async function YogaPrenatal() {
         cierre={t.signaux.cierre}
         fuente={t.signaux.fuente}
       />
-      <Reperes
-        id="trimestres"
-        titulo={t.trimestres.titulo}
-        intro={<p>{t.trimestres.intro}</p>}
-        reperes={t.trimestres.reperes.map((repere, i) => ({ id: `t${i + 1}`, clave: t.trimestres.etiquetas[i], ...repere }))}
-      />
+      {/* the scene's card is a band of its own, with the page around it: the air under it is the next section's */}
+      <div className="pb-[clamp(5rem,12vw,8rem)]">
+        <TrimesterScene id="trimestres" t={t.escena} />
+      </div>
       <InfosPratiques id="infos" datos={t.infos.datos} nota={t.infos.nota}>
         <PedirInfos mensaje={MENSAJES[idioma].prenatal} texto={t.infos.pedir} />
       </InfosPratiques>

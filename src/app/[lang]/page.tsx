@@ -3,10 +3,10 @@ import { Bande, type TextosBande } from "@/components/Bande";
 import { Hero, type TextosHero } from "@/components/Hero";
 import { Closing, type TextosClosing } from "@/components/home/Closing";
 import { Invitation, type TextosInvitation } from "@/components/home/Invitation";
+import { PracticesScene, type TextosPractices } from "@/components/home/PracticesScene";
 import { PreviewClass, type TextosPreviewClass } from "@/components/home/PreviewClass";
 import type { TextosTestimonials } from "@/components/home/Testimonials";
 import { WhereToStart, type TextosWhereToStart } from "@/components/home/WhereToStart";
-import { Programme, type TextosProgramme } from "@/components/Programme";
 import { DatosEstructurados } from "@/components/pagina/DatosEstructurados";
 import { persona, negocio } from "@/lib/datos-estructurados";
 import { idiomaActual } from "@/lib/idioma-actual";
@@ -49,45 +49,33 @@ const fr = {
     texto: "Pour une question sur les cours, écris-moi par WhatsApp, par e-mail ou sur Instagram.",
     momentos: "Moments de cours",
   } satisfies TextosClosing,
-  // what often changes in the body in each trimester and how the practice adapts: the prenatal page's lines,
-  // shortened. Their sources are on the prenatal page, which the scene links to: the owner asked for no list at
-  // the Home's foot (2026-11-24). The online programme left the Home until Sofia validates it
-  programme: {
-    titulo: ["Ton corps, trimestre par", "trimestre"],
-    intro: [
-      "Chaque grossesse est différente. Voici ce qui change souvent, et comment la pratique s’adapte selon les recommandations.",
-      "Toujours avec l’accord de ta sage-femme ou de ta gynécologue.",
-    ],
-    masInfo: "Tout sur le yoga prénatal",
-    trimestre: "trimestre",
-    cuerpo: "Ton corps",
-    practica: "La pratique",
-    trimestres: [
+  // her three practices, one after the other. Each line is its own page's opening sentence; the title, the intro
+  // and the small lines («Pendant la grossesse»…) are ours and provisional until Sofia sends her texts
+  pratiques: {
+    titulo: ["Un yoga pour chaque", "moment"],
+    intro: "Pendant la grossesse, après la naissance et tous les jours : trois pratiques, à ton rythme.",
+    practicasAria: "Les trois pratiques",
+    practicas: [
       {
-        n: "1",
-        sufijo: "er",
-        mois: "Mois 1 à 3",
-        cuerpo: "Les nausées et la grande fatigue sont fréquentes.",
-        practica: "Les jours difficiles, une pratique douce suffit. Et on évite la chaleur : pas de yoga chaud.",
+        nombre: "Yoga prénatal",
+        para: "Pendant la grossesse",
+        texto: "Un cours pensé pour toi si tu es enceinte et que tu souhaites continuer à bouger consciemment pendant ta grossesse.",
+        ver: "Voir le yoga prénatal",
       },
       {
-        n: "2",
-        sufijo: "e",
-        mois: "Mois 4 à 6",
-        cuerpo: "Le ventre s’arrondit et déplace le centre de gravité vers l’avant. Les ligaments deviennent souvent plus souples.",
-        practica: "L’équilibre change : on ne force pas les étirements et on évite les exercices allongée sur le dos.",
+        nombre: "Post-partum",
+        para: "Après la naissance",
+        texto: "Pour reprendre le mouvement après l’accouchement, de l’intensité la plus douce à la plus exigeante.",
+        ver: "Voir le yoga post-partum",
       },
       {
-        n: "3",
-        sufijo: "e",
-        mois: "Mois 7 à 9",
-        cuerpo: "Le ventre prend de la place.",
-        practica: "On adapte les postures, on garde des appuis stables et on continue à respirer pendant l’effort.",
+        nombre: "Yoga dynamique",
+        para: "Pour toutes et tous",
+        texto: "Vinyasa et yoga flow, en groupe, en privé ou au parc. Nul besoin d’être fort.e ou souple, viens comme tu es :)",
+        ver: "Voir les cours",
       },
     ],
-    trimestresAria: "Les trois trimestres",
-    porque: "Bouger pendant la grossesse peut aider à réduire le risque de complications fréquentes, comme l’hypertension ou le diabète gestationnel.",
-  } satisfies TextosProgramme,
+  } satisfies TextosPractices,
   // what she offers, by who is reading: the three ways to take a class are one row, not three doors
   ou: {
     titulo: "Par où commencer ?",
@@ -159,44 +147,32 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       texto: "Got a question about the classes? Write to me on WhatsApp, by email or on Instagram.",
       momentos: "Moments from class",
     },
-    // what often changes in the body in each trimester and how the practice adapts: the prenatal page's lines,
-    // shortened. Their sources are on the prenatal page, which the scene links to: the owner asked for no list at
-    // the Home's foot (2026-11-24). The online programme left the Home until Sofia validates it
-    programme: {
-      titulo: ["Your body, trimester by", "trimester"],
-      intro: [
-        "Every pregnancy is different. Here is what often changes, and how the practice adapts according to the recommendations.",
-        "Always with the go-ahead of your midwife or gynaecologist.",
-      ],
-      masInfo: "All about prenatal yoga",
-      trimestre: "trimester",
-      cuerpo: "Your body",
-      practica: "The practice",
-      trimestres: [
+    // her three practices, one after the other. Each line is its own page's opening sentence; the title, the intro
+    // and the small lines («Pendant la grossesse»…) are ours and provisional until Sofia sends her texts
+    pratiques: {
+      titulo: ["A yoga for every", "moment"],
+      intro: "During pregnancy, after birth and every day: three practices, at your own pace.",
+      practicasAria: "The three practices",
+      practicas: [
         {
-          n: "1",
-          sufijo: "st",
-          mois: "Months 1 to 3",
-          cuerpo: "Nausea and heavy tiredness are common.",
-          practica: "On difficult days, a gentle practice is enough. And we avoid heat: no hot yoga.",
+          nombre: "Prenatal yoga",
+          para: "During pregnancy",
+          texto: "A class designed for you if you’re pregnant and want to keep moving mindfully throughout your pregnancy.",
+          ver: "See prenatal yoga",
         },
         {
-          n: "2",
-          sufijo: "nd",
-          mois: "Months 4 to 6",
-          cuerpo: "Your belly rounds out and shifts your centre of gravity forwards. Ligaments often become more supple.",
-          practica: "Your balance changes: we don’t force the stretches and we avoid exercises lying on your back.",
+          nombre: "Postnatal",
+          para: "After birth",
+          texto: "To get moving again after giving birth, from the gentlest intensity to the most demanding.",
+          ver: "See postnatal yoga",
         },
         {
-          n: "3",
-          sufijo: "rd",
-          mois: "Months 7 to 9",
-          cuerpo: "Your belly takes up more room.",
-          practica: "We adapt the postures, keep stable support points and keep breathing through the effort.",
+          nombre: "Dynamic yoga",
+          para: "For everyone",
+          texto: "Vinyasa and yoga flow, in a group, one-to-one or in the park. No need to be strong or flexible, come as you are :)",
+          ver: "See the classes",
         },
       ],
-      trimestresAria: "The three trimesters",
-      porque: "Moving during pregnancy can help lower the risk of common complications, such as high blood pressure or gestational diabetes.",
     },
     ou: {
       titulo: "Where to start?",
@@ -262,44 +238,32 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       texto: "Si tienes una pregunta sobre las clases, escríbeme por WhatsApp, por e-mail o por Instagram.",
       momentos: "Momentos de clase",
     },
-    // what often changes in the body in each trimester and how the practice adapts: the prenatal page's lines,
-    // shortened. Their sources are on the prenatal page, which the scene links to: the owner asked for no list at
-    // the Home's foot (2026-11-24). The online programme left the Home until Sofia validates it
-    programme: {
-      titulo: ["Tu cuerpo, trimestre a", "trimestre"],
-      intro: [
-        "Cada embarazo es diferente. Esto es lo que suele cambiar, y cómo se adapta la práctica según las recomendaciones.",
-        "Siempre con el visto bueno de tu matrona o de tu ginecóloga.",
-      ],
-      masInfo: "Todo sobre el yoga prenatal",
-      trimestre: "trimestre",
-      cuerpo: "Tu cuerpo",
-      practica: "La práctica",
-      trimestres: [
+    // her three practices, one after the other. Each line is its own page's opening sentence; the title, the intro
+    // and the small lines («Pendant la grossesse»…) are ours and provisional until Sofia sends her texts
+    pratiques: {
+      titulo: ["Un yoga para cada", "momento"],
+      intro: "Durante el embarazo, después del parto y todos los días: tres prácticas, a tu ritmo.",
+      practicasAria: "Las tres prácticas",
+      practicas: [
         {
-          n: "1",
-          sufijo: "er",
-          mois: "Meses 1 a 3",
-          cuerpo: "Las náuseas y el mucho cansancio son frecuentes.",
-          practica: "Los días difíciles, basta con una práctica suave. Y se evita el calor: nada de yoga caliente.",
+          nombre: "Yoga prenatal",
+          para: "Durante el embarazo",
+          texto: "Una clase pensada para ti si estás embarazada y quieres seguir moviéndote de forma consciente durante tu embarazo.",
+          ver: "Ver el yoga prenatal",
         },
         {
-          n: "2",
-          sufijo: "º",
-          mois: "Meses 4 a 6",
-          cuerpo: "El vientre se redondea y desplaza el centro de gravedad hacia adelante. Los ligamentos suelen volverse más flexibles.",
-          practica: "El equilibrio cambia: no se fuerzan los estiramientos y se evitan los ejercicios acostada boca arriba.",
+          nombre: "Posparto",
+          para: "Después del parto",
+          texto: "Para volver a moverte después del parto, de la intensidad más suave a la más exigente.",
+          ver: "Ver el yoga posparto",
         },
         {
-          n: "3",
-          sufijo: "er",
-          mois: "Meses 7 a 9",
-          cuerpo: "El vientre ocupa más espacio.",
-          practica: "Se adaptan las posturas, se mantienen apoyos estables y se sigue respirando durante el esfuerzo.",
+          nombre: "Yoga dinámico",
+          para: "Para todas y todos",
+          texto: "Vinyasa y yoga flow, en grupo, en privado o en el parque. No hace falta ser fuerte ni flexible, ven tal como eres :)",
+          ver: "Ver las clases",
         },
       ],
-      trimestresAria: "Los tres trimestres",
-      porque: "Moverse durante el embarazo puede ayudar a reducir el riesgo de complicaciones frecuentes, como la hipertensión o la diabetes gestacional.",
     },
     ou: {
       titulo: "¿Por dónde empezar?",
@@ -347,11 +311,11 @@ export default async function Accueil() {
   return (
     <main>
       <DatosEstructurados datos={[persona(idioma), negocio(idioma)]} />
-      {/* on a computer the cover waits here while the programme's panel rises over it (globals.css) */}
+      {/* on a computer the cover waits here while the practices' card rises over it (globals.css) */}
       <div className="hero-stage">
         <Hero t={t.hero} />
       </div>
-      <Programme t={t.programme} />
+      <PracticesScene t={t.pratiques} />
       <WhereToStart t={t.ou} />
       <Invitation t={t.invitation} />
       {/* one scene: the look at a class waits in place while the band rises over it (globals.css) */}
