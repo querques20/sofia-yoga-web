@@ -7,7 +7,7 @@ The decisions a change made about how the site looks and where a piece goes, one
 
 ### Home
 
-- 2026-12-01 — [provisional] Order: hero, her three practices, where to start, invitation, a look at a class, closing band (testimonials, class photos, «Écris-moi»), word strip. (held by owner)
+- 2026-12-02 — [provisional] Order: hero, the body by trimester, where to start, invitation, a look at a class, closing band (testimonials, class photos, «Écris-moi»), word strip. (held by owner)
 - 2026-11-16 — [provisional] «Par où commencer ?» is text rows and no pictures: the photos are the hero's. Its links are the outlined pill, 3rem tall. (held by owner)
 - 2026-11-17 — [provisional] A coloured band arrives as a shape that swells into it with the scroll (`programme/arrival.ts`): programme, invitation, closing. (held by owner)
 - 2026-11-24 — «Par où commencer ?» comes in by an animation with its own time (title, then rows, each row's line drawing from the left), started by the scroll and not driven by it (`WhereToStartScene`). (held by owner)
@@ -17,7 +17,7 @@ The decisions a change made about how the site looks and where a piece goes, one
 - 2026-11-17 — [provisional] The closing is a sage band (`salvia`), the invitation the light one (`salvia-clara`), the programme the dark one. (held by owner)
 - 2026-11-16 — [provisional] Group, private and park show as three links on the classes row, never as three items of their own. (held by owner)
 - 2026-11-16 — [provisional] The programme's one action is a link inside its intro sentence, not a button: the card has no room for a row. (held by owner)
-- 2026-12-01 — The dark card after the cover tells her three practices (prenatal, post-partum, dynamic yoga), each with its drawing and the way to its page: the trimester scene made the site look prenatal-only (Sofia's word). That scene, with the pregnant woman, is on the prenatal page in place of its trimester list. Both are one component (`scene/ThreeSteps.tsx`). The practices' title, intro and small lines, and the trimester lines, are ours and provisional until Sofia sends her texts. (held by owner)
+- 2026-12-02 — The dark card after the cover is «Ton corps, trimestre par trimestre» again: for each trimester, what often changes in the body and how the practice adapts, then why moving is good; its link goes to the prenatal page, which shows the same scene in place of its trimester list. A card telling her three practices (`PracticesScene`, built 2026-12-01 because the trimester card made the site look prenatal-only, Sofia's word) is kept in the code and not shown: what the second section becomes is the owner's decision, still open. (held by owner)
 - 2026-12-01 — [provisional] The Home's opening title is a clearer green (`verde-vivo`, #3f7350): the dark green read as grey (Sofia's word). Every word of the strip above the footer is filled, one in two in that green: the hollow ones showed the typeface's inner lines. Sofia has not seen either yet. (held by owner)
 - 2026-11-16 — [provisional] Content Sofia has not given yet shows as a sand box with the flower and the «à confirmer» pill, never sample content. (held by owner)
 - 2026-11-24 — The one exception, asked by the owner: the home's testimonials show eight sample cards written by us, each marked «Exemple» and naming no one; the line with the «à confirmer» pill above them was removed at the owner's word. Not to be published as they are. (held by owner)

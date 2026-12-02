@@ -65,4 +65,5 @@ along with whatever fixes the new version asks for.
 
 - Never invent what Sofia has not confirmed (places, schedules, prices): use the «à confirmer» pill.
 - Texts go through a native speaker before publishing.
-- Health information carries its sources at the foot of the page.
+- No sources and no appeals to an authority («as the WHO says») on the site: Sofia's decision (2026-12-01). A health
+  claim that would need a source is cut, not sourced.

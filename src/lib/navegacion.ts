@@ -21,7 +21,7 @@ export const PAGINAS: Pagina[] = [
   { href: "/yoga-prenatal-geneve", texto: { fr: "Yoga prénatal", en: "Prenatal yoga", es: "Yoga prenatal" } },
   { href: "/yoga-post-partum-geneve", texto: { fr: "Post-partum", en: "Postnatal", es: "Posparto" } },
   { href: "/cours-de-yoga-geneve", texto: { fr: "Cours", en: "Classes", es: "Clases" }, submenu: CLASES },
-  { href: "/ateliers-evenements", texto: { fr: "Ateliers", en: "Workshops", es: "Talleres" } },
+  { href: "/ateliers-evenements", texto: { fr: "Événements", en: "Events", es: "Eventos" } },
   { href: "/a-propos", texto: { fr: "À propos", en: "About", es: "Sobre mí" } },
 ];
 

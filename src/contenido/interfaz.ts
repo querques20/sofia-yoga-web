@@ -40,12 +40,6 @@ const fr = {
   sinRespuesta: "Tu ne trouves pas ta réponse\u00a0?",
   escribime: "Écris-moi",
   enEstaPagina: "Sur cette page",
-  fuentes: "Sources",
-  // delante de la fuente corta de un dato, en las páginas de salud
-  fuente: "Source\u00a0:",
-  // el recordatorio de siempre en las páginas de embarazo y posparto
-  avisoSalud:
-    "Ces informations sont générales. Elles ne remplacent pas l’avis de ta sage-femme, de ta gynécologue ou de ta physio, qui connaissent ta situation.",
   escribirWhatsApp: "Écrire sur WhatsApp",
   porMail: "ou par e-mail",
   preguntarWhatsApp: "Demander sur WhatsApp",
@@ -88,10 +82,6 @@ const en: Interfaz = {
   sinRespuesta: "Can’t find your answer?",
   escribime: "Write to me",
   enEstaPagina: "On this page",
-  fuentes: "Sources",
-  fuente: "Source:",
-  avisoSalud:
-    "This is general information. It doesn’t replace the advice of your midwife, gynaecologist or physio, who know your situation.",
   escribirWhatsApp: "Message me on WhatsApp",
   porMail: "or by email",
   preguntarWhatsApp: "Ask on WhatsApp",
@@ -131,10 +121,6 @@ const es: Interfaz = {
   sinRespuesta: "¿No encuentras tu respuesta?",
   escribime: "Escríbeme",
   enEstaPagina: "En esta página",
-  fuentes: "Fuentes",
-  fuente: "Fuente:",
-  avisoSalud:
-    "Esta información es general. No reemplaza la opinión de tu matrona, tu ginecóloga o tu fisioterapeuta, que conocen tu situación.",
   escribirWhatsApp: "Escribir por WhatsApp",
   porMail: "o por e-mail",
   preguntarWhatsApp: "Preguntar por WhatsApp",

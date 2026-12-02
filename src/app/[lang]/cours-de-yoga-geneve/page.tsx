@@ -12,7 +12,6 @@ import { PedirInfos } from "@/components/pagina/PedirInfos";
 import { SurCettePage } from "@/components/pagina/SurCettePage";
 import { Questions } from "@/components/pagina/Questions";
 import { Reperes } from "@/components/pagina/Reperes";
-import { Sources } from "@/components/pagina/Sources";
 import { enlaceWhatsApp, MENSAJES } from "@/lib/contacto";
 import { idiomaActual } from "@/lib/idioma-actual";
 import type { Idioma } from "@/lib/idiomas";
@@ -62,28 +61,23 @@ const fr = {
     {
       clave: "Le stress",
       texto: "Le yoga peut aider à réduire le stress, à mieux dormir et à prendre soin de sa santé mentale, selon l’institut de santé américain NCCIH.",
-      fuente: "NCCIH, 2023",
     },
     {
       clave: "Le dos",
       texto:
         "Pour le mal au bas du dos chronique (sans cause précise), le yoga fait probablement mieux que pas d’exercice du tout, mais l’effet reste modeste, et proche de celui d’autres exercices pour le dos.",
-      fuente: "Cochrane, 2022",
     },
     {
       clave: "L’équilibre",
       texto: "Des études montrent des progrès d’équilibre et, chez les personnes âgées, de souplesse et de force des jambes.",
-      fuente: "NCCIH, 2023 ; Sivaramakrishnan et al., 2019",
     },
     {
       clave: "La force",
       texto: "Le yoga compte parmi les activités qui renforcent les muscles, à pratiquer au moins deux jours par semaine selon le NHS.",
-      fuente: "NHS",
     },
     {
       clave: "La sécurité",
       texto: "Les blessures graves sont rares. Comme toujours, on écoute son corps, et tu me dis si tu as mal ou si tu es enceinte.",
-      fuente: "NCCIH, 2023",
     },
   ],
   datosTitulo: "Où et quand",
@@ -100,15 +94,6 @@ const fr = {
   ],
   nota: "Les cours ne sont pas remboursés par l’assurance complémentaire.",
   pedirInfos: "Les lieux et les horaires arrivent bientôt. En attendant, écris-moi : je te dis où et quand ont lieu les prochains cours.",
-  fuentes: [
-    { texto: "NCCIH, Yoga: Effectiveness and Safety, 2023", href: "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety" },
-    { texto: "Cochrane, le yoga pour la lombalgie chronique non spécifique, 2022 (résumé en français)", href: "https://www.cochrane.org/fr/evidence/CD010671_yoga-chronic-non-specific-low-back-pain" },
-    { texto: "Sivaramakrishnan et al., International Journal of Behavioral Nutrition and Physical Activity, 2019", href: "https://doi.org/10.1186/s12966-019-0789-2" },
-    { texto: "NHS, Physical activity guidelines for adults aged 19 to 64", href: "https://www.nhs.uk/live-well/exercise/exercise-guidelines/physical-activity-guidelines-for-adults-aged-19-to-64/" },
-    { texto: "OFSP, médecines complémentaires", href: "https://www.bag.admin.ch/fr/medecines-complementaires-pratiquees-par-des-medecins" },
-    { texto: "Yoga Suisse, contributions des assurances aux cours de yoga", href: "https://www.yoga.ch/fr/cours-de-yoga/contributions-en-matiere-de-prevention-sante-pour-les-cours-de-yoga" },
-  ],
-  aviso: "Ces informations sont générales. Elles ne remplacent pas l’avis de ton médecin.",
   flux: {
     titulo: "Ce que j’enseigne",
     // sus palabras de los audios del 30/9, pasadas al francés: las tiene que revisar ella
@@ -176,28 +161,23 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       {
         clave: "Stress",
         texto: "Yoga can help reduce stress, sleep better and look after your mental health, according to the US health institute NCCIH.",
-        fuente: "NCCIH, 2023",
       },
       {
         clave: "Your back",
         texto:
           "For chronic low back pain (with no specific cause), yoga probably does better than no exercise at all, but the effect remains modest, and close to that of other back exercises.",
-        fuente: "Cochrane, 2022",
       },
       {
         clave: "Balance",
         texto: "Studies show improvements in balance and, in older people, in flexibility and leg strength.",
-        fuente: "NCCIH, 2023; Sivaramakrishnan et al., 2019",
       },
       {
         clave: "Strength",
         texto: "Yoga is one of the activities that strengthen muscles, to be done at least two days a week according to the NHS.",
-        fuente: "NHS",
       },
       {
         clave: "Safety",
         texto: "Serious injuries are rare. As always, we listen to our bodies, and you tell me if something hurts or if you’re pregnant.",
-        fuente: "NCCIH, 2023",
       },
     ],
     datosTitulo: "Where and when",
@@ -214,15 +194,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     ],
     nota: "The classes aren’t reimbursed by supplementary health insurance.",
     pedirInfos: "Locations and times are coming soon. In the meantime, write to me: I’ll tell you where and when the next classes are.",
-    fuentes: [
-      { texto: "NCCIH, Yoga: Effectiveness and Safety, 2023", href: "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety" },
-      { texto: "Cochrane, Yoga for chronic non-specific low back pain, 2022", href: "https://www.cochrane.org/evidence/CD010671_yoga-chronic-non-specific-low-back-pain" },
-      { texto: "Sivaramakrishnan et al., International Journal of Behavioral Nutrition and Physical Activity, 2019", href: "https://doi.org/10.1186/s12966-019-0789-2" },
-      { texto: "NHS, Physical activity guidelines for adults aged 19 to 64", href: "https://www.nhs.uk/live-well/exercise/exercise-guidelines/physical-activity-guidelines-for-adults-aged-19-to-64/" },
-      { texto: "FOPH, complementary medicine (in French)", href: "https://www.bag.admin.ch/fr/medecines-complementaires-pratiquees-par-des-medecins" },
-      { texto: "Yoga Suisse, insurance contributions towards yoga classes (in French)", href: "https://www.yoga.ch/fr/cours-de-yoga/contributions-en-matiere-de-prevention-sante-pour-les-cours-de-yoga" },
-    ],
-    aviso: "This is general information. It doesn’t replace your doctor’s advice.",
     flux: {
       titulo: "What I teach",
       principal: "A dynamic, different and joyful practice, to focus on your body and above all move with awareness.",
@@ -285,28 +256,23 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       {
         clave: "El estrés",
         texto: "El yoga puede ayudar a reducir el estrés, a dormir mejor y a cuidar la salud mental, según el instituto de salud estadounidense NCCIH.",
-        fuente: "NCCIH, 2023",
       },
       {
         clave: "La espalda",
         texto:
           "Para el dolor lumbar crónico (sin una causa concreta), el yoga probablemente funciona mejor que no hacer ningún ejercicio, pero el efecto sigue siendo modesto y parecido al de otros ejercicios para la espalda.",
-        fuente: "Cochrane, 2022",
       },
       {
         clave: "El equilibrio",
         texto: "Hay estudios que muestran mejoras del equilibrio y, en personas mayores, de la flexibilidad y la fuerza de las piernas.",
-        fuente: "NCCIH, 2023; Sivaramakrishnan et al., 2019",
       },
       {
         clave: "La fuerza",
         texto: "El yoga es una de las actividades que fortalecen los músculos, que según el NHS conviene practicar al menos dos días por semana.",
-        fuente: "NHS",
       },
       {
         clave: "La seguridad",
         texto: "Las lesiones graves son raras. Como siempre, se escucha al cuerpo, y tú me dices si tienes dolor o si estás embarazada.",
-        fuente: "NCCIH, 2023",
       },
     ],
     datosTitulo: "Dónde y cuándo",
@@ -323,15 +289,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     ],
     nota: "El seguro complementario no reembolsa las clases.",
     pedirInfos: "Los lugares y los horarios llegarán pronto. Mientras tanto, escríbeme: te digo dónde y cuándo son las próximas clases.",
-    fuentes: [
-      { texto: "NCCIH, Yoga: Effectiveness and Safety, 2023", href: "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety" },
-      { texto: "Cochrane, el yoga para el dolor lumbar crónico inespecífico, 2022 (resumen en español)", href: "https://www.cochrane.org/es/evidence/CD010671_yoga-chronic-non-specific-low-back-pain" },
-      { texto: "Sivaramakrishnan et al., International Journal of Behavioral Nutrition and Physical Activity, 2019", href: "https://doi.org/10.1186/s12966-019-0789-2" },
-      { texto: "NHS, Physical activity guidelines for adults aged 19 to 64", href: "https://www.nhs.uk/live-well/exercise/exercise-guidelines/physical-activity-guidelines-for-adults-aged-19-to-64/" },
-      { texto: "OFSP, medicinas complementarias (en francés)", href: "https://www.bag.admin.ch/fr/medecines-complementaires-pratiquees-par-des-medecins" },
-      { texto: "Yoga Suisse, contribuciones de los seguros a las clases de yoga (en francés)", href: "https://www.yoga.ch/fr/cours-de-yoga/contributions-en-matiere-de-prevention-sante-pour-les-cours-de-yoga" },
-    ],
-    aviso: "Esta información es general. No reemplaza la opinión de tu médico.",
     flux: {
       titulo: "Lo que enseño",
       principal: "Una práctica dinámica, diferente y alegre, para concentrarte en tu cuerpo y, sobre todo, moverte con consciencia.",
@@ -406,7 +363,6 @@ export default async function CoursDeYoga() {
         <PedirInfos mensaje={MENSAJES[idioma].ouQuand} texto={t.pedirInfos} />
       </InfosPratiques>
       <Questions preguntas={PREGUNTAS_COURS[idioma]} />
-      <Sources fuentes={t.fuentes} aviso={t.aviso} />
     </main>
   );
 }

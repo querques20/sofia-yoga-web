@@ -6,7 +6,6 @@ As a test version:
 
 - Anything Sofia has not confirmed yet (places, schedules, prices…) shows the «à confirmer» pill.
 - Texts need a native speaker's review before publishing.
-- Health information carries its sources at the foot of each page.
 
 ## Pages
 

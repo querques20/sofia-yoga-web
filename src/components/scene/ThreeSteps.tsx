@@ -41,6 +41,8 @@ type Props = {
   /** the card gives the screen back as a dome when its scene is told (programme/departure.ts). Only where the
       next section waits under it, as on the Home: anywhere else it would rise over an empty page */
   leaves: boolean;
+  /** the frame holds little: on a phone it is as tall as what it holds, so no empty band stays in it */
+  short?: boolean;
   /** adds to the timeline what the frame's picture does at each change. Returns how to undo what it set */
   animatePicture: (scene: PictureScene) => () => void;
   /** what the frame holds under its titles: its texts, its picture and, if any, a closing line. A text that
@@ -69,7 +71,7 @@ const CHANGES: [number, number] = [1, 2.3];
  * phone the scene needs the whole screen, so only the scene is pinned and the card scrolls behind it. With
  * reduced motion nothing is pinned and every step is listed (globals.css)
  */
-export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, animatePicture, children }: Props) {
+export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, short = false, animatePicture, children }: Props) {
   const raiz = useRef<HTMLElement>(null);
   const quieto = useReducedMotion();
 
@@ -248,7 +250,7 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, animat
             </div>
 
             <div data-arrive className="min-w-0 lg:col-span-7">
-              <div className="marco relative -mx-2 grid h-[min(64svh,38rem)] grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr_auto] gap-x-3 overflow-hidden rounded-[1.6rem] bg-arena p-5 text-verde lg:mx-0 lg:h-[min(calc(100svh-7.5rem-clamp(3rem,17.3svh,9.5rem)),40rem)] lg:gap-x-4 lg:rounded-[2rem] lg:p-[clamp(1.5rem,4svh,2.5rem)]">
+              <div className={`marco relative -mx-2 grid ${short ? "lg:h-[min(64svh,38rem)]" : "h-[min(64svh,38rem)]"} grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr_auto] gap-x-3 overflow-hidden rounded-[1.6rem] bg-arena p-5 text-verde lg:mx-0 lg:h-[min(calc(100svh-7.5rem-clamp(3rem,17.3svh,9.5rem)),40rem)] lg:gap-x-4 lg:rounded-[2rem] lg:p-[clamp(1.5rem,4svh,2.5rem)]`}>
                 <div className="marco-titulos titre col-span-2 text-[clamp(2.6rem,7.6vw,6rem)] lg:text-[clamp(2.6rem,min(7.6vw,9svh),6rem)]" aria-hidden="true">
                   {steps.map((step) => (
                     <div key={step.key} className="marco-titulo">
