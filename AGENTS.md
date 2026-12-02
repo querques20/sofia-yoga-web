@@ -15,6 +15,8 @@ React 19, TypeScript, Tailwind CSS v4, GSAP and Lenis; every route is prerendere
 
 - The gate stays green: react-doctor at 100/100 with zero diagnostics. Fix findings in code. No `react-doctor-disable`,
   no `doctor.config.*`, no `reactDoctor` key in `package.json`, no `eslint-disable` of a gate rule.
+- `main` moves only through a pull request merged with Rebase and merge. Commits have no format and no size rule:
+  do not split, squash or reword them for form's sake (the owner's word, 2026-12-02).
 - Commits, PRs, docs, comments and scripts are in English (`CONTRIBUTING.md`). Site copy is in French, English and
   Spanish, and every text change covers the three. Existing Spanish code stays until the code around it changes.
   The admin's interface is in Spanish only (decided 2026-11-11): its texts are not translated.
