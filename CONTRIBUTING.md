@@ -14,27 +14,18 @@ The WhatsApp buttons go to Sofia's real number. When testing, do not send the me
 
 ## Workflow
 
-- `main` moves through a pull request, merged with **Rebase and merge**, so history stays linear and commits stay
-  atomic. No direct pushes, no force-pushes to `main`. Sync with `git pull --rebase`.
+- `main` moves through a pull request, merged with **Rebase and merge**, so history stays linear. No direct pushes,
+  no force-pushes to `main`. Sync with `git pull --rebase`. This is the one rule of the workflow that matters.
 - GitHub enforces this: `main` is protected (pull requests only, linear history, no force-pushes, no deletions,
   administrators included) and "Rebase and merge" is the only merge method the repository allows. Head branches are
   deleted after the merge.
-- Branch from an up-to-date `main`: `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`.
-- Keep a PR to one subject. Screenshots help when the change is visual.
+- Branch from an up-to-date `main`, under any name that says what the branch is for.
+- Screenshots help when the change is visual.
 
 ## Commits
 
-[Conventional Commits](https://www.conventionalcommits.org/), in English:
-
-```
-<type>(<optional scope>): <imperative description, lowercase, no final period>
-
-<optional body: why the change was made>
-```
-
-- Types: `feat`, `fix`, `refactor`, `perf`, `docs`, `content` (site copy or images only), `chore`, `build`, `ci`.
-- Header of 72 characters or fewer.
-- Atomic: one logical change per commit. A change that touches two subjects is two commits.
+Commit as it suits the work: there is no format and no size rule. Write the message in English and say what
+changed. Nobody splits, squashes or rewords commits for form's sake.
 
 Older commits are in Spanish and stay as they are; history is not rewritten.
 
