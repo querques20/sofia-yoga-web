@@ -8,6 +8,7 @@
 /* paleta del dossier v2: seis colores, cada uno con una función */
 @theme {
   --color-verde: #39463a; /* texto y títulos */
+  --color-verde-vivo: #3f7350; /* the Home's opening title, where the dark green read as grey (Sofia, 2026-12-01), and one word in two of the strip */
   --color-arena: #e6d8c7; /* fondo y tarjetas */
   --color-terracota: #b0604a; /* botones, y nada más */
   --color-salvia: #a9bca1; /* secciones */
@@ -231,12 +232,6 @@ html {
 
 html.lenis:not(.lenis-autoToggle).lenis-stopped {
   overflow: hidden;
-}
-
-/* palabra calada: solo el contorno, en verde oscuro (sin relleno) */
-.texto-calado {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-verde);
 }
 
 /* el telón de la entrada: la página se abre por un hueco con la forma de la flor, que crece desde el centro.

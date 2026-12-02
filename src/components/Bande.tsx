@@ -14,8 +14,10 @@ function Tira({ palabras, oculta }: { palabras: string[]; oculta?: boolean }) {
     <div className="flex shrink-0 items-center gap-[3vw] pr-[3vw]" aria-hidden={oculta || undefined}>
       {palabras.map((palabra, i) => (
         <Fragment key={palabra}>
-          {/* una sí, una no: la palabra va calada, solo con el contorno */}
-          <span className={`titre whitespace-nowrap text-[clamp(3rem,8vw,7.5rem)] ${i % 2 ? "texto-calado" : ""}`}>{palabra}</span>
+          {/* every word is filled and they alternate between the two greens. One in two used to be hollow, only
+              its outline: the typeface's shapes overlap, so their inner lines showed, and the hollow word
+              (post-partum) weighed less than the one before it */}
+          <span className={`titre whitespace-nowrap text-[clamp(3rem,8vw,7.5rem)] ${i % 2 ? "text-verde-vivo" : ""}`}>{palabra}</span>
           <Fleur className="h-[clamp(1.6rem,3.4vw,3rem)] w-[clamp(1.6rem,3.4vw,3rem)] shrink-0 text-violeta" trazo={8} />
         </Fragment>
       ))}
