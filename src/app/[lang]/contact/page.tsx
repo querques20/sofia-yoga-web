@@ -23,7 +23,7 @@ const fr = {
       Écris-<Mano>moi</Mano>
     </>
   ),
-  intro: "Pour une question sur les cours, les ateliers ou le programme en ligne, écris-moi par WhatsApp, par e-mail ou sur Instagram.",
+  intro: "Pour une question sur les cours ou les ateliers, écris-moi par WhatsApp, par e-mail ou sur Instagram.",
   // lo que conviene contar en el primer mensaje (no son requisitos: es para responder más rápido)
   ayudasTitulo: "Ce qui m’aide à te répondre",
   ayudas: [
@@ -39,7 +39,6 @@ const fr = {
       { tema: "cours", texto: "Cours de yoga" },
       { tema: "prive", texto: "Cours privé" },
       { tema: "atelier", texto: "Atelier" },
-      { tema: "programme", texto: "Le programme en ligne" },
       { tema: "autre", texto: "Autre chose" },
     ],
     mensaje: "Ton message",
@@ -64,7 +63,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
         Write to <Mano>me</Mano>
       </>
     ),
-    intro: "Got a question about the classes, the workshops or the online programme? Write to me on WhatsApp, by email or on Instagram.",
+    intro: "Got a question about the classes or the workshops? Write to me on WhatsApp, by email or on Instagram.",
     ayudasTitulo: "What helps me reply",
     ayudas: [
       "If you’re pregnant: how many weeks along you are.",
@@ -79,7 +78,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
         { tema: "cours", texto: "Yoga classes" },
         { tema: "prive", texto: "Private class" },
         { tema: "atelier", texto: "Workshop" },
-        { tema: "programme", texto: "The online programme" },
         { tema: "autre", texto: "Something else" },
       ],
       mensaje: "Your message",
@@ -101,7 +99,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
         Escríbe<Mano>me</Mano>
       </>
     ),
-    intro: "Si tienes una pregunta sobre las clases, los talleres o el programa online, escríbeme por WhatsApp, por e-mail o por Instagram.",
+    intro: "Si tienes una pregunta sobre las clases o los talleres, escríbeme por WhatsApp, por e-mail o por Instagram.",
     ayudasTitulo: "Lo que me ayuda a responderte",
     ayudas: [
       "Si estás embarazada: de cuántas semanas estás.",
@@ -116,7 +114,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
         { tema: "cours", texto: "Clases de yoga" },
         { tema: "prive", texto: "Clase privada" },
         { tema: "atelier", texto: "Taller" },
-        { tema: "programme", texto: "El programa online" },
         { tema: "autre", texto: "Otra cosa" },
       ],
       mensaje: "Tu mensaje",

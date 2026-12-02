@@ -69,10 +69,6 @@ const prenatalFr: Pregunta[] = [
       </>
     ),
   },
-  {
-    pregunta: "Je ne peux pas venir au cours. Il existe une version en ligne ?",
-    respuesta: "Le programme Grossesse en mouvement arrive bientôt. Il sera en ligne et organisé par trimestre.",
-  },
 ];
 
 // las de Yoga post-partum
@@ -242,10 +238,6 @@ const prenatalEn: Pregunta[] = [
       </>
     ),
   },
-  {
-    pregunta: "I can’t make it to class. Is there an online version?",
-    respuesta: "The Grossesse en mouvement programme is coming soon. It will be online and organised by trimester.",
-  },
 ];
 
 const postPartumEn: Pregunta[] = [
@@ -409,10 +401,6 @@ const prenatalEs: Pregunta[] = [
         , después de la reeducación del suelo pélvico con una fisio.
       </>
     ),
-  },
-  {
-    pregunta: "No puedo ir a clase. ¿Hay una versión online?",
-    respuesta: "El programa Grossesse en mouvement llegará pronto. Será online y estará organizado por trimestres.",
   },
 ];
 

@@ -56,11 +56,12 @@ export function PracticesScene({ t }: { t: TextosPractices }) {
       stepsLabel={t.practicasAria}
       steps={practices.map((p) => ({ key: p.key, name: p.nombre, sub: p.para, spoken: `${p.para.toLowerCase()}. ${p.texto}`, href: p.href }))}
       leaves
+      short
       animatePicture={animateDrawings}
     >
       {/* hidden from a screen reader, as the frame's titles are: the list beside the frame says it all and
           holds the links */}
-      <div className="flex flex-col justify-end pb-2" aria-hidden="true">
+      <div className="flex flex-col justify-start pt-3 pb-2 lg:justify-end lg:pt-0" aria-hidden="true">
         <div className="marco-pila text-[1rem] leading-snug lg:text-[clamp(0.92rem,min(2.5svh,1.45vw),1.3rem)]">
           {practices.map((p) => (
             <p key={p.key}>

@@ -21,7 +21,8 @@ React 19, TypeScript, Tailwind CSS v4, GSAP and Lenis; every route is prerendere
   Spanish, and every text change covers the three. Existing Spanish code stays until the code around it changes.
   The admin's interface is in Spanish only (decided 2026-11-11): its texts are not translated.
 - Never invent what Sofia has not confirmed (places, schedules, prices): it shows the «à confirmer» pill. Texts need
-  a native speaker's review before publishing, and health information cites its sources at the foot of the page.
+  a native speaker's review before publishing. No sources and no «as the WHO says» on her site (Sofia, 2026-12-01):
+  a health claim that would need one is cut, not sourced.
 
 ## Gotchas
 

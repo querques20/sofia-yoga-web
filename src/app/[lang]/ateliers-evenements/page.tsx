@@ -14,16 +14,16 @@ import { metadatos } from "@/lib/metadatos";
 // los textos de la página en cada idioma (EN y ES, borrador para revisión nativa)
 const fr = {
   meta: {
-    title: "Ateliers et événements de yoga à Genève",
+    title: "Événements et ateliers de yoga à Genève",
     description:
       "Les ateliers et événements de yoga de Sofia Costa à Genève. Aucun n’est annoncé pour le moment : écris-moi pour être prévenu.e du prochain.",
   },
-  fil: "Ateliers",
+  fil: "Événements",
   // the page's last word: the same request as the ticket's, with the e-mail beside it
   invitar: "Tu veux savoir quand aura lieu le prochain atelier ? Écris-moi, je te préviens.",
   titulo: (
     <>
-      Ateliers <Mano>&amp;</Mano> événements
+      Événements <Mano>&amp;</Mano> ateliers
     </>
   ),
   intro: (
@@ -81,15 +81,15 @@ const TEXTOS: Record<Idioma, typeof fr> = {
   fr,
   en: {
     meta: {
-      title: "Yoga workshops and events in Geneva",
+      title: "Yoga events and workshops in Geneva",
       description:
         "Sofia Costa’s yoga workshops and events in Geneva. None is announced for now: write to me and I’ll let you know about the next one.",
     },
-    fil: "Workshops",
+    fil: "Events",
     invitar: "Want to know when the next workshop is? Write to me and I’ll let you know.",
     titulo: (
       <>
-        Workshops <Mano>&amp;</Mano> events
+        Events <Mano>&amp;</Mano> workshops
       </>
     ),
     intro: (
@@ -141,15 +141,15 @@ const TEXTOS: Record<Idioma, typeof fr> = {
   },
   es: {
     meta: {
-      title: "Talleres y eventos de yoga en Ginebra",
+      title: "Eventos y talleres de yoga en Ginebra",
       description:
         "Los talleres y eventos de yoga de Sofia Costa en Ginebra. Por ahora no hay ninguno anunciado: escríbeme y te aviso del próximo.",
     },
-    fil: "Talleres",
+    fil: "Eventos",
     invitar: "¿Quieres saber cuándo será el próximo taller? Escríbeme y te aviso.",
     titulo: (
       <>
-        Talleres <Mano>&amp;</Mano> eventos
+        Eventos <Mano>&amp;</Mano> talleres
       </>
     ),
     intro: (

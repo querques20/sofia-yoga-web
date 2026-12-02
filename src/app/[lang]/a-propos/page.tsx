@@ -5,7 +5,6 @@ import { Tapis, type TextosTapis } from "@/components/a-propos/Tapis";
 import { EnteteDePage, Mano } from "@/components/pagina/EnteteDePage";
 import { InvitarAEscribir } from "@/components/pagina/InvitarAEscribir";
 import { Reperes } from "@/components/pagina/Reperes";
-import { Sources } from "@/components/pagina/Sources";
 import { DatosEstructurados } from "@/components/pagina/DatosEstructurados";
 import { MENSAJES } from "@/lib/contacto";
 import { paginaSobreSofia, persona } from "@/lib/datos-estructurados";
@@ -132,12 +131,6 @@ const fr = {
       },
     ],
   } satisfies TextosTapis,
-  fuentes: [
-    { texto: "Schleip et al., Clinical Anatomy, 2019 : définition des fascias", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6852276/" },
-    { texto: "La Scala Teixeira et al., Frontiers in Physiology, 2017 : l’entraînement fonctionnel", href: "https://www.frontiersin.org/articles/10.3389/fphys.2017.00643/full" },
-    { texto: "Yoga Alliance, Standards for RYT Credentials", href: "https://yogaalliance.org/Standards-for-RYT-Credentials" },
-    { texto: "Yoga Alliance, Member Brand Guide, 2025", href: "https://yogaalliance.org/wp-content/uploads/2025/10/YA25-Member-Brand-Guide.pdf" },
-  ],
 };
 
 const TEXTOS: Record<Idioma, typeof fr> = {
@@ -217,12 +210,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
         },
       ],
     },
-    fuentes: [
-      { texto: "Schleip et al., Clinical Anatomy, 2019: definition of fascia", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6852276/" },
-      { texto: "La Scala Teixeira et al., Frontiers in Physiology, 2017: functional training", href: "https://www.frontiersin.org/articles/10.3389/fphys.2017.00643/full" },
-      { texto: "Yoga Alliance, Standards for RYT Credentials", href: "https://yogaalliance.org/Standards-for-RYT-Credentials" },
-      { texto: "Yoga Alliance, Member Brand Guide, 2025", href: "https://yogaalliance.org/wp-content/uploads/2025/10/YA25-Member-Brand-Guide.pdf" },
-    ],
   },
   es: {
     meta: {
@@ -299,12 +286,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
         },
       ],
     },
-    fuentes: [
-      { texto: "Schleip et al., Clinical Anatomy, 2019: definición de las fascias", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6852276/" },
-      { texto: "La Scala Teixeira et al., Frontiers in Physiology, 2017: el entrenamiento funcional", href: "https://www.frontiersin.org/articles/10.3389/fphys.2017.00643/full" },
-      { texto: "Yoga Alliance, Standards for RYT Credentials", href: "https://yogaalliance.org/Standards-for-RYT-Credentials" },
-      { texto: "Yoga Alliance, Member Brand Guide, 2025", href: "https://yogaalliance.org/wp-content/uploads/2025/10/YA25-Member-Brand-Guide.pdf" },
-    ],
   },
 };
 
@@ -326,7 +307,6 @@ export default async function APropos() {
       <section className="pb-[clamp(4rem,10vw,7rem)]">
         <InvitarAEscribir aparte texto={t.invitar} mensaje={MENSAJES[idioma].autre} asunto={t.asunto} />
       </section>
-      <Sources fuentes={t.fuentes} aviso={false} />
     </main>
   );
 }

@@ -10,8 +10,6 @@ import { InvitarAEscribir } from "@/components/pagina/InvitarAEscribir";
 import { PedirInfos } from "@/components/pagina/PedirInfos";
 import { Questions } from "@/components/pagina/Questions";
 import { Reperes } from "@/components/pagina/Reperes";
-import { Signaux } from "@/components/pagina/Signaux";
-import { Sources } from "@/components/pagina/Sources";
 import { SurCettePage } from "@/components/pagina/SurCettePage";
 import { Souligne } from "@/components/pagina/Souligne";
 import { AvantDeVenir, type TextosAvantDeVenir } from "@/components/prenatal/AvantDeVenir";
@@ -25,7 +23,7 @@ import { DatosEstructurados } from "@/components/pagina/DatosEstructurados";
 import { preguntasFrecuentes, servicio } from "@/lib/datos-estructurados";
 
 // los textos de la página en cada idioma (EN y ES, borrador para revisión nativa). Contenido de salud: se
-// traduce sin sumar ni suavizar nada, y con cada cautela y cada fuente
+// traduce sin sumar ni suavizar nada, y con cada cautela
 const fr = {
   meta: {
     title: "Yoga prénatal à Genève",
@@ -58,7 +56,6 @@ const fr = {
     { href: "#pour-qui", texto: "C’est pour moi ?" },
     { href: "#pourquoi", texto: "Pourquoi bouger" },
     { href: "#avant", texto: "Avant de venir" },
-    { href: "#signaux", texto: "Quand t’arrêter" },
     { href: "#trimestres", texto: "Trimestre par trimestre" },
     { href: "#infos", texto: "Infos pratiques" },
     { href: "#questions", texto: "Questions" },
@@ -80,25 +77,21 @@ const fr = {
         clave: "150 minutes",
         texto:
           "C’est le minimum d’activité physique modérée par semaine, en plusieurs fois, que conseillent l’OMS et les autorités suisses pendant la grossesse. Si tu ne bougeais pas avant, tu peux commencer petit à petit.",
-        fuente: "OMS, 2020 ; OFSPO et OFSP, 2022",
       },
       {
         clave: "Le yoga",
         texto:
           "Pour la Haute Autorité de santé française, il ne présente pas de risque pendant la grossesse, à condition d’éviter les positions qui peuvent faire baisser la tension. La HAS et les recommandations suisses conseillent aussi des étirements doux.",
-        fuente: "HAS, 2019 ; OFSPO et OFSP, 2022",
       },
       {
         clave: "Le stress",
         texto:
           "Les études associent le yoga prénatal à moins d’anxiété, de stress et de symptômes dépressifs. Leur qualité reste faible : c’est encourageant, pas encore prouvé.",
-        fuente: "Corrigan et al., 2022 ; Villar-Alises et al., 2023",
       },
       {
         clave: "Le dos",
         texto:
           "Bouger, hors de l’eau ou dans l’eau, pourrait soulager les douleurs lombaires de la grossesse, avec des preuves de faible qualité. Pour le yoga en particulier, les études manquent encore.",
-        fuente: "Cochrane, 2015",
       },
     ],
   },
@@ -133,24 +126,6 @@ const fr = {
       },
     ],
   } satisfies TextosAvantDeVenir,
-  // los signos para parar y consultar, tal como los da la HAS (síntesis 2022), más el dolor de vientre de la ACOG
-  signaux: {
-    titulo: "Quand t’arrêter",
-    intro: "Pendant une séance, ou en dehors, certains signes veulent dire qu’il faut s’arrêter tout de suite.",
-    lista: [
-      "Un essoufflement excessif qui ne passe pas au repos",
-      "Une douleur ou une pression dans la poitrine",
-      "Des contractions régulières et douloureuses",
-      "Une douleur dans le ventre",
-      "Des saignements vaginaux",
-      "Une fuite de liquide amniotique",
-      "Des vertiges, un malaise ou des maux de tête",
-      "Une faiblesse musculaire qui gêne l’équilibre",
-      "Une douleur ou un gonflement du mollet",
-    ],
-    cierre: "Arrête la séance et appelle ta sage-femme ou ta gynécologue. Une douleur dans la poitrine est une urgence : appelle le 144.",
-    fuente: "HAS, 2022 ; ACOG, 2020",
-  },
   // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
   // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
   escena: {
@@ -198,40 +173,10 @@ const fr = {
       { dato: "Paiement", valor: <AConfirmer /> },
       { dato: "Langue", valor: "Français" },
       { dato: "Avec qui", valor: "Sofia Costa, professeure de yoga, formée en yoga pré et postnatal" },
-      { dato: "Si tu ne peux pas venir", valor: <>Le programme en ligne Grossesse en mouvement arrive bientôt&nbsp;: à suivre chez toi, trimestre par trimestre.</> },
     ],
     nota: "Les cours ne sont pas remboursés par l’assurance complémentaire.",
     pedir: "Le lieu, l’horaire et le tarif arrivent bientôt. En attendant, écris-moi en me disant à combien de semaines tu es : je te réponds avec les détails.",
   },
-  fuentes: [
-    {
-      texto: "OMS, lignes directrices sur l’activité physique et la sédentarité, en un coup d’œil, 2020",
-      href: "https://www.who.int/fr/publications-detail/9789240014886",
-    },
-    {
-      texto: "OFSPO, OFSP et al., Recommandations suisses en matière d’activité physique, 2022",
-      href: "https://www.newsd.admin.ch/newsd/message/attachments/89988.pdf",
-    },
-    {
-      texto: "HAS, activité physique pendant la grossesse et le post-partum, synthèse, 2022",
-      href: "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_aps_grossesse_post_partum_vf.pdf",
-    },
-    {
-      texto: "HAS, référentiel « Grossesse et activité physique », 2019",
-      href: "https://www.has-sante.fr/upload/docs/application/pdf/2019-07/app_329_ref_aps_grossesse_vf.pdf",
-    },
-    { texto: "ACOG, Committee Opinion n° 804, 2020", href: "https://doi.org/10.1097/AOG.0000000000003772" },
-    { texto: "ACOG, Exercise During Pregnancy (FAQ), 2024", href: "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy" },
-    { texto: "Lignes directrices canadiennes sur l’activité physique pendant la grossesse, 2019", href: "https://bjsm.bmj.com/content/52/21/1339" },
-    { texto: "Corrigan et al., BMC Pregnancy and Childbirth, 2022", href: "https://doi.org/10.1186/s12884-022-04474-9" },
-    { texto: "Villar-Alises et al., IJERPH, 2023", href: "https://doi.org/10.3390/ijerph20021556" },
-    { texto: "Cochrane, douleurs lombaires et pelviennes pendant la grossesse, 2015", href: "https://doi.org/10.1002/14651858.CD001139.pub4" },
-    {
-      texto: "INSPQ, activité physique et mieux-être pendant la grossesse",
-      href: "https://www.inspq.qc.ca/information-perinatale/fiches/activite-physique-et-mieux-etre/fiche-complete",
-    },
-    { texto: "Ordonnance sur les prestations de l’assurance des soins (OPAS), art. 14", href: "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/fr" },
-  ],
 };
 
 const TEXTOS: Record<Idioma, typeof fr> = {
@@ -268,7 +213,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       { href: "#pour-qui", texto: "Is it for me?" },
       { href: "#pourquoi", texto: "Why move" },
       { href: "#avant", texto: "Before you come" },
-      { href: "#signaux", texto: "When to stop" },
       { href: "#trimestres", texto: "Trimester by trimester" },
       { href: "#infos", texto: "Practical info" },
       { href: "#questions", texto: "Questions" },
@@ -289,25 +233,21 @@ const TEXTOS: Record<Idioma, typeof fr> = {
           clave: "150 minutes",
           texto:
             "That’s the minimum amount of moderate physical activity per week, spread over several sessions, that the WHO and the Swiss authorities recommend during pregnancy. If you weren’t moving much before, you can start little by little.",
-          fuente: "WHO, 2020; FOSPO and FOPH, 2022",
         },
         {
           clave: "Yoga",
           texto:
             "According to the French National Authority for Health (HAS), it carries no risk during pregnancy, as long as you avoid positions that can lower blood pressure. The HAS and the Swiss recommendations also advise gentle stretching.",
-          fuente: "HAS, 2019; FOSPO and FOPH, 2022",
         },
         {
           clave: "Stress",
           texto:
             "Studies link prenatal yoga to less anxiety, stress and depressive symptoms. Their quality remains low: it’s encouraging, not yet proven.",
-          fuente: "Corrigan et al., 2022; Villar-Alises et al., 2023",
         },
         {
           clave: "Your back",
           texto:
             "Moving, in or out of the water, could ease the lower back pain of pregnancy, with low-quality evidence. For yoga in particular, studies are still lacking.",
-          fuente: "Cochrane, 2015",
         },
       ],
     },
@@ -341,23 +281,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
           ),
         },
       ],
-    },
-    signaux: {
-      titulo: "When to stop",
-      intro: "During a session, or outside one, certain signs mean you need to stop straight away.",
-      lista: [
-        "Excessive breathlessness that doesn’t ease with rest",
-        "Chest pain or pressure",
-        "Regular, painful contractions",
-        "Pain in your belly",
-        "Vaginal bleeding",
-        "Leaking of amniotic fluid",
-        "Dizziness, feeling faint or unwell, or headaches",
-        "Muscle weakness that affects your balance",
-        "Calf pain or swelling",
-      ],
-      cierre: "Stop the session and call your midwife or gynaecologist. Chest pain is an emergency: call 144.",
-      fuente: "HAS, 2022; ACOG, 2020",
     },
     // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
     // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
@@ -405,40 +328,10 @@ const TEXTOS: Record<Idioma, typeof fr> = {
         { dato: "Payment", valor: <AConfirmer /> },
         { dato: "Language", valor: "French" },
         { dato: "With whom", valor: "Sofia Costa, yoga teacher, trained in pre- and postnatal yoga" },
-        { dato: "If you can’t come", valor: <>The online programme Grossesse en mouvement is coming soon: to follow at home, trimester by trimester.</> },
       ],
       nota: "The classes are not reimbursed by supplementary health insurance.",
       pedir: "The venue, time and price are coming soon. In the meantime, write to me and tell me how many weeks along you are: I’ll reply with the details.",
     },
-    fuentes: [
-      {
-        texto: "WHO, Guidelines on physical activity and sedentary behaviour: at a glance, 2020",
-        href: "https://www.who.int/fr/publications-detail/9789240014886",
-      },
-      {
-        texto: "FOSPO, FOPH et al., Swiss physical activity recommendations, 2022",
-        href: "https://www.newsd.admin.ch/newsd/message/attachments/89988.pdf",
-      },
-      {
-        texto: "HAS, physical activity during pregnancy and the postnatal period, summary, 2022",
-        href: "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_aps_grossesse_post_partum_vf.pdf",
-      },
-      {
-        texto: "HAS, reference framework “Grossesse et activité physique”, 2019",
-        href: "https://www.has-sante.fr/upload/docs/application/pdf/2019-07/app_329_ref_aps_grossesse_vf.pdf",
-      },
-      { texto: "ACOG, Committee Opinion No. 804, 2020", href: "https://doi.org/10.1097/AOG.0000000000003772" },
-      { texto: "ACOG, Exercise During Pregnancy (FAQ), 2024", href: "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy" },
-      { texto: "Canadian guideline for physical activity throughout pregnancy, 2019", href: "https://bjsm.bmj.com/content/52/21/1339" },
-      { texto: "Corrigan et al., BMC Pregnancy and Childbirth, 2022", href: "https://doi.org/10.1186/s12884-022-04474-9" },
-      { texto: "Villar-Alises et al., IJERPH, 2023", href: "https://doi.org/10.3390/ijerph20021556" },
-      { texto: "Cochrane, low back and pelvic pain during pregnancy, 2015", href: "https://doi.org/10.1002/14651858.CD001139.pub4" },
-      {
-        texto: "INSPQ, physical activity and well-being during pregnancy",
-        href: "https://www.inspq.qc.ca/information-perinatale/fiches/activite-physique-et-mieux-etre/fiche-complete",
-      },
-      { texto: "Ordonnance sur les prestations de l’assurance des soins (OPAS), Art. 14", href: "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/fr" },
-    ],
   },
   es: {
     meta: {
@@ -472,7 +365,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       { href: "#pour-qui", texto: "¿Es para mí?" },
       { href: "#pourquoi", texto: "Por qué moverte" },
       { href: "#avant", texto: "Antes de venir" },
-      { href: "#signaux", texto: "Cuándo parar" },
       { href: "#trimestres", texto: "Trimestre a trimestre" },
       { href: "#infos", texto: "Información práctica" },
       { href: "#questions", texto: "Preguntas" },
@@ -493,25 +385,21 @@ const TEXTOS: Record<Idioma, typeof fr> = {
           clave: "150 minutos",
           texto:
             "Es el mínimo de actividad física moderada por semana, repartido en varias veces, que recomiendan la OMS y las autoridades suizas durante el embarazo. Si antes no te movías, puedes empezar poco a poco.",
-          fuente: "OMS, 2020; OFSPO y OFSP, 2022",
         },
         {
           clave: "El yoga",
           texto:
             "Para la Alta Autoridad de Salud francesa (HAS), no presenta riesgo durante el embarazo, siempre que se eviten las posturas que pueden hacer bajar la tensión. La HAS y las recomendaciones suizas aconsejan también los estiramientos suaves.",
-          fuente: "HAS, 2019; OFSPO y OFSP, 2022",
         },
         {
           clave: "El estrés",
           texto:
             "Los estudios asocian el yoga prenatal con menos ansiedad, estrés y síntomas depresivos. Su calidad sigue siendo baja: es alentador, pero todavía no está demostrado.",
-          fuente: "Corrigan et al., 2022; Villar-Alises et al., 2023",
         },
         {
           clave: "La espalda",
           texto:
             "Moverse, fuera del agua o dentro de ella, podría aliviar los dolores lumbares del embarazo, con pruebas de baja calidad. En el caso del yoga en particular, todavía faltan estudios.",
-          fuente: "Cochrane, 2015",
         },
       ],
     },
@@ -545,23 +433,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
           ),
         },
       ],
-    },
-    signaux: {
-      titulo: "Cuándo parar",
-      intro: "Durante una sesión, o fuera de ella, algunos signos indican que hay que parar de inmediato.",
-      lista: [
-        "Una falta de aire excesiva que no pasa con el reposo",
-        "Un dolor o una presión en el pecho",
-        "Contracciones regulares y dolorosas",
-        "Un dolor en el vientre",
-        "Sangrado vaginal",
-        "Una pérdida de líquido amniótico",
-        "Mareos, malestar general o dolores de cabeza",
-        "Una debilidad muscular que dificulta el equilibrio",
-        "Un dolor o una hinchazón en la pantorrilla",
-      ],
-      cierre: "Detén la sesión y llama a tu matrona o a tu ginecóloga. Un dolor en el pecho es una urgencia: llama al 144.",
-      fuente: "HAS, 2022; ACOG, 2020",
     },
     // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
     // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
@@ -609,40 +480,10 @@ const TEXTOS: Record<Idioma, typeof fr> = {
         { dato: "Pago", valor: <AConfirmer /> },
         { dato: "Idioma", valor: "Francés" },
         { dato: "Con quién", valor: "Sofia Costa, profesora de yoga, formada en yoga pre y posnatal" },
-        { dato: "Si no puedes venir", valor: <>El programa online Grossesse en mouvement llega pronto: para seguir en casa, trimestre a trimestre.</> },
       ],
       nota: "Las clases no las reembolsa el seguro complementario.",
       pedir: "El lugar, el horario y la tarifa llegarán pronto. Mientras tanto, escríbeme diciéndome de cuántas semanas estás: te respondo con los detalles.",
     },
-    fuentes: [
-      {
-        texto: "OMS, Directrices de la OMS sobre actividad física y hábitos sedentarios: de un vistazo, 2020",
-        href: "https://www.who.int/fr/publications-detail/9789240014886",
-      },
-      {
-        texto: "OFSPO, OFSP et al., Recomendaciones suizas de actividad física, 2022",
-        href: "https://www.newsd.admin.ch/newsd/message/attachments/89988.pdf",
-      },
-      {
-        texto: "HAS, actividad física durante el embarazo y el posparto, síntesis, 2022",
-        href: "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_aps_grossesse_post_partum_vf.pdf",
-      },
-      {
-        texto: "HAS, referencial «Grossesse et activité physique», 2019",
-        href: "https://www.has-sante.fr/upload/docs/application/pdf/2019-07/app_329_ref_aps_grossesse_vf.pdf",
-      },
-      { texto: "ACOG, Committee Opinion n.º 804, 2020", href: "https://doi.org/10.1097/AOG.0000000000003772" },
-      { texto: "ACOG, Exercise During Pregnancy (FAQ), 2024", href: "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy" },
-      { texto: "Directrices canadienses sobre la actividad física durante el embarazo, 2019", href: "https://bjsm.bmj.com/content/52/21/1339" },
-      { texto: "Corrigan et al., BMC Pregnancy and Childbirth, 2022", href: "https://doi.org/10.1186/s12884-022-04474-9" },
-      { texto: "Villar-Alises et al., IJERPH, 2023", href: "https://doi.org/10.3390/ijerph20021556" },
-      { texto: "Cochrane, dolor lumbar y pélvico durante el embarazo, 2015", href: "https://doi.org/10.1002/14651858.CD001139.pub4" },
-      {
-        texto: "INSPQ, actividad física y bienestar durante el embarazo",
-        href: "https://www.inspq.qc.ca/information-perinatale/fiches/activite-physique-et-mieux-etre/fiche-complete",
-      },
-      { texto: "Ordonnance sur les prestations de l’assurance des soins (OPAS), art. 14", href: "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/fr" },
-    ],
   },
 };
 
@@ -706,23 +547,15 @@ export default async function YogaPrenatal() {
 
       <Reperes id="pourquoi" titulo={t.pourquoi.titulo} intro={<p>{t.pourquoi.intro}</p>} reperes={t.pourquoi.reperes} />
       <AvantDeVenir t={t.avant} />
-      <Signaux
-        id="signaux"
-        titulo={t.signaux.titulo}
-        intro={<p>{t.signaux.intro}</p>}
-        signaux={t.signaux.lista}
-        cierre={t.signaux.cierre}
-        fuente={t.signaux.fuente}
-      />
-      {/* the scene's card is a band of its own, with the page around it: the air under it is the next section's */}
-      <div className="pb-[clamp(5rem,12vw,8rem)]">
+      {/* the scene's card is a band of its own, with the page around it: it brings the air above it, after the
+          green band of «Avant de venir», and the air under it */}
+      <div className="pt-[clamp(4rem,9vw,6rem)] pb-[clamp(5rem,12vw,8rem)]">
         <TrimesterScene id="trimestres" t={t.escena} />
       </div>
       <InfosPratiques id="infos" datos={t.infos.datos} nota={t.infos.nota}>
         <PedirInfos mensaje={MENSAJES[idioma].prenatal} texto={t.infos.pedir} />
       </InfosPratiques>
       <Questions preguntas={PREGUNTAS_PRENATAL[idioma]} />
-      <Sources fuentes={t.fuentes} />
     </main>
   );
 }

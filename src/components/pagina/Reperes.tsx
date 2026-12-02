@@ -2,13 +2,10 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { useInterfaz } from "@/lib/useInterfaz";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 export type Repere = {
   texto: ReactNode;
-  /** de dónde sale, en corto (la lista completa va en «Sources») */
-  fuente?: string;
 } & (
   | {
       /** lo que se lee primero: una cifra o una idea corta */
@@ -31,11 +28,10 @@ type Props = {
 };
 
 /**
- * Datos de salud con su fuente al lado, para leer de un vistazo: a la izquierda el título fijo,
+ * Datos para leer de un vistazo: a la izquierda el título fijo,
  * a la derecha cada dato con su línea, que se dibuja al llegar
  */
 export function Reperes({ id, titulo, intro, reperes, fondo = "pagina" }: Props) {
-  const t = useInterfaz();
   const raiz = useRef<HTMLElement>(null);
   const quieto = useReducedMotion();
 
@@ -69,7 +65,6 @@ export function Reperes({ id, titulo, intro, reperes, fondo = "pagina" }: Props)
               <p className="titre text-[clamp(1.9rem,3.6vw,2.8rem)] text-violeta">{repere.clave}</p>
               <div>
                 <p className="text-[1.12rem] leading-relaxed">{repere.texto}</p>
-                {repere.fuente && <p className="mt-2 text-[0.92rem] opacity-70">{t.fuente} {repere.fuente}</p>}
               </div>
             </li>
           ))}
