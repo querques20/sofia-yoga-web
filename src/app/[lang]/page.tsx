@@ -27,8 +27,8 @@ const fr = {
     whatsapp: "Écrire sur WhatsApp",
     puertasAria: "Ce que je propose",
     puertas: {
-      prenatal: { nombre: "Yoga prénatal", alt: "Une femme enceinte de profil, une main sous le ventre" },
-      postPartum: { nombre: "Post-partum", alt: "Une maman qui tient son nouveau-né dans les bras" },
+      prenatal: { nombre: "Prénatal", alt: "Une femme enceinte de profil, une main sous le ventre" },
+      postPartum: { nombre: "Postnatal", alt: "Une maman qui tient son nouveau-né dans les bras" },
       groupe: { nombre: nombreDeClase("groupe", "fr"), alt: "Des élèves qui s’étirent sur leur tapis, en cours" },
       prives: { nombre: nombreDeClase("prives", "fr"), alt: "Sofia en équilibre sur les mains, sur un parquet" },
       parc: { nombre: nombreDeClase("parc", "fr"), alt: "Sofia dans la posture du danseur, sur un chemin de campagne" },
@@ -138,8 +138,8 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       whatsapp: "Write on WhatsApp",
       puertasAria: "What I offer",
       puertas: {
-        prenatal: { nombre: "Prenatal yoga", alt: "A pregnant woman in profile, one hand under her belly" },
-        postPartum: { nombre: "Postpartum", alt: "A mother holding her newborn in her arms" },
+        prenatal: { nombre: "Prenatal", alt: "A pregnant woman in profile, one hand under her belly" },
+        postPartum: { nombre: "Postnatal", alt: "A mother holding her newborn in her arms" },
         groupe: { nombre: nombreDeClase("groupe", "en"), alt: "Students stretching on their mats during a class" },
         prives: { nombre: nombreDeClase("prives", "en"), alt: "Sofia balancing on her hands on a wooden floor" },
         parc: { nombre: nombreDeClase("parc", "en"), alt: "Sofia in dancer’s pose on a country path" },
@@ -240,8 +240,8 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       whatsapp: "Escribir por WhatsApp",
       puertasAria: "Lo que ofrezco",
       puertas: {
-        prenatal: { nombre: "Yoga prenatal", alt: "Una mujer embarazada de perfil, con una mano bajo el vientre" },
-        postPartum: { nombre: "Posparto", alt: "Una madre con su recién nacido en brazos" },
+        prenatal: { nombre: "Prenatal", alt: "Una mujer embarazada de perfil, con una mano bajo el vientre" },
+        postPartum: { nombre: "Posnatal", alt: "Una madre con su recién nacido en brazos" },
         groupe: { nombre: nombreDeClase("groupe", "es"), alt: "Alumnas estirándose sobre sus esterillas, en clase" },
         prives: { nombre: nombreDeClase("prives", "es"), alt: "Sofia en equilibrio sobre las manos, sobre un suelo de madera" },
         parc: { nombre: nombreDeClase("parc", "es"), alt: "Sofia en la postura del bailarín, en un camino de campo" },

@@ -18,8 +18,8 @@ export type Pagina = { href: string; texto: Record<Idioma, string>; submenu?: ty
 
 // las páginas de la etapa 1, con las URLs del sitemap v3 (la ruta francesa: cada idioma la traduce con rutaEn)
 export const PAGINAS: Pagina[] = [
-  { href: "/yoga-prenatal-geneve", texto: { fr: "Yoga prénatal", en: "Prenatal yoga", es: "Yoga prenatal" } },
-  { href: "/yoga-post-partum-geneve", texto: { fr: "Post-partum", en: "Postnatal", es: "Posparto" } },
+  { href: "/yoga-prenatal-geneve", texto: { fr: "Prénatal", en: "Prenatal", es: "Prenatal" } },
+  { href: "/yoga-post-partum-geneve", texto: { fr: "Postnatal", en: "Postnatal", es: "Posnatal" } },
   { href: "/cours-de-yoga-geneve", texto: { fr: "Cours", en: "Classes", es: "Clases" }, submenu: CLASES },
   { href: "/ateliers-evenements", texto: { fr: "Événements", en: "Events", es: "Eventos" } },
   { href: "/a-propos", texto: { fr: "À propos", en: "About", es: "Sobre mí" } },
