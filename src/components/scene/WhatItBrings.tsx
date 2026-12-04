@@ -171,7 +171,7 @@ export function WhatItBrings({ id, t, kind }: { id: string; t: TextosWhatItBring
             <Line tied inset="1.875rem" className="top-[3.75rem] max-lg:hidden" />
             <ul className="relative grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-5 lg:gap-y-0 lg:px-[4.5rem] lg:pt-[4.5rem]">
               {t.items.map((item, i) => (
-                <li key={item.id} className={`story-then entra relative flex flex-col items-center pt-6 text-center lg:pt-0 ${SAG[i % SAG.length]} ${i === t.items.length - 1 ? "max-lg:col-span-2 max-lg:mx-auto max-lg:w-[calc(50%-0.5rem)]" : ""}`}>
+                <li key={item.id} data-hung className={`story-then entra relative flex flex-col items-center pt-6 text-center lg:pt-0 ${SAG[i % SAG.length]} ${i === t.items.length - 1 ? "max-lg:col-span-2 max-lg:mx-auto max-lg:w-[calc(50%-0.5rem)]" : ""}`}>
                   {/* on a phone each hangs from its own stretch of line: side by side the stretches meet */}
                   <Line className="-inset-x-2 top-[1.0625rem] w-[calc(100%+1rem)] lg:hidden" />
                   <span className={`relative flex h-[5.5rem] w-[5.5rem] items-center justify-center rounded-[1.1rem] bg-salvia-clara ${TILT[i % TILT.length]}`}>
