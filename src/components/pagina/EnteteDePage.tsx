@@ -13,21 +13,25 @@ import { useRuta } from "@/lib/useRuta";
 const ESPERA_FUENTES = 500;
 
 /** la palabra del título en manuscrita y violeta, como «bouger» en el inicio */
-export function Mano({ children }: { children: ReactNode }) {
-  // el margen es para que la última letra, que se inclina, no se pegue a la palabra siguiente
-  return <span className="mano mr-[0.12em] inline-block text-[1.12em]">{children}</span>;
+export function Mano({ children, last = false }: { children: ReactNode; last?: boolean }) {
+  // el margen es para que la última letra, que se inclina, no se pegue a la palabra siguiente. `last`: the word
+  // ends its line, so no word follows and the margin would push a centred line off its axis
+  return <span className={`mano inline-block text-[1.12em] ${last ? "" : "mr-[0.12em]"}`}>{children}</span>;
 }
 
 type Props = {
   /** el nombre corto de la página, para el camino de vuelta al inicio */
   fil: string;
   titulo: ReactNode;
-  intro: ReactNode;
+  /** the sentences under the title; the header with a scene has none */
+  intro?: ReactNode;
   acciones?: ReactNode;
   /** lo que va al costado: la ilustración, el ticket, el retrato o el mensaje */
   visual?: ReactNode;
   /** si lo del costado se queda un poco atrás al bajar (no conviene cuando es algo para tocar) */
   paralaje?: boolean;
+  /** a drawn scene that fills the header: the texts stand centred in the middle and the scene goes round them */
+  scene?: ReactNode;
 };
 
 /**
@@ -35,7 +39,7 @@ type Props = {
  * la palabra manuscrita se escribe y el resto llega después. Arranca cuando se abre el telón de la entrada;
  * si se llega navegando, el telón ya está abierto y arranca enseguida
  */
-export function EnteteDePage({ fil, titulo, intro, acciones, visual, paralaje = true }: Props) {
+export function EnteteDePage({ fil, titulo, intro, acciones, visual, paralaje = true, scene }: Props) {
   const t = useInterfaz();
   const { idioma } = useRuta();
   const raiz = useRef<HTMLElement>(null);
@@ -57,15 +61,18 @@ export function EnteteDePage({ fil, titulo, intro, acciones, visual, paralaje = 
         partido = SplitText.create(h1, { type: "lines", mask: "lines" });
         gsap.set(q(".entete-texto .entra"), { visibility: "visible" });
 
-        gsap
-          .timeline({ defaults: { ease: "power3.out" } })
-          .from(q(".entete-fil"), { opacity: 0, y: 10, duration: 0.7 }, 0)
+        const entrada = gsap.timeline({ defaults: { ease: "power3.out" } });
+        // the header with a scene has no way back to the home
+        const fil = q(".entete-fil");
+        if (fil.length) entrada.from(fil, { opacity: 0, y: 10, duration: 0.7 }, 0);
+        entrada
           .from(partido.lines, { yPercent: 108, duration: 1.1, stagger: 0.12 }, 0.1)
           .fromTo(
             q(".entete-titulo .mano"),
             { clipPath: "inset(-60% 100% -60% -5%)" },
-            { clipPath: "inset(-60% -5% -60% -5%)", duration: 1.2, ease: "power2.inOut", clearProps: "clipPath" },
-            0.6,
+            { clipPath: "inset(-60% -5% -60% -5%)", duration: 0.9, ease: "power2.inOut", clearProps: "clipPath" },
+            // with its line, not after it: where the word opens the title (English) the rest stood alone for a second
+            0.15,
           )
           .from(q(".entete-intro, .entete-acciones"), { opacity: 0, y: 16, duration: 0.9, stagger: 0.12 }, 0.55)
           .add(() => partido?.revert());
@@ -100,27 +107,46 @@ export function EnteteDePage({ fil, titulo, intro, acciones, visual, paralaje = 
     { scope: raiz, dependencies: [quieto, paralaje], revertOnUpdate: true },
   );
 
+  const fila = (
+    <nav aria-label={t.nav.migas} className="entete-fil entra mb-7 text-[1rem]">
+      <ol className="flex flex-wrap items-center gap-2.5">
+        <li>
+          <Link href={rutaEn(idioma, "/")} className="enlace">
+            {t.nav.inicio}
+          </Link>
+        </li>
+        <li aria-hidden="true" className="opacity-40">
+          /
+        </li>
+        <li aria-current="page" className="font-bold">
+          {fil}
+        </li>
+      </ol>
+    </nav>
+  );
+
+  if (scene) {
+    // the foot of the header is the scene's: the title and its actions keep clear of it, and of what rises at
+    // the sides. No way back to the home and no sentence here (owner, 2026-12-04): the menu and the scene do both.
+    // It is sticky: it waits in place while what follows it (the leaves, `LeafCurtain`) rises over it
+    return (
+      <section ref={raiz} className="sticky top-0 flex h-svh min-h-[34rem] flex-col overflow-hidden pt-[21svh] lg:pt-[25svh]">
+        {scene}
+        <div className="entete-texto relative z-10 mx-auto flex w-full max-w-[52rem] flex-col items-center px-5 text-center">
+          <h1 className="entete-titulo titre entra text-[clamp(3.2rem,7.8vw,6.2rem)]">{titulo}</h1>
+          {acciones && <div className="entete-acciones entra mt-8 flex justify-center lg:mt-10">{acciones}</div>}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section ref={raiz} className="relative overflow-hidden pt-28 pb-14 lg:flex lg:min-h-[92svh] lg:items-center lg:pt-32 lg:pb-20">
       <div className="contenedor grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="entete-texto relative z-10 lg:col-span-7">
-          <nav aria-label={t.nav.migas} className="entete-fil entra mb-7 text-[1rem]">
-            <ol className="flex flex-wrap items-center gap-2.5">
-              <li>
-                <Link href={rutaEn(idioma, "/")} className="enlace">
-                  {t.nav.inicio}
-                </Link>
-              </li>
-              <li aria-hidden="true" className="opacity-40">
-                /
-              </li>
-              <li aria-current="page" className="font-bold">
-                {fil}
-              </li>
-            </ol>
-          </nav>
+          {fila}
           <h1 className="entete-titulo titre entra text-[clamp(3rem,8.6vw,6.3rem)]">{titulo}</h1>
-          <div className="entete-intro entra mt-7 max-w-[34rem] space-y-4 text-[1.15rem] leading-relaxed lg:text-[1.25rem]">{intro}</div>
+          {intro && <div className="entete-intro entra mt-7 max-w-[34rem] space-y-4 text-[1.15rem] leading-relaxed lg:text-[1.25rem]">{intro}</div>}
           {acciones && <div className="entete-acciones entra mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">{acciones}</div>}
         </div>
         {visual && <div className="entete-visual relative lg:col-span-5">{visual}</div>}

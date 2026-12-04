@@ -48,10 +48,9 @@ export function Posparto() {
           <ellipse cx="70" cy="196" rx="1.8" ry="2.2"/>
         </g>
       </g>
+      {/* sombra del piso: outside her group, so it stays on the ground while she arrives */}
+      <ellipse className="ilus-sombra" cx="224" cy="488" rx="100" ry="9" fill="#A9BCA1" opacity="0.55"/>
       <g className="ilus-figura">
-        {/* sombra del piso */}
-        <ellipse cx="224" cy="488" rx="100" ry="9" fill="#A9BCA1" opacity="0.55"/>
-
         {/* los pies con sandalias van antes del vestido: el ruedo les tapa el empeine */}
         <PieDeAtras />
         <PieDeAdelante />

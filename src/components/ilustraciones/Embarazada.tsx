@@ -33,7 +33,7 @@ export function Embarazada() {
         </g>
       </g>
       {/* sombra del piso */}
-      <ellipse cx="224" cy="488" rx="100" ry="9" fill="#A9BCA1" opacity="0.55"/>
+      <ellipse className="ilus-sombra" cx="224" cy="488" rx="100" ry="9" fill="#A9BCA1" opacity="0.55"/>
       <g className="ilus-figura">
         {/* los pies con sandalias van primero: el ruedo del vestido les tapa el empeine */}
         <PieDeAtras />

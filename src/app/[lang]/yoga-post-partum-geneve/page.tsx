@@ -9,6 +9,8 @@ import { PedirInfos } from "@/components/pagina/PedirInfos";
 import { Questions } from "@/components/pagina/Questions";
 import { Reperes } from "@/components/pagina/Reperes";
 import { SurCettePage } from "@/components/pagina/SurCettePage";
+import { GardenScene } from "@/components/scene/GardenScene";
+import { LeafCurtain } from "@/components/scene/LeafCurtain";
 import { CeQueLeYogaFait, type TextosCeQueLeYogaFait } from "@/components/post-partum/CeQueLeYogaFait";
 import { Intensite, type TextosIntensite } from "@/components/post-partum/Intensite";
 import { QuandReprendre, type TextosQuandReprendre } from "@/components/post-partum/QuandReprendre";
@@ -36,17 +38,11 @@ const fr = {
   fil: "Post-partum",
   titulo: (
     <>
-      Yoga <Mano>post-partum</Mano> à Genève
-    </>
-  ),
-  intro: (
-    <>
-      <p>Pour reprendre le mouvement après l’accouchement, de l’intensité la plus douce à la plus exigeante.</p>
-      <p>Un yoga postnatal qui respecte ton rythme&nbsp;: d’abord la rééducation du périnée, ensuite la pratique.</p>
+      Yoga <Mano last>post-partum</Mano>
+      <br />à Genève
     </>
   ),
   whatsapp: "Écrire sur WhatsApp",
-  irAQuand: "Quand reprendre",
   ilustracion: "Une jeune maman de profil, les yeux fermés, qui serre contre elle son bébé emmailloté",
   anclas: [
     "Quand reprendre ?",
@@ -168,17 +164,12 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     fil: "Postnatal",
     titulo: (
       <>
-        <Mano>Postnatal</Mano> yoga in Geneva
-      </>
-    ),
-    intro: (
-      <>
-        <p>To get moving again after giving birth, from the gentlest intensity to the most demanding.</p>
-        <p>A postnatal yoga that respects your pace: pelvic floor rehab first, then the practice.</p>
+        <Mano>Postnatal</Mano> yoga
+        <br />
+        in Geneva
       </>
     ),
     whatsapp: "Message me on WhatsApp",
-    irAQuand: "When to resume",
     ilustracion: "A young mum in profile, eyes closed, holding her swaddled baby close",
     anclas: [
       "When to resume?",
@@ -298,17 +289,12 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     fil: "Posparto",
     titulo: (
       <>
-        Yoga <Mano>posparto</Mano> en Ginebra
-      </>
-    ),
-    intro: (
-      <>
-        <p>Para volver a moverte después del parto, de la intensidad más suave a la más exigente.</p>
-        <p>Un yoga posparto que respeta tu ritmo: primero la reeducación del suelo pélvico, después la práctica.</p>
+        Yoga <Mano last>posparto</Mano>
+        <br />
+        en Ginebra
       </>
     ),
     whatsapp: "Escribir por WhatsApp",
-    irAQuand: "Cuándo retomar",
     ilustracion: "Una joven mamá de perfil, con los ojos cerrados, que abraza contra sí a su bebé envuelto en una mantita",
     anclas: [
       "¿Cuándo retomar?",
@@ -433,32 +419,28 @@ export default async function YogaPostPartum() {
   return (
     <main>
       <DatosEstructurados datos={[servicio(idioma, { nombre: t.meta.title, tipo: t.tipo, ruta: "/yoga-post-partum-geneve", descripcion: t.meta.description }), preguntasFrecuentes(idioma, PREGUNTAS_POST_PARTUM[idioma])]} />
-      <EnteteDePage
-        fil={t.fil}
-        titulo={t.titulo}
-        intro={t.intro}
-        acciones={
-          <>
+      {/* the opening waits while the leaves rise over it: the two share this box, which is what lets it go */}
+      <div className="relative">
+        <EnteteDePage
+          fil={t.fil}
+          titulo={t.titulo}
+          acciones={
             <Magnetique>
               <a className="boton" href={enlaceWhatsApp(MENSAJES[idioma].postPartum)} target="_blank" rel="noopener noreferrer">
                 {t.whatsapp}
               </a>
             </Magnetique>
-            <a className="enlace font-bold" href="#quand">
-              {t.irAQuand}
-            </a>
-          </>
-        }
-        visual={
-          <IlustracionQueRespira
-            viewBox="0 0 400 520"
-            etiqueta={t.ilustracion}
-            className="mx-auto aspect-[400/520] w-[min(72vw,19rem)] lg:mr-0 lg:w-full lg:max-w-[27rem]"
-          >
-            <Posparto />
-          </IlustracionQueRespira>
-        }
-      />
+          }
+          scene={
+            <GardenScene babyClothes>
+              <IlustracionQueRespira viewBox="0 0 400 520" etiqueta={t.ilustracion} className="h-full w-full">
+                <Posparto />
+              </IlustracionQueRespira>
+            </GardenScene>
+          }
+        />
+        <LeafCurtain />
+      </div>
       <SurCettePage anclas={ANCLAS.map((href, i) => ({ href, texto: t.anclas[i] }))} />
       <QuandReprendre t={t.quandReprendre}>
         <InvitarAEscribir texto={t.invitacion} mensaje={MENSAJES[idioma].postPartum} asunto={t.tipo} enBanda />
