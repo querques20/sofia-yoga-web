@@ -175,6 +175,29 @@ Our postnatal page gives three of its six sections to what 4 to 5 pages of 56 he
 floor, the diastasis, what yoga does and does not do, the doctor's word), and gives one row of its practical table,
 still «à confirmer», to what 12 of 13 postnatal pages head a section with: coming with the baby. [inferred from the table and the page]
 
+## Postnatal round (2026-12-04)
+
+Asked by Mateo before rebuilding the postnatal page, with one new fact from him: Sofia does not teach postnatal
+yet; it starts in 2027, not in January (his word, 2026-12-04, not hers).
+
+The 52 peer pages that cover postnatal (13 postnatal only, 39 with both subjects), 45 of them readable, were
+searched for three things and every match read in its sentence (`post.py`, `peers-postnatal.jsonl`).
+[tested · `python3 -I post.py peers.json post.jsonl` · 2026-12-04 · author]
+
+- **From how many weeks after the birth:** 11 pages give a number. Six weeks is the usual one (10 of 11 name it,
+  alone or inside a range such as «6 to 8» or «4 to 6»); the range is 4 to 8; three give a later one after a caesarean (6 to 8 weeks, or two
+  months). Sofia's own rule is later than all of them: after the pelvic-floor rehabilitation with a physio.
+- **The baby:** 31 of 45 pages speak of coming with the baby; 4 say until when (6 to 9 months, or until the baby
+  crawls). With the headings count above (12 of 13 postnatal pages head a section with it), this is the first
+  thing a postnatal page says, and on ours it is one row, «à confirmer».
+- **A class that has not started yet:** 3 pages have one. All three say so in a sentence and give a way to be told
+  when it opens: a waiting list («tu reçois en avant-première la date d'ouverture»), a newsletter («so you'll know
+  when we start»), or «premières dates à venir prochainement». None hides the class or shows it as running.
+
+What it means for the page: say plainly that the classes start in 2027, make the page's one action «tell me when
+it starts», keep the same six moments as prenatal, and give the baby its own place once Sofia says whether babies
+come.
+
 ## Still missing
 
 - Smoothness at 240 Hz and on a real phone: headless Chrome is 60 Hz with the GPU off.
