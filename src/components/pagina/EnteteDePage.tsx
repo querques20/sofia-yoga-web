@@ -133,7 +133,8 @@ export function EnteteDePage({ fil, titulo, intro, acciones, visual, paralaje = 
       <section ref={raiz} className="sticky top-0 flex h-svh min-h-[34rem] flex-col overflow-hidden pt-[21svh] lg:pt-[25svh]">
         {scene}
         <div className="entete-texto relative z-10 mx-auto flex w-full max-w-[52rem] flex-col items-center px-5 text-center">
-          <h1 className="entete-titulo titre entra text-[clamp(3.2rem,7.8vw,6.2rem)]">{titulo}</h1>
+          {/* the Home's livelier green (owner, 2026-12-04): over the scene the dark one read as grey here too */}
+          <h1 className="entete-titulo titre entra text-[clamp(3.2rem,7.8vw,6.2rem)] text-verde-vivo">{titulo}</h1>
           {acciones && <div className="entete-acciones entra mt-8 flex justify-center lg:mt-10">{acciones}</div>}
         </div>
       </section>
