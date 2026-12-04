@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
-import Link from "next/link";
+import { IconoWhatsApp } from "@/components/Iconos";
 import { Magnetique } from "@/components/Magnetique";
 import { AConfirmer } from "@/components/pagina/AConfirmer";
 import { EnteteDePage, Mano } from "@/components/pagina/EnteteDePage";
-import { Respiration, type TextosRespiration } from "@/components/Respiration";
+import { Embarazada } from "@/components/ilustraciones/Embarazada";
+import { IlustracionQueRespira } from "@/components/pagina/IlustracionQueRespira";
 import { InfosPratiques } from "@/components/pagina/InfosPratiques";
-import { InvitarAEscribir } from "@/components/pagina/InvitarAEscribir";
 import { PedirInfos } from "@/components/pagina/PedirInfos";
 import { Questions } from "@/components/pagina/Questions";
-import { Reperes } from "@/components/pagina/Reperes";
-import { SurCettePage } from "@/components/pagina/SurCettePage";
 import { Souligne } from "@/components/pagina/Souligne";
-import { AvantDeVenir, type TextosAvantDeVenir } from "@/components/prenatal/AvantDeVenir";
+import { VisualDeFlor } from "@/components/pagina/VisualDeFlor";
+import { GardenScene } from "@/components/scene/GardenScene";
+import { LeafCurtain } from "@/components/scene/LeafCurtain";
+import { StoryPath } from "@/components/scene/StoryPath";
+import { StoryStop } from "@/components/scene/StoryStop";
 import { TrimesterScene, type TextosTrimesterScene } from "@/components/programme/TrimesterScene";
-import { enlaceWhatsApp, MENSAJES } from "@/lib/contacto";
-import { idiomaActual } from "@/lib/idioma-actual";
-import { rutaEn, type Idioma } from "@/lib/idiomas";
+import { CONTACTO, enlaceWhatsApp, MENSAJES } from "@/lib/contacto";
+import { idiomaActual, interfaz } from "@/lib/idioma-actual";
+import type { Idioma } from "@/lib/idiomas";
 import { metadatos } from "@/lib/metadatos";
 import { PREGUNTAS_PRENATAL } from "@/contenido/preguntas";
 import { DatosEstructurados } from "@/components/pagina/DatosEstructurados";
@@ -34,70 +36,19 @@ const fr = {
   fil: "Yoga prénatal",
   titulo: (
     <>
-      Yoga <Mano>prénatal</Mano> à Genève
-    </>
-  ),
-  intro: (
-    <>
-      <p>Un cours pensé pour toi si tu es enceinte et que tu souhaites continuer à bouger consciemment pendant ta grossesse.</p>
-      <p>Une pratique qui s’adapte à chaque trimestre, avec l’accord de ta sage-femme ou de ta gynécologue.</p>
+      Yoga <Mano last>prénatal</Mano>
+      <br />à Genève
     </>
   ),
   whatsapp: "Écrire sur WhatsApp",
-  verInfos: "Voir les infos pratiques",
-  respiracion: {
-    alt: "Une femme enceinte de profil, les yeux fermés, une main posée sur le ventre",
-    invita: "Respire avec moi",
-    inspira: "Inspire…",
-    espira: "Expire…",
-    ayuda: "Maintiens appuyé pour inspirer, relâche pour expirer.",
-  } satisfies TextosRespiration,
-  anclas: [
-    { href: "#pour-qui", texto: "C’est pour moi ?" },
-    { href: "#pourquoi", texto: "Pourquoi bouger" },
-    { href: "#avant", texto: "Avant de venir" },
-    { href: "#trimestres", texto: "Trimestre par trimestre" },
-    { href: "#infos", texto: "Infos pratiques" },
-    { href: "#questions", texto: "Questions" },
-  ],
+  ilustracion: "Une femme enceinte de profil, les yeux fermés, une main posée sur le ventre",
   pourQui: {
     titulo: "C’est pour moi ?",
     destacado: "Si tu es enceinte et que tu as envie de bouger, oui. Nul besoin d’être fort.e ou souple, viens comme tu es :)",
-    texto: "Le cours est en français. Je suis enregistrée auprès de Yoga Alliance et formée en yoga pré et postnatal.",
-    parcours: "Mon parcours",
     invitar: "Tu te reconnais ? Dis-moi à combien de semaines tu es, je te réponds.",
     asunto: "Yoga prénatal",
   },
-  // por qué moverse en el embarazo, con recomendaciones oficiales y estudios (y sin prometer de más)
-  pourquoi: {
-    titulo: "Pourquoi bouger pendant ta grossesse ?",
-    intro: "Ce que disent les recommandations officielles et les études, sans promesse en l’air.",
-    reperes: [
-      {
-        clave: "150 minutes",
-        texto:
-          "C’est le minimum d’activité physique modérée par semaine, en plusieurs fois, que conseillent l’OMS et les autorités suisses pendant la grossesse. Si tu ne bougeais pas avant, tu peux commencer petit à petit.",
-      },
-      {
-        clave: "Le yoga",
-        texto:
-          "Pour la Haute Autorité de santé française, il ne présente pas de risque pendant la grossesse, à condition d’éviter les positions qui peuvent faire baisser la tension. La HAS et les recommandations suisses conseillent aussi des étirements doux.",
-      },
-      {
-        clave: "Le stress",
-        texto:
-          "Les études associent le yoga prénatal à moins d’anxiété, de stress et de symptômes dépressifs. Leur qualité reste faible : c’est encourageant, pas encore prouvé.",
-      },
-      {
-        clave: "Le dos",
-        texto:
-          "Bouger, hors de l’eau ou dans l’eau, pourrait soulager les douleurs lombaires de la grossesse, avec des preuves de faible qualité. Pour le yoga en particulier, les études manquent encore.",
-      },
-    ],
-  },
-  avant: {
-    titulo: "Avant de venir",
-    avisos: [
+  avisos: [
       {
         id: "acuerdo",
         texto: (
@@ -125,7 +76,8 @@ const fr = {
         ),
       },
     ],
-  } satisfies TextosAvantDeVenir,
+  // the class stop says what the home says of its class preview; the video is Sofia's to send
+  cours: { titulo: "Aperçu d’un cours", texto: "Regarde à quoi ressemble un cours avant de te décider." },
   // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
   // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
   escena: {
@@ -191,69 +143,20 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     fil: "Prenatal yoga",
     titulo: (
       <>
-        <Mano>Prenatal</Mano> yoga in Geneva
-      </>
-    ),
-    intro: (
-      <>
-        <p>A class designed for you if you’re pregnant and want to keep moving mindfully throughout your pregnancy.</p>
-        <p>A practice that adapts to each trimester, with the approval of your midwife or gynaecologist.</p>
+        <Mano>Prenatal</Mano> yoga
+        <br />
+        in Geneva
       </>
     ),
     whatsapp: "Write on WhatsApp",
-    verInfos: "See the practical info",
-    respiracion: {
-      alt: "A pregnant woman in profile, her eyes closed, one hand resting on her belly",
-      invita: "Breathe with me",
-      inspira: "Breathe in…",
-      espira: "Breathe out…",
-      ayuda: "Hold to breathe in, let go to breathe out.",
-    },
-    anclas: [
-      { href: "#pour-qui", texto: "Is it for me?" },
-      { href: "#pourquoi", texto: "Why move" },
-      { href: "#avant", texto: "Before you come" },
-      { href: "#trimestres", texto: "Trimester by trimester" },
-      { href: "#infos", texto: "Practical info" },
-      { href: "#questions", texto: "Questions" },
-    ],
+    ilustracion: "A pregnant woman in profile, her eyes closed, one hand resting on her belly",
     pourQui: {
       titulo: "Is it for me?",
       destacado: "If you’re pregnant and feel like moving, yes. You don’t need to be strong or flexible, come as you are :)",
-      texto: "The class is in French. I’m registered with Yoga Alliance and trained in pre- and postnatal yoga.",
-      parcours: "My background",
       invitar: "Sound like you? Tell me how many weeks along you are and I’ll reply.",
       asunto: "Prenatal yoga",
     },
-    pourquoi: {
-      titulo: "Why move during your pregnancy?",
-      intro: "What the official recommendations and the studies say, with no empty promises.",
-      reperes: [
-        {
-          clave: "150 minutes",
-          texto:
-            "That’s the minimum amount of moderate physical activity per week, spread over several sessions, that the WHO and the Swiss authorities recommend during pregnancy. If you weren’t moving much before, you can start little by little.",
-        },
-        {
-          clave: "Yoga",
-          texto:
-            "According to the French National Authority for Health (HAS), it carries no risk during pregnancy, as long as you avoid positions that can lower blood pressure. The HAS and the Swiss recommendations also advise gentle stretching.",
-        },
-        {
-          clave: "Stress",
-          texto:
-            "Studies link prenatal yoga to less anxiety, stress and depressive symptoms. Their quality remains low: it’s encouraging, not yet proven.",
-        },
-        {
-          clave: "Your back",
-          texto:
-            "Moving, in or out of the water, could ease the lower back pain of pregnancy, with low-quality evidence. For yoga in particular, studies are still lacking.",
-        },
-      ],
-    },
-    avant: {
-      titulo: "Before you come",
-      avisos: [
+    avisos: [
         {
           id: "acuerdo",
           texto: (
@@ -281,7 +184,8 @@ const TEXTOS: Record<Idioma, typeof fr> = {
           ),
         },
       ],
-    },
+    // the class stop says what the home says of its class preview; the video is Sofia's to send
+    cours: { titulo: "Preview a class", texto: "See what a class looks like before you decide." },
     // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
     // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
     escena: {
@@ -343,69 +247,20 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     fil: "Yoga prenatal",
     titulo: (
       <>
-        Yoga <Mano>prenatal</Mano> en Ginebra
-      </>
-    ),
-    intro: (
-      <>
-        <p>Una clase pensada para ti si estás embarazada y quieres seguir moviéndote de forma consciente durante tu embarazo.</p>
-        <p>Una práctica que se adapta a cada trimestre, con la aprobación de tu matrona o de tu ginecóloga.</p>
+        Yoga <Mano last>prenatal</Mano>
+        <br />
+        en Ginebra
       </>
     ),
     whatsapp: "Escribir por WhatsApp",
-    verInfos: "Ver la información práctica",
-    respiracion: {
-      alt: "Una mujer embarazada de perfil, con los ojos cerrados y una mano sobre el vientre",
-      invita: "Respira conmigo",
-      inspira: "Inspira…",
-      espira: "Espira…",
-      ayuda: "Mantén pulsado para inspirar, suelta para espirar.",
-    },
-    anclas: [
-      { href: "#pour-qui", texto: "¿Es para mí?" },
-      { href: "#pourquoi", texto: "Por qué moverte" },
-      { href: "#avant", texto: "Antes de venir" },
-      { href: "#trimestres", texto: "Trimestre a trimestre" },
-      { href: "#infos", texto: "Información práctica" },
-      { href: "#questions", texto: "Preguntas" },
-    ],
+    ilustracion: "Una mujer embarazada de perfil, con los ojos cerrados y una mano sobre el vientre",
     pourQui: {
       titulo: "¿Es para mí?",
       destacado: "Si estás embarazada y tienes ganas de moverte, sí. No hace falta ser fuerte ni flexible, ven como estés :)",
-      texto: "La clase es en francés. Estoy registrada en Yoga Alliance y formada en yoga pre y posnatal.",
-      parcours: "Mi trayectoria",
       invitar: "¿Te reconoces? Dime de cuántas semanas estás y te respondo.",
       asunto: "Yoga prenatal",
     },
-    pourquoi: {
-      titulo: "¿Por qué moverte durante el embarazo?",
-      intro: "Lo que dicen las recomendaciones oficiales y los estudios, sin promesas vacías.",
-      reperes: [
-        {
-          clave: "150 minutos",
-          texto:
-            "Es el mínimo de actividad física moderada por semana, repartido en varias veces, que recomiendan la OMS y las autoridades suizas durante el embarazo. Si antes no te movías, puedes empezar poco a poco.",
-        },
-        {
-          clave: "El yoga",
-          texto:
-            "Para la Alta Autoridad de Salud francesa (HAS), no presenta riesgo durante el embarazo, siempre que se eviten las posturas que pueden hacer bajar la tensión. La HAS y las recomendaciones suizas aconsejan también los estiramientos suaves.",
-        },
-        {
-          clave: "El estrés",
-          texto:
-            "Los estudios asocian el yoga prenatal con menos ansiedad, estrés y síntomas depresivos. Su calidad sigue siendo baja: es alentador, pero todavía no está demostrado.",
-        },
-        {
-          clave: "La espalda",
-          texto:
-            "Moverse, fuera del agua o dentro de ella, podría aliviar los dolores lumbares del embarazo, con pruebas de baja calidad. En el caso del yoga en particular, todavía faltan estudios.",
-        },
-      ],
-    },
-    avant: {
-      titulo: "Antes de venir",
-      avisos: [
+    avisos: [
         {
           id: "acuerdo",
           texto: (
@@ -433,7 +288,8 @@ const TEXTOS: Record<Idioma, typeof fr> = {
           ),
         },
       ],
-    },
+    // the class stop says what the home says of its class preview; the video is Sofia's to send
+    cours: { titulo: "Mira una clase", texto: "Mira cómo es una clase antes de decidirte." },
     // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
     // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
     escena: {
@@ -495,6 +351,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function YogaPrenatal() {
   const idioma = await idiomaActual();
   const t = TEXTOS[idioma];
+  const ui = await interfaz();
   return (
     <main>
       <DatosEstructurados
@@ -503,58 +360,74 @@ export default async function YogaPrenatal() {
           preguntasFrecuentes(idioma, PREGUNTAS_PRENATAL[idioma]),
         ]}
       />
-      <EnteteDePage
-        paralaje={false}
-        fil={t.fil}
-        titulo={t.titulo}
-        intro={t.intro}
-        acciones={
-          <>
+      {/* the opening waits while the leaves rise over it: the two share this box, which is what lets it go */}
+      <div className="relative">
+        <EnteteDePage
+          fil={t.fil}
+          titulo={t.titulo}
+          acciones={
             <Magnetique>
               <a className="boton" href={enlaceWhatsApp(MENSAJES[idioma].prenatal)} target="_blank" rel="noopener noreferrer">
                 {t.whatsapp}
               </a>
             </Magnetique>
-            <a className="enlace font-bold" href="#infos">
-              {t.verInfos}
-            </a>
-          </>
-        }
-        visual={
-          <div className="mx-auto aspect-[400/520] w-[min(72vw,19rem)] lg:mr-0 lg:w-full lg:max-w-[27rem]">
-            <Respiration t={t.respiracion} />
-          </div>
-        }
-      />
-
-      <SurCettePage anclas={t.anclas} />
-
-      <section id="pour-qui" className="pb-[clamp(5rem,12vw,8rem)]">
-        <div className="contenedor grid gap-8 lg:grid-cols-12">
-          <h2 className="titre text-[clamp(2.6rem,6.4vw,5rem)] lg:col-span-4">{t.pourQui.titulo}</h2>
-          <div className="space-y-6 lg:col-span-8">
-            <p className="text-[clamp(1.6rem,3.2vw,2.4rem)] leading-[1.22]">{t.pourQui.destacado}</p>
-            <p className="max-w-[38rem] text-[1.12rem] leading-relaxed">
-              {t.pourQui.texto}{" "}
-              <Link className="enlace font-bold" href={rutaEn(idioma, "/a-propos")}>
-                {t.pourQui.parcours}
-              </Link>
-            </p>
-          </div>
-        </div>
-        <InvitarAEscribir texto={t.pourQui.invitar} mensaje={MENSAJES[idioma].prenatal} asunto={t.pourQui.asunto} />
-      </section>
-
-      <Reperes id="pourquoi" titulo={t.pourquoi.titulo} intro={<p>{t.pourquoi.intro}</p>} reperes={t.pourquoi.reperes} />
-      <AvantDeVenir t={t.avant} />
-      {/* the scene's card is a band of its own, with the page around it: it brings the air above it, after the
-          green band of «Avant de venir», and the air under it */}
-      <div className="pt-[clamp(4rem,9vw,6rem)] pb-[clamp(5rem,12vw,8rem)]">
-        <TrimesterScene id="trimestres" t={t.escena} />
+          }
+          scene={
+            <GardenScene>
+              <IlustracionQueRespira viewBox="0 0 400 520" etiqueta={t.ilustracion} className="h-full w-full" torso="180 300">
+                <Embarazada />
+              </IlustracionQueRespira>
+            </GardenScene>
+          }
+        />
+        <LeafCurtain />
       </div>
-      <InfosPratiques id="infos" datos={t.infos.datos} nota={t.infos.nota}>
-        <PedirInfos mensaje={MENSAJES[idioma].prenatal} texto={t.infos.pedir} />
-      </InfosPratiques>
+
+      <StoryPath>
+        <StoryStop id="pour-qui" quiet>
+          <h2 className="titre text-[clamp(2.3rem,4.8vw,3.8rem)]">{t.pourQui.titulo}</h2>
+          <p className="story-say entra mt-6 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.25]">{t.pourQui.destacado}</p>
+          <ul className="story-then entra mt-9 max-w-[34rem] space-y-3 text-[1.05rem] leading-relaxed">
+            {t.avisos.map((aviso) => (
+              <li key={aviso.id}>
+                {aviso.texto} {aviso.detalle && <span className="opacity-75">{aviso.detalle}</span>}
+              </li>
+            ))}
+          </ul>
+          <div className="story-then entra mt-9">
+            <p className="text-[1.15rem] leading-relaxed font-bold">{t.pourQui.invitar}</p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+              <Magnetique>
+                <a className="boton" href={enlaceWhatsApp(MENSAJES[idioma].prenatal)} target="_blank" rel="noopener noreferrer">
+                  <IconoWhatsApp className="h-5 w-5" />
+                  {ui.escribirWhatsApp}
+                </a>
+              </Magnetique>
+              <a className="enlace" href={`mailto:${CONTACTO.email}?subject=${encodeURIComponent(t.pourQui.asunto)}`}>
+                {ui.porMail}
+              </a>
+            </div>
+          </div>
+        </StoryStop>
+
+        <StoryStop id="cours" flip visual={<VisualDeFlor esterilla className="mx-auto w-[min(62vw,23rem)]" />}>
+          <h2 className="titre text-[clamp(2.3rem,4.8vw,3.8rem)]">{t.cours.titulo}</h2>
+          <p className="story-say entra mt-5 text-[clamp(1.45rem,2.3vw,1.9rem)] leading-[1.25]">{t.cours.texto}</p>
+          <p className="story-then entra mt-6">
+            <AConfirmer />
+          </p>
+        </StoryStop>
+
+        {/* the trimesters' card is a band of its own: the path goes behind it and comes out under it */}
+        <div data-stop className="pt-[clamp(4rem,9vw,6rem)] pb-[clamp(4rem,9vw,6rem)]">
+          <TrimesterScene id="trimestres" t={t.escena} />
+        </div>
+        <div data-stop>
+          <InfosPratiques id="infos" datos={t.infos.datos} nota={t.infos.nota}>
+            <PedirInfos mensaje={MENSAJES[idioma].prenatal} texto={t.infos.pedir} />
+          </InfosPratiques>
+        </div>
+      </StoryPath>
       <Questions preguntas={PREGUNTAS_PRENATAL[idioma]} />
     </main>
   );

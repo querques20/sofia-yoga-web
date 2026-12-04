@@ -49,6 +49,9 @@ export function IlustracionQueRespira({ children, viewBox, etiqueta, className, 
       // la esterilla se desenrolla desde la izquierda antes de que ella llegue
       if (esterilla) entrada.from(esterilla, { scaleX: 0, transformOrigin: "0% 50%", duration: 1.1, ease: "power2.inOut" }, 0.25);
       entrada.from(q(".ilus-figura"), { y: 26, opacity: 0, duration: 1.2 }, esterilla ? 0.75 : 0.35);
+      // her shadow spreads on the ground as she lands (the prenatal and postnatal drawings have it apart)
+      const [sombra] = q(".ilus-sombra");
+      if (sombra) entrada.from(sombra, { scaleX: 0.2, opacity: 0, transformOrigin: "50% 50%", duration: 1.1 }, 0.5);
 
       // mientras el telón está cerrado queda todo en su punto de partida
       entrada.progress(0.001).pause();
@@ -65,6 +68,7 @@ export function IlustracionQueRespira({ children, viewBox, etiqueta, className, 
       const anchoPecho = pecho && torso ? gsap.quickSetter(pecho, "scaleX") : null;
       const altoPecho = pecho && torso ? gsap.quickSetter(pecho, "scaleY") : null;
       const subeCabeza = cabeza ? gsap.quickSetter(cabeza, "y", "px") : null;
+      const anchoSombra = sombra ? gsap.quickSetter(sombra, "scaleX") : null;
 
       const dejar = escucharSouffle((v) => {
         escalaSalvia(0.96 + v * 0.07);
@@ -73,6 +77,7 @@ export function IlustracionQueRespira({ children, viewBox, etiqueta, className, 
         anchoPecho?.(1 + v * 0.03);
         altoPecho?.(1 + v * 0.008);
         subeCabeza?.(-v * 1.6);
+        anchoSombra?.(1 + v * 0.05);
       }, raiz.current);
       return () => {
         vivo = false;

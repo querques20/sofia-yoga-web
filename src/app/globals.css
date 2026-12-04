@@ -139,6 +139,121 @@
   visibility: hidden;
 }
 
+/* The opening scene of the prenatal and postnatal pages (GardenScene). A plant is as wide as its `--size` says on
+   a computer and smaller on a phone; its sway, the smoke, the clouds and the washing are loops of `transform` and
+   `opacity` only, and they rest while the scene is off screen */
+.garden-spot {
+  width: calc(var(--size) * 0.62rem);
+
+  @media (min-width: 64rem) {
+    width: calc(var(--size) * 1rem);
+  }
+}
+
+.garden-sway,
+.garden-canopy,
+.garden-hung,
+.garden-smoke {
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garden-sway {
+    transform-origin: 50% 100%;
+    animation: garden-sway 6s ease-in-out infinite alternate;
+  }
+
+  .garden-spot:nth-child(2n) .garden-sway {
+    animation-duration: 7.5s;
+    animation-delay: -2s;
+  }
+
+  .garden-spot:nth-child(3n) .garden-sway {
+    animation-duration: 5.2s;
+    animation-delay: -3.4s;
+  }
+
+  .garden-canopy {
+    transform-origin: 50% 100%;
+    animation: garden-sway 9s ease-in-out infinite alternate;
+  }
+
+  .garden-hung {
+    transform-origin: 50% 0%;
+    animation: garden-hung 3.6s ease-in-out infinite alternate;
+  }
+
+  .garden-smoke {
+    transform-origin: 50% 50%;
+    opacity: 0;
+    animation: garden-smoke 7s linear infinite;
+  }
+
+  .garden-smoke:nth-child(2) {
+    animation-delay: -2.3s;
+  }
+
+  .garden-smoke:nth-child(3) {
+    animation-delay: -4.6s;
+  }
+
+  .garden-cloud {
+    animation: garden-cloud 46s ease-in-out infinite alternate;
+  }
+
+  /* the leaves that hang from the top of the page, under the wave of leaves (LeafCurtain) */
+  .curtain-hang > * {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: garden-sway 8s ease-in-out infinite alternate;
+  }
+
+  .garden-rest * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes garden-sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes garden-hung {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes garden-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(26px, -84px) scale(1.7);
+  }
+}
+
+@keyframes garden-cloud {
+  from {
+    transform: translateX(-2vw);
+  }
+  to {
+    transform: translateX(5vw);
+  }
+}
+
 /* The drawings of the Home's three practices lie in one cell and the scene shows one at a time (PracticesScene).
    Where nothing moves, only the first one is there */
 .practica-dibujos {
@@ -253,6 +368,40 @@
    frena el scroll. Por eso Lenis frena con hidden y no con clip (clip no reserva ese lugar) */
 html {
   scrollbar-gutter: stable;
+}
+
+/* With a mouse the page draws its own scroll bar (ScrollFlower): the browser's is hidden, and with it the strip
+   kept for it, which showed as a gap beside the scenes that fill the width. Only where the script runs and only
+   for a mouse: a touch screen keeps its own bar, which takes no room */
+.scroll-rail {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.js {
+    scrollbar-width: none;
+  }
+
+  html.js::-webkit-scrollbar {
+    display: none;
+  }
+
+  .js .scroll-rail {
+    display: block;
+  }
+
+  .scroll-flower svg {
+    transition: scale 0.3s var(--ease-souple);
+  }
+
+  .scroll-rail:hover .scroll-flower svg,
+  .scroll-rail.is-held .scroll-flower svg {
+    scale: 1.25;
+  }
+
+  .scroll-rail.is-held .scroll-flower {
+    cursor: grabbing;
+  }
 }
 
 html.lenis:not(.lenis-autoToggle).lenis-stopped {

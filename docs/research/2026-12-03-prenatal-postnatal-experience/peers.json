@@ -1,0 +1,614 @@
+[
+ {
+  "name": "La Roseraie (Alice Ripoll)",
+  "url": "https://www.aliceripollyoga.com/yoga-prenatal",
+  "page": "both-on-one-page",
+  "country": "CH",
+  "kind": "teacher",
+  "lang": "fr",
+  "note": "teacher site, prenatal and postnatal on one page; curl got 200 once, then intermittent 403 (bot filter)"
+ },
+ {
+  "name": "Maison de naissance La Roseraie",
+  "url": "https://www.maisondenaissancelaroseraie.ch/cours-et-prestations/yoga-prenatal/",
+  "page": "both-on-one-page",
+  "country": "CH",
+  "kind": "doula-midwife",
+  "lang": "fr",
+  "note": "birth house; URL redirects to services page"
+ },
+ {
+  "name": "Bulle Natale",
+  "url": "https://bullenatale.ch/",
+  "page": "both-on-one-page",
+  "country": "CH",
+  "kind": "doula-midwife",
+  "lang": "fr",
+  "note": "perinatal centre home; yoga among classes"
+ },
+ {
+  "name": "The Yogarden Lausanne postnatal",
+  "url": "https://www.theyogarden.ch/yoga-postnatal-lausanne",
+  "page": "postnatal",
+  "country": "CH",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "own postnatal page, mama-baby; curl got 200 once, then intermittent 403 (bot filter)"
+ },
+ {
+  "name": "Private Yoga Vevey",
+  "url": "https://privateyogavevey.ch/prenatal-yoga/",
+  "page": "prenatal",
+  "country": "CH",
+  "kind": "teacher",
+  "lang": "en",
+  "note": "private prenatal classes, English"
+ },
+ {
+  "name": "Mind & Movement",
+  "url": "https://www.mindandmovement.ch/prenatal",
+  "page": "both-on-one-page",
+  "country": "CH",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Fribourg, pre and postnatal on one page; curl got 200 once, then intermittent 403 (bot filter)"
+ },
+ {
+  "name": "Pachamama Yoga",
+  "url": "https://www.pachamamayogafr.ch/",
+  "page": "both-on-one-page",
+  "country": "CH",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Fribourg studio home; prenatal and postnatal courses; curl got 200 once, then intermittent 403 (bot filter)"
+ },
+ {
+  "name": "HUG yoga prénatal",
+  "url": "https://www.hug.ch/yoga-prenatal",
+  "page": "prenatal",
+  "country": "CH",
+  "kind": "doula-midwife",
+  "lang": "fr",
+  "note": "hospital birth-prep course page"
+ },
+ {
+  "name": "Luminaissance (Roxane Gras)",
+  "url": "https://www.roxane-luminaissance.com/cours-de-yoga-postnatal-maman-bebe",
+  "page": "postnatal",
+  "country": "CH",
+  "kind": "teacher",
+  "lang": "fr",
+  "note": "Lausanne, own postnatal page; curl got 200 once, then intermittent 403 (bot filter)"
+ },
+ {
+  "name": "Luminaissance yoga",
+  "url": "https://www.roxane-luminaissance.com/yoga",
+  "page": "prenatal",
+  "country": "CH",
+  "kind": "teacher",
+  "lang": "fr",
+  "note": "Lausanne, yoga overview incl. prenatal; curl got 200 once, then intermittent 403 (bot filter)"
+ },
+ {
+  "name": "OMAMA Lausanne",
+  "url": "https://omama.live/",
+  "page": "both-on-one-page",
+  "country": "CH",
+  "kind": "brand",
+  "lang": "fr",
+  "note": "brand-like identity, prenatal and postnatal Lausanne"
+ },
+ {
+  "name": "Yoga Lab Genève",
+  "url": "https://www.lab.yoga/",
+  "page": "both-on-one-page",
+  "country": "CH",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Geneva studio home; prenatal and mama-baby classes"
+ },
+ {
+  "name": "The Sakura Yoga",
+  "url": "https://www.thesakurayoga.com/",
+  "page": "prenatal",
+  "country": "CH",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Geneva studio, prenatal among classes"
+ },
+ {
+  "name": "Physiothérapie La Colline",
+  "url": "https://physiotherapie-lacolline.ch/cours-collectif/yoga-maternite/",
+  "page": "prenatal",
+  "country": "CH",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Geneva physio practice, maternity yoga class page"
+ },
+ {
+  "name": "Luminaissances Bordeaux",
+  "url": "https://www.luminaissances.yoga/yoga-prenatal-postnatal",
+  "page": "both-on-one-page",
+  "country": "FR",
+  "kind": "teacher",
+  "lang": "fr",
+  "note": "pre and postnatal on one page"
+ },
+ {
+  "name": "Yoga & Présence Nantes",
+  "url": "https://yogaetpresence.com/cours-de-yoga/yoga-prenatal-nantes/",
+  "page": "prenatal",
+  "country": "FR",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Nantes prenatal page"
+ },
+ {
+  "name": "CasaYoga Paris maternité",
+  "url": "https://www.casayoga-paris.fr/yoga-maternite-paris.html",
+  "page": "both-on-one-page",
+  "country": "FR",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "prenatal, postnatal and mama-baby overview"
+ },
+ {
+  "name": "CasaYoga Paris maman-bébé",
+  "url": "https://www.casayoga-paris.fr/yoga-maman-bebe-paris.html",
+  "page": "postnatal",
+  "country": "FR",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "separate mama-baby page"
+ },
+ {
+  "name": "Inclusive Yoga Lyon",
+  "url": "https://inclusive-yoga.fr/yoga-post-natal-lyon/",
+  "page": "postnatal",
+  "country": "FR",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Gasquet method postnatal page"
+ },
+ {
+  "name": "YAY Yoga maternité",
+  "url": "https://www.yay-yoga.com/style-de-yoga/yoga-et-maternite/",
+  "page": "both-on-one-page",
+  "country": "FR",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Paris, maternity hub"
+ },
+ {
+  "name": "YAY Yoga maman-bébé",
+  "url": "https://www.yay-yoga.com/style-de-yoga/yoga-et-maternite/yoga-maman-bebe/",
+  "page": "postnatal",
+  "country": "FR",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Paris, separate mama-baby page"
+ },
+ {
+  "name": "Small Yoga Pilates Lyon",
+  "url": "https://www.small-yoga-pilates.fr/yoga-postnatal-bebe-lyon/",
+  "page": "postnatal",
+  "country": "FR",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Lyon postnatal page"
+ },
+ {
+  "name": "Yoga-Natal",
+  "url": "https://yoga-natal.com/activites/yoga-postnatal-avec-bebe/",
+  "page": "postnatal",
+  "country": "FR",
+  "kind": "teacher",
+  "lang": "fr",
+  "note": "postnatal with baby page"
+ },
+ {
+  "name": "Villa Famille Toulouse",
+  "url": "https://villafamille.fr/yoga-prenatal/",
+  "page": "both-on-one-page",
+  "country": "FR",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Toulouse, prenatal and postnatal Gasquet"
+ },
+ {
+  "name": "Atelier Yoga Uccle",
+  "url": "https://www.atelier-yoga.com/maternite/",
+  "page": "both-on-one-page",
+  "country": "BE",
+  "kind": "studio",
+  "lang": "fr",
+  "note": "Brussels, prenatal and postnatal cycles"
+ },
+ {
+  "name": "Ohana Yoga",
+  "url": "https://www.ohana-yoga.be/",
+  "page": "both-on-one-page",
+  "country": "BE",
+  "kind": "teacher",
+  "lang": "fr",
+  "note": "Namur, prenatal and postnatal home"
+ },
+ {
+  "name": "Centre périnatal du BW",
+  "url": "https://centreperinataldubw.com/sport/",
+  "page": "both-on-one-page",
+  "country": "BE",
+  "kind": "doula-midwife",
+  "lang": "fr",
+  "note": "perinatal centre, pre/post-natal yoga"
+ },
+ {
+  "name": "Youdooo",
+  "url": "https://youdooo.be/services/yoga-prenatal/",
+  "page": "prenatal",
+  "country": "BE",
+  "kind": "teacher",
+  "lang": "fr",
+  "note": "Wavre area prenatal page, yoga and doula"
+ },
+ {
+  "name": "Mamayoga Barcelona",
+  "url": "https://mamayoga.es/en/",
+  "page": "both-on-one-page",
+  "country": "ES",
+  "kind": "studio",
+  "lang": "en",
+  "note": "pregnancy and postpartum specialist centre (English version)"
+ },
+ {
+  "name": "Mamayoga presencial",
+  "url": "https://www.mamayoga.es/en/face-to-face-yoga/",
+  "page": "both-on-one-page",
+  "country": "ES",
+  "kind": "studio",
+  "lang": "en",
+  "note": "in-person classes page"
+ },
+ {
+  "name": "Yoga con Gracia",
+  "url": "https://yogacongracia.com/yoga-prenatal",
+  "page": "prenatal",
+  "country": "ES",
+  "kind": "teacher",
+  "lang": "es",
+  "note": "Barcelona prenatal page, postpartum live too"
+ },
+ {
+  "name": "MaterNatal Madrid",
+  "url": "https://maternatal.com/yoga-embarazadas-madrid/",
+  "page": "prenatal",
+  "country": "ES",
+  "kind": "studio",
+  "lang": "es",
+  "note": "Madrid prenatal page"
+ },
+ {
+  "name": "Espacio Kenko",
+  "url": "https://espaciokenko.com/",
+  "page": "both-on-one-page",
+  "country": "ES",
+  "kind": "studio",
+  "lang": "es",
+  "note": "Madrid women's physio and yoga, prenatal and postpartum"
+ },
+ {
+  "name": "Matronas Bilbao",
+  "url": "https://matronasbilbao.com/entrenamiento/",
+  "page": "both-on-one-page",
+  "country": "ES",
+  "kind": "doula-midwife",
+  "lang": "es",
+  "note": "midwives, prenatal and postpartum training"
+ },
+ {
+  "name": "Luz Natal",
+  "url": "https://www.luznatal.com/",
+  "page": "both-on-one-page",
+  "country": "ES",
+  "kind": "doula-midwife",
+  "lang": "es",
+  "note": "Madrid doula courses, home page"
+ },
+ {
+  "name": "Shanti Vida",
+  "url": "https://www.shantivida.org/yoga-es/",
+  "page": "postnatal",
+  "country": "ES",
+  "kind": "studio",
+  "lang": "es",
+  "note": "yoga page with mother and baby class"
+ },
+ {
+  "name": "House of Yogis",
+  "url": "https://www.houseofyogis.com/",
+  "page": "both-on-one-page",
+  "country": "AR",
+  "kind": "studio",
+  "lang": "es",
+  "note": "prenatal and postnatal membership, home page"
+ },
+ {
+  "name": "HappyYoga Colombia",
+  "url": "https://happyyogacolombia.com/tecnicas/yoga-prenatal/",
+  "page": "prenatal",
+  "country": "CO",
+  "kind": "studio",
+  "lang": "es",
+  "note": "prenatal page, larger school"
+ },
+ {
+  "name": "Danny Campos Yoga",
+  "url": "https://www.dannycamposyoga.com/yogaycursosprenatalpostnatal",
+  "page": "both-on-one-page",
+  "country": "MX",
+  "kind": "teacher",
+  "lang": "es",
+  "note": "prenatal and postnatal classes page"
+ },
+ {
+  "name": "Yoga Nacer",
+  "url": "https://www.yoganacer.cl/",
+  "page": "both-on-one-page",
+  "country": "CL",
+  "kind": "teacher",
+  "lang": "es",
+  "note": "Chile prenatal yoga, home page"
+ },
+ {
+  "name": "LushTums Brighton",
+  "url": "https://www.lushtums.co.uk/brighton-hove",
+  "page": "both-on-one-page",
+  "country": "UK",
+  "kind": "brand",
+  "lang": "en",
+  "note": "pregnancy and postnatal network, strong brand"
+ },
+ {
+  "name": "LushTums new mum",
+  "url": "https://www.lushtums.co.uk/new-mum",
+  "page": "postnatal",
+  "country": "UK",
+  "kind": "brand",
+  "lang": "en",
+  "note": "separate postnatal mum and baby page"
+ },
+ {
+  "name": "LushTums Bristol",
+  "url": "https://www.lushtums.co.uk/bristol",
+  "page": "both-on-one-page",
+  "country": "UK",
+  "kind": "brand",
+  "lang": "en",
+  "note": "Bristol page, yoga plus antenatal education"
+ },
+ {
+  "name": "Bristol YogaSpace",
+  "url": "https://www.bristolyogaspace.co.uk/pregnancy-yoga.html",
+  "page": "prenatal",
+  "country": "UK",
+  "kind": "studio",
+  "lang": "en",
+  "note": "small studio, plain prenatal page"
+ },
+ {
+  "name": "Bristol Yoga Centre",
+  "url": "https://bristolyogacentre.co.uk/pregnancy-classes/",
+  "page": "prenatal",
+  "country": "UK",
+  "kind": "studio",
+  "lang": "en",
+  "note": "pregnancy classes page"
+ },
+ {
+  "name": "Bloom Yoga Bristol",
+  "url": "https://bloomyogabristol.co.uk/",
+  "page": "both-on-one-page",
+  "country": "UK",
+  "kind": "studio",
+  "lang": "en",
+  "note": "pregnancy and postnatal among classes"
+ },
+ {
+  "name": "Henley Yoga Studio",
+  "url": "https://thehenleyyogastudio.co.uk/mum-baby-yoga/",
+  "page": "postnatal",
+  "country": "UK",
+  "kind": "studio",
+  "lang": "en",
+  "note": "mum and baby page"
+ },
+ {
+  "name": "Bump, Baby & Me",
+  "url": "https://bumpbabyandme.ie/mumbaby-postnatal-yoga",
+  "page": "postnatal",
+  "country": "IE",
+  "kind": "brand",
+  "lang": "en",
+  "note": "Ireland, postnatal page of a small brand"
+ },
+ {
+  "name": "Flourish Yoga Takapuna",
+  "url": "https://www.flourishyoga.co.nz/postnatal-yoga",
+  "page": "postnatal",
+  "country": "NZ",
+  "kind": "studio",
+  "lang": "en",
+  "note": "postnatal page"
+ },
+ {
+  "name": "Yoga in Daily Life Wellington",
+  "url": "https://www.yogaindailylife.org.nz/classes/wellington-classes/333-postnatal-yoga",
+  "page": "postnatal",
+  "country": "NZ",
+  "kind": "studio",
+  "lang": "en",
+  "note": "postnatal class listing"
+ },
+ {
+  "name": "Prenatal Yoga Center NYC",
+  "url": "https://prenatalyogacenter.com/postnatal-yoga-class-nyc/",
+  "page": "postnatal",
+  "country": "US",
+  "kind": "studio",
+  "lang": "en",
+  "note": "NYC specialist, separate postnatal page"
+ },
+ {
+  "name": "Love Child Yoga",
+  "url": "https://www.lovechildyoga.com/",
+  "page": "both-on-one-page",
+  "country": "US",
+  "kind": "brand",
+  "lang": "en",
+  "note": "NYC, founded by midwife/doula, pre and postnatal"
+ },
+ {
+  "name": "The Studio Yoga perinatal",
+  "url": "https://www.thestudio-yoga.com/perinatal-group-classes",
+  "page": "both-on-one-page",
+  "country": "US",
+  "kind": "doula-midwife",
+  "lang": "en",
+  "note": "doula and yoga packages, group classes"
+ },
+ {
+  "name": "The Studio Yoga postpartum doula",
+  "url": "https://www.thestudio-yoga.com/postpartum-doula-yoga-packages",
+  "page": "postnatal",
+  "country": "US",
+  "kind": "doula-midwife",
+  "lang": "en",
+  "note": "postpartum doula plus yoga packages"
+ },
+ {
+  "name": "Mama Glow",
+  "url": "https://mama-glow.com/",
+  "page": "both-on-one-page",
+  "country": "UK",
+  "kind": "brand",
+  "lang": "en",
+  "note": "pre and postnatal yoga and pilates, London area"
+ },
+ {
+  "name": "Ma Yoga",
+  "url": "https://mayoga.com/about-prenatal-postpartum-yoga/",
+  "page": "both-on-one-page",
+  "country": "US",
+  "kind": "brand",
+  "lang": "en",
+  "note": "free online prenatal and postpartum classes"
+ },
+ {
+  "name": "Austin Yoga Lounge",
+  "url": "https://www.austinyogalounge.com/",
+  "page": "both-on-one-page",
+  "country": "US",
+  "kind": "studio",
+  "lang": "en",
+  "note": "prenatal and postpartum specialist studio"
+ },
+ {
+  "name": "kaer (Yoga Mamas)",
+  "url": "https://kaer.ca/",
+  "page": "both-on-one-page",
+  "country": "CA",
+  "kind": "studio",
+  "lang": "en",
+  "note": "Toronto, rebranded prenatal studio"
+ },
+ {
+  "name": "Mother Nurture Yoga",
+  "url": "https://www.mothernurtureyoga.com.au/",
+  "page": "both-on-one-page",
+  "country": "AU",
+  "kind": "studio",
+  "lang": "en",
+  "note": "Sydney prenatal and postnatal specialist"
+ },
+ {
+  "name": "Üphoria Yoga",
+  "url": "https://www.uphoriayoga.com/prenatal",
+  "page": "prenatal",
+  "country": "CA",
+  "kind": "studio",
+  "lang": "en",
+  "note": "Vancouver prenatal page; curl got 200 once, then intermittent 403 (bot filter)"
+ },
+ {
+  "name": "Oona",
+  "url": "https://oonacares.com/yoga/",
+  "page": "both-on-one-page",
+  "country": "CA",
+  "kind": "brand",
+  "lang": "en",
+  "note": "prenatal and parent-baby yoga, care brand"
+ },
+ {
+  "name": "Roxy Doula Yoga",
+  "url": "https://roxydoulayoga.com/yoga",
+  "page": "both-on-one-page",
+  "country": "US",
+  "kind": "doula-midwife",
+  "lang": "en",
+  "note": "doula-led prenatal and postnatal series"
+ },
+ {
+  "name": "Ithaca Doula Collective",
+  "url": "https://www.ithacadoulacollective.com/",
+  "page": "both-on-one-page",
+  "country": "US",
+  "kind": "doula-midwife",
+  "lang": "en",
+  "note": "doula collective, prenatal and postnatal yoga"
+ },
+ {
+  "name": "Whole Mama Yoga (NC)",
+  "url": "https://ncsdoula.com/pro-org/whole-mama-yoga/",
+  "page": "both-on-one-page",
+  "country": "US",
+  "kind": "doula-midwife",
+  "lang": "en",
+  "note": "directory profile page, marginal"
+ },
+ {
+  "name": "Dragonfly Yoga",
+  "url": "https://www.dragonflyyoga.net/prenatal-yoga.html",
+  "page": "prenatal",
+  "country": "US",
+  "kind": "studio",
+  "lang": "en",
+  "note": "boutique studio prenatal page"
+ },
+ {
+  "name": "Crescent Yoga Studio",
+  "url": "https://crescentyogastudio.com/prenatal-yoga.html",
+  "page": "prenatal",
+  "country": "US",
+  "kind": "studio",
+  "lang": "en",
+  "note": "small studio prenatal page"
+ },
+ {
+  "name": "Tangerine Yoga Brooklyn",
+  "url": "https://tangerine.yoga/classes/prenatal-yoga",
+  "page": "prenatal",
+  "country": "US",
+  "kind": "studio",
+  "lang": "en",
+  "note": "prenatal by working doulas"
+ },
+ {
+  "name": "Shakti Shala Antigua",
+  "url": "https://antiguayoga.com/postnatal-course-giulia/",
+  "page": "postnatal",
+  "country": "GT",
+  "kind": "studio",
+  "lang": "en",
+  "note": "postnatal with baby course page"
+ }
+]

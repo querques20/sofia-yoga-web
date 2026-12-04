@@ -7,8 +7,8 @@ const MOVE_PX = 10;
  * The nav gets out of the way while the page goes down and comes back as soon as it goes up, as Empoderamiento
  * Docente's did. It marks the nav `data-away` and the CSS moves it (`[data-nav][data-away]`, globals.css).
  *
- * It never leaves while it is in use: a link of it has the keyboard's focus, the pointer is on it, or one of its
- * menus is open. Reaching it with the keyboard brings it back. Returns the cleanup, which leaves it in view
+ * It never leaves while it is in use: a link of it has the keyboard's focus or one of its menus is open. Reaching
+ * it with the keyboard brings it back. Returns the cleanup, which leaves it in view
  */
 export function hideNavOnScroll(nav: HTMLElement): () => void {
   let last = window.scrollY;
@@ -19,7 +19,9 @@ export function hideNavOnScroll(nav: HTMLElement): () => void {
     away = next;
     nav.toggleAttribute("data-away", next);
   };
-  const inUse = () => nav.matches(":hover, :focus-within") || nav.querySelector('[aria-expanded="true"]') !== null;
+  // a link clicked with the mouse keeps the focus on the next page, and the pointer often rests where it clicked:
+  // neither is the nav in use, so only the keyboard's focus (`:focus-visible`) and an open menu hold it
+  const inUse = () => nav.querySelector(":focus-visible") !== null || nav.querySelector('[aria-expanded="true"]') !== null;
   const show = () => set(false);
   const onScroll = () => {
     const y = window.scrollY;
