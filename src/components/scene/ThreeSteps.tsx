@@ -13,8 +13,8 @@ export type Step = {
   key: string;
   /** the step's name, as the list and the frame's large title write it */
   name: ReactNode;
-  /** the small line under the name in the frame */
-  sub: string;
+  /** the small line under the name in the frame, where the step has one: all three, or none */
+  sub?: string;
   /** what a screen reader gets after the name in the list: the frame is for the eye */
   spoken: string;
   /** where the name leads, when the step has a page of its own */
@@ -42,6 +42,9 @@ type Props = {
   /** the card gives the screen back as a dome when its scene is told (programme/departure.ts). Only where the
       next section waits under it, as on the Home: anywhere else it would rise over an empty page */
   leaves: boolean;
+  /** the step's name is long and the card holds more text (the postnatal card): on a phone the name is smaller
+      and leaves its right for the picture, which the caller places there */
+  compact?: boolean;
   /** adds to the timeline what the frame's picture does at each change. Returns how to undo what it set */
   animatePicture: (scene: PictureScene) => () => void;
   /** what the frame holds under its titles: its texts, its picture and, if any, a closing line. A text that
@@ -62,14 +65,15 @@ const CHANGES: [number, number] = [1, 2.3];
  * A dark card that tells three steps as the page scrolls: it holds the screen (it is pinned), its list of
  * steps fills line by line, and the frame changes its title letter by letter, its texts and its picture. It is
  * the scene of «Ton corps, trimestre par trimestre» on the Home and on the prenatal page (TrimesterScene), which
- * brings the texts and the picture. The card arrives as a dome that swells (programme/arrival.ts); if a cover comes right before it (the
+ * brings the texts and the picture, and of «Une intensité progressive» on the postnatal page (IntensityScene),
+ * whose frame holds a picture and no texts. The card arrives as a dome that swells (programme/arrival.ts); if a cover comes right before it (the
  * Home's hero, `[data-hero]`) the dome rises over it.
  *
  * On a computer the card fills the screen and the card itself is what gets pinned; on a
  * phone the scene needs the whole screen, so only the scene is pinned and the card scrolls behind it. With
  * reduced motion nothing is pinned and every step is listed (globals.css)
  */
-export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, animatePicture, children }: Props) {
+export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, compact = false, animatePicture, children }: Props) {
   const raiz = useRef<HTMLElement>(null);
   const quieto = useReducedMotion();
 
@@ -98,7 +102,8 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, animat
         const backTo = crossedAt;
         crossedAt = null;
         const titles = q(".marco-titulo");
-        const splits = q(".marco-nombre").map((name) => SplitText.create(name, { type: "chars", mask: "chars" }));
+        // split by words too, so that a name of several words breaks between them and never inside one
+        const splits = q(".marco-nombre").map((name) => SplitText.create(name, { type: "words,chars", mask: "chars" }));
         const letters = splits.map((split) => split.chars);
         const subs = q(".marco-mois");
         const lines = q(".indice-linea");
@@ -113,10 +118,10 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, animat
         // it starts with the first step told and the other two waiting below
         gsap.set(titles, { visibility: "visible" });
         gsap.set([...letters[1], ...letters[2]], { yPercent: 115 });
-        gsap.set(subs.slice(1), { opacity: 0, y: 8 });
+        if (subs.length) gsap.set(subs.slice(1), { opacity: 0, y: 8 });
         gsap.set(lines, { scaleX: 0, transformOrigin: "left center" });
         gsap.set(items.slice(1), { opacity: 0.38 });
-        gsap.set([...of(1), ...of(2)], { autoAlpha: 0, y: 8 });
+        if (stacks.length) gsap.set([...of(1), ...of(2)], { autoAlpha: 0, y: 8 });
         if (closing.length) gsap.set(closing, { opacity: 0, y: 8 });
 
         const timeline = gsap
@@ -141,13 +146,11 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, animat
         // from each step to the next: the letters and the small line change, then the texts, a little later
         CHANGES.forEach((at, from) => {
           const to = from + 1;
+          timeline.to(letters[from], LEAVES_UP, at).to(letters[to], COMES_UP, at + 0.2);
+          if (subs.length) timeline.to(subs[from], GOES, at).to(subs[to], ARRIVES, at + 0.35);
+          // a frame may hold no text that changes with the step: only its picture
+          if (stacks.length) timeline.to(of(from), FADES, at + 0.05).to(of(to), { ...SHOWS, stagger: 0.08 }, at + 0.4);
           timeline
-            .to(letters[from], LEAVES_UP, at)
-            .to(subs[from], GOES, at)
-            .to(letters[to], COMES_UP, at + 0.2)
-            .to(subs[to], ARRIVES, at + 0.35)
-            .to(of(from), FADES, at + 0.05)
-            .to(of(to), { ...SHOWS, stagger: 0.08 }, at + 0.4)
             .to(items[from], { opacity: 0.38, duration: 0.2 }, at)
             .to(items[to], { opacity: 1, duration: 0.2 }, at)
             .to(lines[to], { scaleX: 1, duration: 1 }, at + 0.25);
@@ -241,16 +244,17 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, animat
             </div>
 
             <div data-arrive className="min-w-0 lg:w-full">
-              <div className="marco relative -mx-2 grid h-[min(64svh,38rem)] grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr_auto] gap-x-3 overflow-hidden rounded-[1.6rem] bg-arena p-5 text-verde lg:mx-0 lg:h-auto lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_auto] lg:items-center lg:gap-x-[clamp(1.5rem,3.5vw,3.5rem)] lg:overflow-visible lg:rounded-none lg:bg-transparent lg:p-0">
+              <div className={`marco relative -mx-2 grid ${compact ? "h-[min(72svh,38rem)]" : "h-[min(64svh,38rem)]"} grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr_auto] gap-x-3 overflow-hidden rounded-[1.6rem] bg-arena p-5 text-verde lg:mx-0 lg:h-auto lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_auto] lg:items-center lg:gap-x-[clamp(1.5rem,3.5vw,3.5rem)] lg:overflow-visible lg:rounded-none lg:bg-transparent lg:p-0`}>
                 {/* the pale frame behind the step's name and the picture, on a computer */}
                 <div className="col-start-2 row-span-2 row-start-1 self-stretch rounded-[2rem] bg-arena max-lg:hidden" aria-hidden="true" />
-                <div className="marco-titulos titre col-span-2 text-[clamp(2.6rem,7.6vw,6rem)] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:px-[clamp(1.75rem,3vw,3rem)] lg:pt-[clamp(1.25rem,3.4svh,2rem)] lg:text-center lg:text-[clamp(1.9rem,min(3.2vw,5.4svh),3rem)]" aria-hidden="true">
+                <div className={`marco-titulos titre col-span-2 ${compact ? "min-h-[5.5rem] content-center pr-[5.75rem] text-[clamp(1.55rem,6.6vw,2.2rem)] lg:min-h-0 lg:content-normal" : "text-[clamp(2.6rem,7.6vw,6rem)]"} lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:px-[clamp(1.75rem,3vw,3rem)] lg:pt-[clamp(1.25rem,3.4svh,2rem)] lg:text-center lg:text-[clamp(1.9rem,min(3.2vw,5.4svh),3rem)]`} aria-hidden="true">
                   {steps.map((step) => (
                     <div key={step.key} className="marco-titulo">
-                      <p className="marco-nombre">{step.name}</p>
-                      <p className="marco-mois mt-2 font-sans text-[1rem] font-normal leading-snug tracking-normal normal-case opacity-80 lg:mt-1.5 lg:text-[1.05rem]">
-                        {step.sub}
-                      </p>
+                      {/* a line tall enough for the accent of a capital: each letter is clipped to its line while it changes */}
+                      <p className="marco-nombre leading-[1.22] text-balance">{step.name}</p>
+                      {step.sub && (
+                        <p className="marco-mois mt-2 font-sans text-[1rem] font-normal leading-snug tracking-normal normal-case opacity-80 lg:mt-1.5 lg:text-[1.05rem]">{step.sub}</p>
+                      )}
                     </div>
                   ))}
                 </div>

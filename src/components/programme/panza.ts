@@ -141,11 +141,12 @@ export function florAbierta(apertura: number) {
 type Elegir = (selector: string) => Element[];
 
 /**
- * Suma al timeline del programa el paso de un trimestre al otro: la panza, la mano, las sombras, el ruedo,
- * los pies y la flor. El tallo crece parejo de punta a punta, como el tiempo que pasa.
- * Devuelve cómo dejar la planta como al principio: lo que se le cambia a mano, GSAP no lo deshace
+ * Adds to the scene's timeline the plant growing beside the figure: its stem grows evenly from end to end, as time
+ * passes, its leaves open as the stem passes them and the flower opens a third at each change. For the pregnant
+ * woman of the trimesters and for the mother of the postnatal page's card. Returns how to leave the plant as at
+ * the start: what is changed by hand, GSAP does not undo
  */
-export function crecerPanza(tl: gsap.core.Timeline, q: Elegir, momentos: number[], duracion: number) {
+export function crecerPlanta(tl: gsap.core.Timeline, q: Elegir, momentos: number[], duracion: number) {
   const [tallo] = q(".panza-tallo");
   const hojas = q(".panza-hoja");
   const [flor] = q(".panza-flor");
@@ -167,6 +168,25 @@ export function crecerPanza(tl: gsap.core.Timeline, q: Elegir, momentos: number[
     centro.setAttribute("transform", `translate(0 ${forma.sube}) scale(${forma.centro})`);
   };
 
+  momentos.forEach((momento, i) => {
+    tl.to(planta, { apertura: (i + 1) / momentos.length, duration: duracion, ease: "power1.inOut", onUpdate: dibujarPlanta }, momento);
+  });
+  const desde = momentos[0];
+  const hasta = momentos[momentos.length - 1] + duracion;
+  tl.to(planta, { altura: 1, duration: hasta - desde, ease: "none", onUpdate: dibujarPlanta }, desde);
+
+  return () => {
+    planta.altura = ALTURA_INICIAL;
+    planta.apertura = 0;
+    dibujarPlanta();
+  };
+}
+
+/**
+ * Suma al timeline del programa el paso de un trimestre al otro: la panza, la mano, las sombras, el ruedo,
+ * los pies y la planta (crecerPlanta). Devuelve cómo dejar la planta como al principio
+ */
+export function crecerPanza(tl: gsap.core.Timeline, q: Elegir, momentos: number[], duracion: number) {
   const crece = { duration: duracion, ease: "power1.inOut" };
   const [vestidos, brazo, antebrazo, pulsera, bajoPecho, bajoPanza, luz, pliegue, rubor, pieAdelante, pieAtras] = [
     ".panza-vestido",
@@ -195,20 +215,11 @@ export function crecerPanza(tl: gsap.core.Timeline, q: Elegir, momentos: number[
       .to(pliegue, { morphSVG: forma.pliegue, ...crece }, momento)
       .to(rubor, { opacity: forma.rubor, ...crece }, momento)
       .to(pieAdelante, { x: forma.pies[0], ...crece }, momento)
-      .to(pieAtras, { x: forma.pies[1], ...crece }, momento)
-      .to(planta, { apertura: (i + 1) / momentos.length, ...crece, onUpdate: dibujarPlanta }, momento);
+      .to(pieAtras, { x: forma.pies[1], ...crece }, momento);
     dedos.forEach((dedo, j) => tl.to(dedo, { morphSVG: forma.dedos[j], ...crece }, momento));
   });
 
-  const desde = momentos[0];
-  const hasta = momentos[momentos.length - 1] + duracion;
-  tl.to(planta, { altura: 1, duration: hasta - desde, ease: "none", onUpdate: dibujarPlanta }, desde);
-
-  return () => {
-    planta.altura = ALTURA_INICIAL;
-    planta.apertura = 0;
-    dibujarPlanta();
-  };
+  return crecerPlanta(tl, q, momentos, duracion);
 }
 
 /** la primera vez que el marco entra en pantalla: aparece el fondo, crece la planta y llega ella */

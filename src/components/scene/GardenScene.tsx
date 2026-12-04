@@ -120,7 +120,9 @@ function Plant({ kind }: { kind: Kind }) {
 function Home({ babyClothes }: { babyClothes: boolean }) {
   return (
     <svg viewBox="0 0 560 460" className="h-full w-full overflow-visible">
-      <path d="M0 460 L 0 408 C 70 376 170 362 280 368 C 390 374 480 394 560 428 L 560 460 Z" fill={MOUND} />
+      {/* the mound runs on past both sides of the drawing: it ended in a straight cut at the left, in view when
+          the pointer shifted the house (owner, 2026-12-04) */}
+      <path d="M-320 460 L -320 426 C -210 426 -70 440 0 408 C 70 376 170 362 280 368 C 390 374 480 394 560 428 C 620 452 680 460 740 460 Z" fill={MOUND} />
       <g className="garden-tree">
         <path d="M96 396 C 100 332 104 272 110 214 L 128 214 C 126 272 128 332 134 396 Z" fill={WOOD} />
         <g fill="none" stroke={WOOD} strokeWidth="7" strokeLinecap="round">
@@ -299,17 +301,21 @@ export function GardenScene({ children, babyClothes = false }: Props) {
         scrollTrigger: { start: 0, end: () => window.innerHeight, scrub: 0.6 },
       });
 
-      // a plant leans away and swings back; the flower also turns a petal round
+      const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      // touching a plant: its flower turns a petal round. Under a finger it also leans away and swings back; with
+      // a mouse it leans with the pointer instead (below)
       const touch = contextSafe!((event: PointerEvent) => {
         const plant = (event.target as Element).closest<SVGSVGElement>(".garden-plant");
-        if (!plant || entrance.isActive() || gsap.isTweening(plant)) return;
+        if (!plant || entrance.isActive()) return;
+        const blooms = plant.querySelectorAll(".garden-bloom");
+        if (blooms.length && !gsap.isTweening(blooms[0])) gsap.to(blooms, { rotation: "+=60", transformOrigin: "50% 50%", duration: 1, ease: "back.out(2.2)" });
+        if (mouse || gsap.isTweening(plant)) return;
         const box = plant.getBoundingClientRect();
         const side = event.clientX < box.left + box.width / 2 ? 1 : -1;
         gsap
           .timeline()
           .to(plant, { rotation: 10 * side, transformOrigin: "50% 100%", duration: 0.22, ease: "power2.out" })
           .to(plant, { rotation: 0, duration: 1.6, ease: "elastic.out(1.1, 0.28)" });
-        gsap.to(plant.querySelectorAll(".garden-bloom"), { rotation: "+=60", transformOrigin: "50% 50%", duration: 1, ease: "back.out(2.2)" });
       });
       scene.addEventListener("pointerover", touch);
 
@@ -334,11 +340,29 @@ export function GardenScene({ children, babyClothes = false }: Props) {
         move: gsap.quickTo(plane, "x", { duration: 0.9, ease: "power3.out" }),
         depth: Number((plane as HTMLElement).dataset.depth),
       }));
+      // and each plant leans away from the pointer while it is near, more the nearer, and stands up again as
+      // it goes (owner, 2026-12-04: the grass should answer to the mouse, not fall over once it is touched)
+      const plants = mouse
+        ? gsap.utils.toArray<SVGSVGElement>(".garden-plant", scene).map((plant) => ({
+            spot: plant.parentElement ?? plant,
+            lean: gsap.quickTo(plant, "rotation", { duration: 0.7, ease: "power3.out" }),
+          }))
+        : [];
+      if (mouse) gsap.set(q(".garden-plant"), { transformOrigin: "50% 100%" });
       const shift = (event: PointerEvent) => {
+        // nothing to move while the scene is off screen: the listener is the window's, for the whole page
+        if (scene.classList.contains("garden-rest")) return;
         const from = event.clientX / window.innerWidth - 0.5;
         planes.forEach(({ move, depth }) => move(-from * depth * 14));
+        if (entrance.isActive()) return;
+        plants.forEach(({ spot, lean }) => {
+          const box = spot.getBoundingClientRect();
+          const dx = box.left + box.width / 2 - event.clientX;
+          const dy = box.top + box.height / 2 - event.clientY;
+          const near = Math.max(0, 1 - Math.hypot(dx, dy * 0.6) / (Math.max(box.width, 90) * 1.7));
+          lean((dx < 0 ? -1 : 1) * near * 14);
+        });
       };
-      const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       if (mouse) window.addEventListener("pointermove", shift, { passive: true });
 
       return () => {
@@ -365,13 +389,14 @@ export function GardenScene({ children, babyClothes = false }: Props) {
           <path d="M22 62 C 4 62 2 40 20 38 C 22 20 48 14 60 28 C 70 8 106 8 114 30 C 134 22 152 36 146 50 C 166 50 168 62 154 62 Z" fill="#DBE9EF" />
         </svg>
 
-        <svg className="garden-far entra absolute inset-x-0 bottom-0 h-[30svh] w-full lg:h-[38svh]" viewBox="0 0 1440 300" preserveAspectRatio="none" data-depth="0.5">
+        {/* the two hills are wider than the screen: shifted by the pointer, their end never comes into view */}
+        <svg className="garden-far entra absolute bottom-0 -left-6 h-[30svh] w-[calc(100%+3rem)] lg:h-[38svh]" viewBox="0 0 1440 300" preserveAspectRatio="none" data-depth="0.5">
           <path d="M0 300 L 0 150 C 180 80 360 60 560 110 C 760 160 900 150 1080 96 C 1220 56 1340 70 1440 110 L 1440 300 Z" fill="#DDE4D9" />
         </svg>
         <div className="garden-home entra absolute bottom-[7svh] -left-[9%] aspect-[560/460] h-[25svh] lg:bottom-[11svh] lg:left-[1%] lg:h-[46svh]" data-depth="0.9">
           <Home babyClothes={babyClothes} />
         </div>
-        <svg className="garden-near entra absolute inset-x-0 bottom-0 h-[11svh] w-full lg:h-[15svh]" viewBox="0 0 1440 140" preserveAspectRatio="none" data-depth="1.2">
+        <svg className="garden-near entra absolute bottom-0 -left-6 h-[11svh] w-[calc(100%+3rem)] lg:h-[15svh]" viewBox="0 0 1440 140" preserveAspectRatio="none" data-depth="1.2">
           <path d="M-40 140 L -40 60 C 240 20 480 16 720 44 C 960 72 1200 60 1480 24 L 1480 140 Z" fill="#A9BCA1" />
         </svg>
       </div>
