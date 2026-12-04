@@ -4,7 +4,7 @@ import { idiomaActual } from "@/lib/idioma-actual";
 import { Magnetique } from "../Magnetique";
 import { Bloom } from "../scene/Bloom";
 import { Frond } from "../scene/Frond";
-import { RiseIn } from "./RiseIn";
+import { PreviewArrival } from "./PreviewArrival";
 
 export type TextosPreviewClass = {
   titulo: string;
@@ -25,7 +25,8 @@ export type TextosPreviewClass = {
  * On a computer the whole of it fits one screen (the frame takes the room the text leaves), and it is the
  * cover the closing band rises over: it stops there for a moment, then the band comes up (Closing, globals.css).
  * The prenatal page shows it too, under «Is it for me?», with its own question written and her flowers where
- * the home has leaves, and holds on it for half a screen (owner, 2026-12-04; globals.css)
+ * the home has leaves, and holds on it for half a screen (owner, 2026-12-04; globals.css). It comes in with the
+ * scroll: the frame opens as it rises (PreviewArrival)
  */
 /** a few leaves growing into the frame from one of its corners: `turn` is the way they point, 0 being up. Turned,
  * their boxes reach past the screen's edge: the section clips them sideways, or the page would scroll that way */
@@ -59,9 +60,9 @@ export async function PreviewClass({ t, id = "apercu", mensaje = "cours", detail
   const idioma = await idiomaActual();
   return (
     <section id={id} data-cover className="flex flex-col overflow-x-clip px-3 pb-[clamp(4.5rem,11vw,8.5rem)] lg:min-h-svh lg:px-6 lg:pt-6 lg:pb-9">
-      <RiseIn className="flex flex-1 flex-col">
+      <PreviewArrival className="flex flex-1 flex-col">
         {/* on a phone the frame is upright and the photo lies wide: it is cut to nearly twice the screen's width */}
-        <div data-rise className="relative lg:flex lg:flex-1 lg:flex-col">
+        <div data-frame className="relative lg:flex lg:flex-1 lg:flex-col">
           <div className="relative aspect-[4/5] max-h-[82svh] w-full overflow-hidden rounded-[2rem] bg-arena sm:aspect-video lg:aspect-auto lg:max-h-none lg:min-h-[18rem] lg:flex-1 lg:rounded-[2.75rem]">
             <Image src="/inicio/apercu-cours-yoga-geneve.jpg" alt={t.foto} fill sizes="(min-width: 40rem) 100vw, 190vw" className="object-cover" />
             <span className="absolute inset-0 bg-verde/25" aria-hidden="true" />
@@ -102,7 +103,7 @@ export async function PreviewClass({ t, id = "apercu", mensaje = "cours", detail
             </Magnetique>
           </div>
         </div>
-      </RiseIn>
+      </PreviewArrival>
     </section>
   );
 }
