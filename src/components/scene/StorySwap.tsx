@@ -137,9 +137,10 @@ export function StorySwap({ id, faces, children }: Props) {
               <SidePlants className="story-plants entra absolute -bottom-[calc(var(--gap)+0.6rem)] left-0 w-[clamp(9rem,17vw,15rem)]" />
               <SidePlants className="story-plants entra absolute right-0 -bottom-[calc(var(--gap)+0.6rem)] w-[clamp(9rem,17vw,15rem)] -scale-x-100" />
             </div>
-            <div className="story-then entra relative mt-(--gap)">
+            <div className="relative mt-(--gap)">
             <Line tied />
-            <ul className="relative grid w-full grid-cols-3 gap-6">
+            {/* the boxes hang from the line: they arrive once it has been pulled across (StoryArrival) */}
+            <ul data-hung className="story-then entra relative grid w-full grid-cols-3 gap-6">
               {/* from the top, not centred: a text that takes a line more must not move its box's drawing and name */}
               {first.items.map((item, i) => (
                 <li key={item.key} className={`${BOX} grid py-[clamp(1.75rem,5.5svh,3.5rem)]`}>

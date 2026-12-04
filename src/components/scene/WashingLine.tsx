@@ -13,7 +13,7 @@ const CLIMBERS = [
 function Tie({ className }: { className: string }) {
   return (
     <svg viewBox="-12 -16 110 40" className={`absolute -top-[10px] h-10 w-[110px] overflow-visible ${className}`}>
-      <g className={ROPE} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <g className={`story-grow ${ROPE}`} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
         <ellipse cx="0" cy="-1" rx="7" ry="3.2" />
         <ellipse cx="0" cy="2.5" rx="7" ry="3.2" />
         <path d="M3 5 C 7 10 4 15 8 20" />
@@ -32,7 +32,10 @@ function Tie({ className }: { className: string }) {
  *  plants, knotted to their stems and sagging between them, with a few of their leaves on it (owner, 2026-12-04:
  *  it had to belong with the flowers). Otherwise a plain line across, for a box on its own. `inset`: how far in
  *  from each side the plants' stems stand, when they are not the side plants; a tied line's `className` places
- *  it, in place of standing just above its block */
+ *  it, in place of standing just above its block. A tied line arrives with its stop (StoryArrival): the rope is
+ *  in two halves, each pulled out from its knot to the middle (owner, 2026-12-04: the line was there from the
+ *  start while everything round it arrived). Each half is its own drawing and none is mirrored: GSAP reads a
+ *  mirrored element as turned half round */
 export function Line({ className = "", tied = false, inset = STEM }: { className?: string; tied?: boolean; inset?: string }) {
   if (!tied) {
     return (
@@ -42,9 +45,12 @@ export function Line({ className = "", tied = false, inset = STEM }: { className
     );
   }
   return (
-    <div className={`pointer-events-none absolute h-[26px] ${className || "-top-[26px]"}`} style={{ left: inset, right: inset }} aria-hidden="true">
-      <svg viewBox="0 0 1200 26" preserveAspectRatio="none" className={`absolute inset-0 h-full w-full overflow-visible ${ROPE}`}>
-        <path d="M0 6 C 150 16 400 20 600 20 S 1050 16 1200 6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    <div className={`story-plants entra pointer-events-none absolute h-[26px] ${className || "-top-[26px]"}`} style={{ left: inset, right: inset }} aria-hidden="true">
+      <svg viewBox="0 0 600 26" preserveAspectRatio="none" className={`story-pull absolute inset-y-0 left-0 h-full w-1/2 origin-left overflow-visible ${ROPE}`}>
+        <path d="M0 6 C 150 16 400 20 600 20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <svg viewBox="600 0 600 26" preserveAspectRatio="none" className={`story-pull absolute inset-y-0 right-0 h-full w-1/2 origin-right overflow-visible ${ROPE}`}>
+        <path d="M1200 6 C 1050 16 800 20 600 20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <Tie className="-left-3" />
       <Tie className="-right-3 -scale-x-100" />
