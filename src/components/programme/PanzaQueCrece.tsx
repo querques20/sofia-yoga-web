@@ -15,7 +15,8 @@ import {
 } from "../ilustraciones/partes";
 import { ALTURA_INICIAL, ESCALA_FLOR, florAbierta, FORMAS, HOJA, hojaEn, HOJAS, NERVIO, puntoDelTallo, redondo, TALLO } from "./panza";
 
-function Planta() {
+/** the plant that grows beside the figure (panza.ts, crecerPlanta): also beside the mother of the postnatal card */
+export function Planta() {
   const punta = puntoDelTallo(ALTURA_INICIAL);
   const flor = florAbierta(0);
   return (

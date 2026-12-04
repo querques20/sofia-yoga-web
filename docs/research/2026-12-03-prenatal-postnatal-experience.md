@@ -198,6 +198,56 @@ What it means for the page: say plainly that the classes start in 2027, make the
 it starts», keep the same six moments as prenatal, and give the baby its own place once Sofia says whether babies
 come.
 
+### How the peers word «when can I start again» (2026-12-04)
+
+Asked by Mateo for the information only, not the layout. Eleven of the pages above that give a number of weeks
+were opened and the sentence around it read. [read · curl of each page, the sentence around the number · 2026-12-04 · author]
+
+- 10 of 11 say it in one or two sentences; none tells it as steps with a paragraph under each.
+- 5 put it as a question the reader would ask («When can I start postnatal yoga?», «Quand reprendre le yoga après
+  l'accouchement ?»), as a heading or in the questions.
+- 5 tie it to a health professional's word (the postnatal check, «clearance», «l'avis de votre professionnel de
+  santé»); 3 give a later number after a caesarean.
+- The shortest complete one: «From 6 weeks after a vaginal birth, or 8 weeks after a caesarean, once you've had
+  your postnatal check with your GP or midwife.»
+
+Applied: the stop keeps Sofia's three steps, which no peer has, but each is a short name and one line; the lines
+that explained the hospital's calendar are cut.
+
+### What the peers say the practice does (2026-12-04)
+
+Asked by Mateo to make each page's information section fuller: «donde se expliquen cosas, del bien que le hace al
+cuerpo». The 68 peer pages were read again, 63 of them readable, and each searched for thirteen themes in French,
+English and Spanish (`benefits.py`, `peers-benefits.jsonl`). A theme counts once per page, wherever it is named.
+[tested · `python3 -I benefits.py peers.json benefits.jsonl` · 2026-12-04 · author]
+
+| Theme | Prenatal pages (16) | Postnatal pages (13) | Pages with both (34) |
+|---|---|---|---|
+| Stress, calm, rest | 12 | 13 | 27 |
+| Back, posture | 11 | 10 | 20 |
+| Strength, tone | 11 | 10 | 24 |
+| Breath | 11 | 7 | 23 |
+| Mobility, suppleness | 10 | 5 | 9 |
+| Sleep, tiredness, energy | 7 | 9 | 17 |
+| Pelvic floor | 6 | 7 | 21 |
+| Other mothers, community | 5 | 8 | 20 |
+| Core, belly, diastasis | 4 | 7 | 13 |
+| Preparing for the birth | 5 | 2 | 14 |
+| Time for yourself | 1 | 6 | 7 |
+| Bond with the baby | 2 | 5 | 9 |
+
+- The same four lead both pages: calm, the back, strength and the breath. Prenatal adds mobility; postnatal adds
+  tiredness and energy, other mothers, the belly and time for oneself.
+- The wording is a list of short lines under «Les bienfaits» or «Pourquoi pratiquer», several of them medical
+  («reduces the risk of preterm labor», «améliore le sommeil»). None of the lines read gives a source.
+- A word match is a theme named, not a claim checked: «dos» also matches a class for the back in a menu.
+
+What it means for the pages: a section of what the practice brings is the convention, and four to six short lines
+fill it. On Sofia's site a line that would need a source is cut (her rule, 2026-12-01), so ours stay with what a
+mother feels and does (breathing, the back, strength, calm, a moment for herself) and with what Sofia has said
+herself (her exercises help the pelvic floor's mobility, stability and strength; they help reduce a diastasis).
+Applied so far: the postnatal card «Ton corps, étape par étape», whose lines are ours and provisional.
+
 ## Still missing
 
 - Smoothness at 240 Hz and on a real phone: headless Chrome is 60 Hz with the GPU off.
@@ -229,4 +279,68 @@ come.
 - stayveluwe.com's second section: a left-aligned title, one line, three drawn cards with wavy edges, each with a name and two facts. [tested · screenshots `vel2-04`, `vel2-06` · 2026-12-04 · author]
 - Options put to the owner: three drawn cards (Veluwe's form), one scene with the cautions as small print, or words only. Not decided here.
 - Second look, centred blocks with pictures on both sides (owner's ask): 12 sites scanned, 3 have one. headspace.com: heading and button centred, small round portraits scattered left and right, figures under. peanut-app.io: three centred columns, a picture under each, a line of proof and one button below. hibobbie.com: big centred heading, a paragraph, two buttons side by side (the main one and one for the newcomer). finchcare.com, flo.health, helloclue.com, duolingo.com, notion.com, lovevery.com, stayveluwe.com, howwefeel.org: none found by the scan; mailchimp.com's hit was a pop-up. [tested · `node centre.mjs <url> <outDir>` (kept outside the repo) · 2026-12-04 · author]
+
+## Sixth round (2026-12-04): the time after the birth, and the form of the information sections
+
+Asked by the owner: the postnatal card should go by time (weeks or months) with true information, and the
+information sections of both pages need references.
+
+### What the health bodies say, by period
+
+Collected by a helper (Sonnet) from the pages themselves. Rows marked `summary` came through a page summariser
+and were not checked word by word; rows marked `PDF` were read in the PDF's text. None was re-opened by the author.
+
+| Period | What is said | Who | Tag |
+|---|---|---|---|
+| First weeks | Bleeding usually stops after 6 to 8 weeks | NHS, nhs.uk/pregnancy/labour-and-birth/early-days | summary |
+| First weeks | The pelvic floor can be felt again from the day after the birth | Promotion Santé Suisse brochure on hepa.admin.ch | PDF |
+| First weeks | Light activity as soon as possible; moderate from 4 weeks | CHUV, «Bouger pendant et après la grossesse» | summary |
+| First weeks | Walking can start at once, at low to moderate intensity | sante.fr, «L’activité physique après l’accouchement» | summary |
+| 6 to 12 weeks | Postnatal check at 6 to 8 weeks | NHS, «Your post-pregnancy body» | summary |
+| 6 to 12 weeks | The gap between the abdominal muscles is usually back by 8 weeks | NHS, same page | summary |
+| 6 to 12 weeks | Pelvic floor rehabilitation is done two or three months after the birth | HUG, «Rééducation du périnée après accouchement» | summary |
+| 6 to 12 weeks | Impact (running, jumping) from 6 weeks, gradually | CHUV | summary |
+| 6 to 12 weeks | More intense activity 6 to 8 weeks after a vaginal birth | sante.fr | summary |
+| 3 to 6 months | Running is not advised before 3 months | Goom, Donnelly, Brockwell 2019 (professional guideline) | PDF |
+| 3 to 6 months | The pelvic floor muscle's recovery is at its most by 4 to 6 months | same | PDF |
+| 6 to 12 months | A caesarean's abdominal fascia has 73 to 93 % of its strength at 6 to 7 months | same | PDF |
+
+- The numbers disagree: moderate activity is 4 weeks (CHUV), 6 to 8 weeks (sante.fr) or «within 12 weeks»
+  (INSPQ); CHUV says the timing does not depend on the kind of birth, sante.fr and Goom say a caesarean takes
+  longer. [snippet · helper's report · 2026-12-04 · vendor pages]
+- Nothing solid says what postnatal yoga does after a number of weeks of practice. The one review opened
+  (Munns et al., Heliyon 2024, 6 studies, 377 women, programmes of 4 to 12 weeks) is on mood only and gives no
+  result by week; its authors call the evidence limited. [snippet · helper's report · 2026-12-04 · author]
+- Not opened: ACOG (payment wall), HAS and WHO (403), RCOG. Nothing found on tiredness by period.
+- Applied: the card goes by time after the birth, in Sofia's own three steps, without week numbers and without
+  a claim about what yoga does after N weeks (`IntensityScene`). Its lines say only what the rows above agree
+  on: rest and walking first, the check and the rehabilitation before her class, strength later.
+
+### The form of the information sections
+
+Ten sites re-opened at 1440 × 900 and scrolled (`ref.mjs`, screenshots, 2026-12-04, author) [tested]:
+
+- stayveluwe.com (entered past its sound gate): its information is never a grid of text boxes. Three drawn cards
+  with a name and two facts; a painting with dots that open speech bubbles; a drawing at the left with a title,
+  two lines and a button at its right. The drawing carries each section.
+- hibobbie.com: one subject in the middle (a baby) with what the product gives written at its sides.
+- headspace.com: a row of tabs over one large coloured panel.
+- peanut-app.io, flo.health, helloclue.com: rows of icons with a line each, photos, no drawing.
+- The four yoga pages (yay-yoga.com, lushtums.co.uk/new-mum, inclusive-yoga.fr, theyogarden.ch): bullet lists
+  of «bienfaits» beside a photo, or pastel boxes of text (LushTums). None draws.
+- Applied: «Ce que la pratique t’apporte» is five lines along one drawn plant (`WhatItBrings`), Bobbie's form
+  with a plant as the subject, since the woman is already the subject of the card above. No page found does
+  exactly this: the plant is ours.
+- Second ask (owner, same day): a reference for the closing part («Périnée et diastase», «Avant de venir»),
+  «something at the left and something at the right». From the same screenshots: stayveluwe.com's shop block is
+  a drawing at the left with a title, two lines and a button at the right; headspace.com's panel is text at the
+  left and a picture at the right; hibobbie.com's «It's not a secret» has its title at the left and its claims at
+  the right. None of the ten is a «can / cannot» section: only the left-and-right form is taken. Applied:
+  `CanCannot` and `BeforeYouCome` are laid left and right on a computer. [tested · the screenshots above]
+- Third ask (owner, same day): he liked neither form of the closing part and asked for the top reference's.
+  stayveluwe.com again, at full size (`vel-2`, `vel-6`): its blocks are a picture with a wavy hand-cut edge, a
+  title and one or two lines beside or under it, and no box of text anywhere. Applied: `WavyPicture` beside
+  plain text in `CanCannot` and `BeforeYouCome`. [tested · screenshots · 2026-12-04 · author]
+- Outcome (owner, same day): the closing part was taken out of both pages in all three forms, to be settled
+  with Sofia; `CanCannot`, `BeforeYouCome` and `WavyPicture` no longer exist.
 

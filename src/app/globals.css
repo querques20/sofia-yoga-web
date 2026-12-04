@@ -1160,3 +1160,41 @@ html:not(.js) .entrada {
     transform: translateY(0);
   }
 }
+
+/* A stop that asks two questions in the same boxes (StorySwap). By default the two follow each other down the
+   page. On a computer, with motion and script, the stop waits in the middle of the screen for the 125svh its foot
+   adds (a spacer, not padding: a sticky box only moves inside its parent's content), and the second question
+   takes the place of the first part of the way */
+.story-swap-paired {
+  display: none;
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .js .story-swap-paired {
+    display: block;
+  }
+
+  .js .story-swap-sequential {
+    display: none;
+  }
+
+  .js .story-swap-paired [data-face="1"] {
+    opacity: 0;
+  }
+
+  .js .story-swap::after {
+    display: block;
+    height: 125svh;
+    content: "";
+  }
+
+  .js .story-swap-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 5.5rem 2rem;
+  }
+}

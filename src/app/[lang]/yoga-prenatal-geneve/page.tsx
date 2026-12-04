@@ -12,7 +12,9 @@ import { ComeHome, type FactBox } from "@/components/scene/ComeHome";
 import { GardenScene } from "@/components/scene/GardenScene";
 import { SidePlants } from "@/components/scene/SidePlants";
 import { LeafCurtain } from "@/components/scene/LeafCurtain";
+import { ReasonMark } from "@/components/scene/ReasonMark";
 import { StoryArrival } from "@/components/scene/StoryArrival";
+import { WhatItBrings, type TextosWhatItBrings } from "@/components/scene/WhatItBrings";
 import { StoryStop } from "@/components/scene/StoryStop";
 import { TrimesterScene, type TextosTrimesterScene } from "@/components/programme/TrimesterScene";
 import { enlaceWhatsApp, MENSAJES } from "@/lib/contacto";
@@ -83,6 +85,18 @@ const fr = {
     foto: "Un groupe assis en cercle dans une salle lumineuse",
     boton: "Réserver mon premier cours",
   } satisfies TextosPreviewClass,
+  // what the practice brings, in five short lines (WhatItBrings). Ours and provisional until Sofia reads them:
+  // what a mother feels and does, and what she has said of her exercises. Nothing that would need a source
+  aporta: {
+    titulo: "Ce que la pratique t’apporte",
+    items: [
+      { id: "breath", titulo: "Le souffle", texto: "Respirer avec ton corps qui change." },
+      { id: "back", titulo: "Le dos", texto: "Délier le dos, qui porte de plus en plus." },
+      { id: "strength", titulo: "La force", texto: "Garder des appuis stables, en douceur." },
+      { id: "calm", titulo: "Le calme", texto: "Ralentir et relâcher, le temps d’un cours." },
+      { id: "you", titulo: "Un moment pour toi", texto: "Un temps pour toi et ton bébé." },
+    ],
+  } satisfies TextosWhatItBrings,
   // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
   // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
   escena: {
@@ -191,6 +205,18 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       foto: "A group sitting in a circle in a bright room",
       boton: "Book my first class",
     },
+    // what the practice brings, in five short lines (WhatItBrings). Ours and provisional until Sofia reads them:
+    // what a mother feels and does, and what she has said of her exercises. Nothing that would need a source
+    aporta: {
+      titulo: "What the practice brings you",
+      items: [
+        { id: "breath", titulo: "Breath", texto: "Breathing with a body that is changing." },
+        { id: "back", titulo: "Your back", texto: "Easing a back that carries more and more." },
+        { id: "strength", titulo: "Strength", texto: "Keeping steady support, gently." },
+        { id: "calm", titulo: "Calm", texto: "Slowing down and letting go, for one class." },
+        { id: "you", titulo: "A moment for you", texto: "Time for you and your baby." },
+      ],
+    },
     // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
     // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
     escena: {
@@ -295,6 +321,18 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       foto: "Un grupo sentado en círculo en una sala luminosa",
       boton: "Reservar mi primera clase",
     },
+    // what the practice brings, in five short lines (WhatItBrings). Ours and provisional until Sofia reads them:
+    // what a mother feels and does, and what she has said of her exercises. Nothing that would need a source
+    aporta: {
+      titulo: "Lo que te aporta la práctica",
+      items: [
+        { id: "breath", titulo: "La respiración", texto: "Respirar con un cuerpo que cambia." },
+        { id: "back", titulo: "La espalda", texto: "Soltar la espalda, que carga cada vez más." },
+        { id: "strength", titulo: "La fuerza", texto: "Mantener apoyos estables, con suavidad." },
+        { id: "calm", titulo: "La calma", texto: "Bajar el ritmo y soltar, durante una clase." },
+        { id: "you", titulo: "Un momento para ti", texto: "Un tiempo para ti y tu bebé." },
+      ],
+    },
     // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
     // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
     escena: {
@@ -348,34 +386,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return metadatos(idioma, "/yoga-prenatal-geneve", TEXTOS[idioma].meta);
 }
 
-/** the small drawing over each of the three reasons: a smile, a belly that grows, a leaf */
-function ReasonMark({ id }: { id: string }) {
-  return (
-    <svg viewBox="0 0 56 56" className="h-14 w-14" fill="none" stroke="#7A6193" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="28" cy="28" r="26" fill="#F5EFE9" stroke="none" />
-      {id === "asyouare" && (
-        <>
-          <path d="M19 31 C 22.5 38 33.5 38 37 31" />
-          <path d="M22 22 L 22 24 M 34 22 L 34 24" />
-        </>
-      )}
-      {id === "adapts" && (
-        <>
-          <circle cx="12.5" cy="33" r="4" />
-          <circle cx="24" cy="31" r="6" />
-          <circle cx="39.5" cy="28.5" r="8.5" />
-        </>
-      )}
-      {id === "gentle" && (
-        <>
-          <path d="M17 39 C 17 26 26 17.5 40 16.5 C 40 30 31 39 17 39 Z" />
-          <path d="M17 39 C 23 32 29 26 34.5 21.5" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 export default async function YogaPrenatal() {
   const idioma = await idiomaActual();
   const t = TEXTOS[idioma];
@@ -413,17 +423,20 @@ export default async function YogaPrenatal() {
 
       <StoryArrival>
         <StoryStop id="pour-qui">
-          {/* the question and its yes, between the garden's plants: they stand behind the outer boxes */}
+          {/* the question and its yes, between the garden's plants: they stand behind the outer hills, low enough
+              for their feet to be hidden where the hill's shoulder falls */}
           <div className="relative w-full">
             <h2 className="titre text-[clamp(2.3rem,4.8vw,3.8rem)]">{t.pourQui.titulo}</h2>
             <p className="story-say entra mx-auto mt-5 max-w-[30rem] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.25] text-balance">{t.pourQui.destacado}</p>
-            <SidePlants className="story-plants entra absolute -bottom-[4.6rem] left-0 w-[clamp(9rem,17vw,15rem)] max-lg:hidden" />
-            <SidePlants className="story-plants entra absolute right-0 -bottom-[4.6rem] w-[clamp(9rem,17vw,15rem)] -scale-x-100 max-lg:hidden" />
+            <SidePlants className="story-plants entra absolute -bottom-[6.2rem] left-0 w-[clamp(9rem,17vw,15rem)] max-lg:hidden" />
+            <SidePlants className="story-plants entra absolute right-0 -bottom-[6.2rem] w-[clamp(9rem,17vw,15rem)] -scale-x-100 max-lg:hidden" />
           </div>
-          {/* three reasons to come, each in its box, side by side and of one weight */}
-          <ul className="story-then entra relative mt-10 grid w-full gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-6">
+          {/* three reasons to come, each in its box, side by side and of one weight. The boxes are hills, round on
+              top, and come up one after another: it is what tells this stop from the postnatal one, whose boxes
+              hang from a washing line (owner, 2026-12-04: alike, but each with something of its own) */}
+          <ul className="relative mt-10 grid w-full gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-6">
             {t.reasons.map((reason) => (
-              <li key={reason.id} className="flex flex-col items-center rounded-[1.75rem] bg-salvia-clara px-7 py-10 lg:py-14">
+              <li key={reason.id} className="story-then entra flex flex-col items-center rounded-t-[50%_4.5rem] rounded-b-[1.75rem] bg-salvia-clara px-7 pt-14 pb-10 lg:pt-[4.5rem] lg:pb-14">
                 <ReasonMark id={reason.id} />
                 <p className="mt-5 max-w-[19rem] text-[1.25rem] leading-snug font-medium">{reason.texto}</p>
                 <p className="mt-2 max-w-[19rem] text-[1rem] leading-relaxed opacity-75">{reason.detalle}</p>
@@ -448,6 +461,10 @@ export default async function YogaPrenatal() {
         <PreviewClass id="cours" t={t.cours} mensaje="prenatal" detail="flowers" />
       </div>
       <TrimesterScene id="trimestres" t={t.escena} />
+      {/* the page's own information: what she says before a first class */}
+      <StoryArrival>
+        <WhatItBrings id="apports" t={t.aporta} kind="stem" />
+      </StoryArrival>
       {/* the end of the day at the house: the practical facts in four boxes, and the ask */}
       <StoryArrival>
         <ComeHome
