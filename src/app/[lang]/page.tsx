@@ -53,10 +53,7 @@ const fr = {
   // decision still to take. The prenatal page shows the same scene with its own texts
   programme: {
     titulo: ["Ton corps, trimestre par", "trimestre"],
-    intro: [
-      "Chaque grossesse est différente. Voici ce qui change souvent, et comment la pratique s’adapte selon les recommandations.",
-      "Toujours avec l’accord de ta sage-femme ou de ta gynécologue.",
-    ],
+    intro: "Chaque grossesse est différente. Voici ce qui change souvent, et comment la pratique s’adapte.",
     masInfo: "Tout sur le yoga prénatal",
     trimestre: "trimestre",
     cuerpo: "Ton corps",
@@ -100,7 +97,6 @@ const fr = {
   // she has not given a video yet: the frame says so. The photo is one of the Home's, provisional as they are
   apercu: {
     titulo: "Aperçu d’un cours",
-    texto: "Regarde à quoi ressemble un cours avant de te décider.",
     foto: "Un groupe assis en cercle dans une salle lumineuse",
     boton: "Réserver mon premier cours",
   } satisfies TextosPreviewClass,
@@ -162,10 +158,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     // decision still to take. The prenatal page shows the same scene with its own texts
     programme: {
       titulo: ["Your body, trimester by", "trimester"],
-      intro: [
-        "Every pregnancy is different. Here is what often changes, and how the practice adapts according to the recommendations.",
-        "Always with the go-ahead of your midwife or gynaecologist.",
-      ],
+      intro: "Every pregnancy is different. Here is what often changes, and how the practice adapts.",
       masInfo: "All about prenatal yoga",
       trimestre: "trimester",
       cuerpo: "Your body",
@@ -207,7 +200,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     },
     apercu: {
       titulo: "Preview a class",
-      texto: "See what a class looks like before you decide.",
       foto: "A group sitting in a circle in a bright room",
       boton: "Book my first class",
     },
@@ -264,10 +256,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     // decision still to take. The prenatal page shows the same scene with its own texts
     programme: {
       titulo: ["Tu cuerpo, trimestre a", "trimestre"],
-      intro: [
-        "Cada embarazo es diferente. Esto es lo que suele cambiar, y cómo se adapta la práctica según las recomendaciones.",
-        "Siempre con el visto bueno de tu matrona o de tu ginecóloga.",
-      ],
+      intro: "Cada embarazo es diferente. Esto es lo que suele cambiar, y cómo se adapta la práctica.",
       masInfo: "Todo sobre el yoga prenatal",
       trimestre: "trimestre",
       cuerpo: "Tu cuerpo",
@@ -309,7 +298,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     },
     apercu: {
       titulo: "Mira una clase",
-      texto: "Mira cómo es una clase antes de decidirte.",
       foto: "Un grupo sentado en círculo en una sala luminosa",
       boton: "Reservar mi primera clase",
     },
@@ -353,7 +341,7 @@ export default async function Accueil() {
       <Invitation t={t.invitation} />
       {/* one scene: the look at a class waits in place while the band rises over it (globals.css) */}
       <div className="apercu-scene">
-        <PreviewClass t={t.apercu} />
+        <PreviewClass t={t.apercu} detail="leaves" />
         <Closing t={t.cierre} voces={t.temoignages} />
       </div>
       <Bande t={t.bande} />

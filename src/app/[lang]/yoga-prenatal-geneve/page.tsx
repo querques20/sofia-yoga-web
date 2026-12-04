@@ -6,22 +6,22 @@ import { AConfirmer } from "@/components/pagina/AConfirmer";
 import { EnteteDePage, Mano } from "@/components/pagina/EnteteDePage";
 import { Embarazada } from "@/components/ilustraciones/Embarazada";
 import { IlustracionQueRespira } from "@/components/pagina/IlustracionQueRespira";
-import { InfosPratiques } from "@/components/pagina/InfosPratiques";
-import { PedirInfos } from "@/components/pagina/PedirInfos";
 import { Questions } from "@/components/pagina/Questions";
 import { Souligne } from "@/components/pagina/Souligne";
-import { VisualDeFlor } from "@/components/pagina/VisualDeFlor";
+import { ComeHome, type FactBox } from "@/components/scene/ComeHome";
 import { GardenScene } from "@/components/scene/GardenScene";
+import { SidePlants } from "@/components/scene/SidePlants";
 import { LeafCurtain } from "@/components/scene/LeafCurtain";
-import { StoryPath } from "@/components/scene/StoryPath";
+import { StoryArrival } from "@/components/scene/StoryArrival";
 import { StoryStop } from "@/components/scene/StoryStop";
 import { TrimesterScene, type TextosTrimesterScene } from "@/components/programme/TrimesterScene";
-import { CONTACTO, enlaceWhatsApp, MENSAJES } from "@/lib/contacto";
+import { enlaceWhatsApp, MENSAJES } from "@/lib/contacto";
 import { idiomaActual, interfaz } from "@/lib/idioma-actual";
 import type { Idioma } from "@/lib/idiomas";
 import { metadatos } from "@/lib/metadatos";
 import { PREGUNTAS_PRENATAL } from "@/contenido/preguntas";
 import { DatosEstructurados } from "@/components/pagina/DatosEstructurados";
+import { PreviewClass, type TextosPreviewClass } from "@/components/home/PreviewClass";
 import { preguntasFrecuentes, servicio } from "@/lib/datos-estructurados";
 
 // los textos de la página en cada idioma (EN y ES, borrador para revisión nativa). Contenido de salud: se
@@ -44,48 +44,50 @@ const fr = {
   ilustracion: "Une femme enceinte de profil, les yeux fermés, une main posée sur le ventre",
   pourQui: {
     titulo: "C’est pour moi ?",
-    destacado: "Si tu es enceinte et que tu as envie de bouger, oui. Nul besoin d’être fort.e ou souple, viens comme tu es :)",
-    invitar: "Tu te reconnais ? Dis-moi à combien de semaines tu es, je te réponds.",
-    asunto: "Yoga prénatal",
+    destacado: "Si tu es enceinte et que tu as envie de bouger, oui.",
   },
-  avisos: [
-      {
-        id: "acuerdo",
-        texto: (
-          <>
-            Avec l’<Souligne forma="rond">accord</Souligne> de ta sage-femme ou de ta gynécologue.
-          </>
-        ),
-        detalle: "Je ne te demande aucun document.",
-      },
-      {
-        id: "profesion",
-        texto: (
-          <>
-            Je ne suis pas <Souligne>physiothérapeute</Souligne>.
-          </>
-        ),
-        detalle: "Je suis professeure de yoga, formée en yoga pré et postnatal.",
-      },
-      {
-        id: "riesgo",
-        texto: (
-          <>
-            En cas de placenta prævia ou de grossesse <Souligne>à risque</Souligne>, je ne peux pas t’accompagner.
-          </>
-        ),
-      },
-    ],
+  // what the three boxes say: words the page already had (her answer to «I have never done yoga», the
+  // trimesters' intro and first trimester), put as reasons to come (owner, 2026-12-04)
+  reasons: [
+    {
+      id: "asyouare",
+      texto: (
+        <>
+          Viens <Souligne>comme tu es</Souligne> :)
+        </>
+      ),
+      detalle: "Nul besoin d’être fort.e ou souple.",
+    },
+    {
+      id: "adapts",
+      texto: (
+        <>
+          Chaque grossesse est <Souligne>différente</Souligne>.
+        </>
+      ),
+      detalle: "La pratique s’adapte, trimestre par trimestre.",
+    },
+    {
+      id: "gentle",
+      texto: (
+        <>
+          Une pratique <Souligne>douce</Souligne> suffit.
+        </>
+      ),
+      detalle: "Même les jours difficiles.",
+    },
+  ],
   // the class stop says what the home says of its class preview; the video is Sofia's to send
-  cours: { titulo: "Aperçu d’un cours", texto: "Regarde à quoi ressemble un cours avant de te décider." },
+  cours: {
+    titulo: "Aperçu d’un cours",
+    foto: "Un groupe assis en cercle dans une salle lumineuse",
+    boton: "Réserver mon premier cours",
+  } satisfies TextosPreviewClass,
   // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
   // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
   escena: {
     titulo: ["Ton corps, trimestre par", "trimestre"],
-    intro: [
-      "Chaque grossesse est différente. Voici ce qui change souvent, et comment la pratique s’adapte.",
-      "Toujours avec l’accord de ta sage-femme ou de ta gynécologue.",
-    ],
+    intro: "Chaque grossesse est différente. Voici ce qui change souvent, et comment la pratique s’adapte.",
     trimestre: "trimestre",
     cuerpo: "Ton corps",
     practica: "La pratique",
@@ -116,18 +118,16 @@ const fr = {
   } satisfies TextosTrimesterScene,
   // lo que sabemos del curso; lo demás lo tiene que confirmar Sofía
   infos: {
-    datos: [
-      { dato: "Où", valor: <>À Genève. Le lieu est <AConfirmer /></> },
-      { dato: "Quand", valor: <>Le jour et l’horaire sont <AConfirmer /></> },
-      { dato: "Dès quelle semaine", valor: <AConfirmer /> },
-      { dato: "Durée", valor: <AConfirmer /> },
-      { dato: "Tarif", valor: <AConfirmer /> },
-      { dato: "Paiement", valor: <AConfirmer /> },
-      { dato: "Langue", valor: "Français" },
-      { dato: "Avec qui", valor: "Sofia Costa, professeure de yoga, formée en yoga pré et postnatal" },
-    ],
-    nota: "Les cours ne sont pas remboursés par l’assurance complémentaire.",
-    pedir: "Le lieu, l’horaire et le tarif arrivent bientôt. En attendant, écris-moi en me disant à combien de semaines tu es : je te réponds avec les détails.",
+    // one line under the title: her sentence, cut to its first half and its ask (owner, 2026-12-04)
+    lead: "Le lieu, l’horaire et le tarif arrivent bientôt. En attendant, écris-moi.",
+    // four boxes of one shape: a name, what is known in large, one small line. What she has not confirmed shows
+    // the pill; «from which week» and the payment come back as boxes' lines when she gives them
+    boxes: [
+      { mark: "where", title: "Où", value: "À Genève", detail: <>Le lieu est <AConfirmer /></> },
+      { mark: "when", title: "Quand", value: <AConfirmer />, detail: "Le jour, l’horaire et la durée" },
+      { mark: "price", title: "Tarif", value: <AConfirmer />, detail: "Les cours ne sont pas remboursés par l’assurance complémentaire." },
+      { mark: "who", title: "Avec qui", value: "Sofia Costa", detail: "Professeure de yoga, formée en yoga pré et postnatal. En français." },
+    ] satisfies FactBox[],
   },
 };
 
@@ -152,48 +152,50 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     ilustracion: "A pregnant woman in profile, her eyes closed, one hand resting on her belly",
     pourQui: {
       titulo: "Is it for me?",
-      destacado: "If you’re pregnant and feel like moving, yes. You don’t need to be strong or flexible, come as you are :)",
-      invitar: "Sound like you? Tell me how many weeks along you are and I’ll reply.",
-      asunto: "Prenatal yoga",
+      destacado: "If you’re pregnant and feel like moving, yes.",
     },
-    avisos: [
-        {
-          id: "acuerdo",
-          texto: (
-            <>
-              With the <Souligne forma="rond">approval</Souligne> of your midwife or gynaecologist.
-            </>
-          ),
-          detalle: "I don’t ask you for any documents.",
-        },
-        {
-          id: "profesion",
-          texto: (
-            <>
-              I’m not a <Souligne>physiotherapist</Souligne>.
-            </>
-          ),
-          detalle: "I’m a yoga teacher, trained in pre- and postnatal yoga.",
-        },
-        {
-          id: "riesgo",
-          texto: (
-            <>
-              If you have placenta praevia or a <Souligne>high-risk</Souligne> pregnancy, I can’t work with you.
-            </>
-          ),
-        },
-      ],
+    // what the three boxes say: words the page already had (her answer to «I have never done yoga», the
+    // trimesters' intro and first trimester), put as reasons to come (owner, 2026-12-04)
+    reasons: [
+      {
+        id: "asyouare",
+        texto: (
+          <>
+            Come <Souligne>as you are</Souligne> :)
+          </>
+        ),
+        detalle: "You don’t need to be strong or flexible.",
+      },
+      {
+        id: "adapts",
+        texto: (
+          <>
+            Every pregnancy is <Souligne>different</Souligne>.
+          </>
+        ),
+        detalle: "The practice adapts, trimester by trimester.",
+      },
+      {
+        id: "gentle",
+        texto: (
+          <>
+            A <Souligne>gentle</Souligne> practice is enough.
+          </>
+        ),
+        detalle: "Even on difficult days.",
+      },
+    ],
     // the class stop says what the home says of its class preview; the video is Sofia's to send
-    cours: { titulo: "Preview a class", texto: "See what a class looks like before you decide." },
+    cours: {
+      titulo: "Preview a class",
+      foto: "A group sitting in a circle in a bright room",
+      boton: "Book my first class",
+    },
     // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
     // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
     escena: {
       titulo: ["Your body, trimester by", "trimester"],
-      intro: [
-        "Every pregnancy is different. Here is what often changes, and how the practice adapts.",
-        "Always with the go-ahead of your midwife or gynaecologist.",
-      ],
+      intro: "Every pregnancy is different. Here is what often changes, and how the practice adapts.",
       trimestre: "trimester",
       cuerpo: "Your body",
       practica: "The practice",
@@ -223,18 +225,16 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       trimestresAria: "The three trimesters",
     },
     infos: {
-      datos: [
-        { dato: "Where", valor: <>In Geneva. The venue is <AConfirmer /></> },
-        { dato: "When", valor: <>The day and time are <AConfirmer /></> },
-        { dato: "From which week", valor: <AConfirmer /> },
-        { dato: "Duration", valor: <AConfirmer /> },
-        { dato: "Price", valor: <AConfirmer /> },
-        { dato: "Payment", valor: <AConfirmer /> },
-        { dato: "Language", valor: "French" },
-        { dato: "With whom", valor: "Sofia Costa, yoga teacher, trained in pre- and postnatal yoga" },
+      // one line under the title: her sentence, cut to its first half and its ask (owner, 2026-12-04)
+      lead: "The venue, time and price are coming soon. In the meantime, write to me.",
+      // four boxes of one shape: a name, what is known in large, one small line. What she has not confirmed shows
+      // the pill; «from which week» and the payment come back as boxes' lines when she gives them
+      boxes: [
+        { mark: "where", title: "Where", value: "In Geneva", detail: <>The venue is <AConfirmer /></> },
+        { mark: "when", title: "When", value: <AConfirmer />, detail: "The day, time and duration" },
+        { mark: "price", title: "Price", value: <AConfirmer />, detail: "The classes are not reimbursed by supplementary health insurance." },
+        { mark: "who", title: "With whom", value: "Sofia Costa", detail: "Yoga teacher, trained in pre- and postnatal yoga. In French." },
       ],
-      nota: "The classes are not reimbursed by supplementary health insurance.",
-      pedir: "The venue, time and price are coming soon. In the meantime, write to me and tell me how many weeks along you are: I’ll reply with the details.",
     },
   },
   es: {
@@ -256,48 +256,50 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     ilustracion: "Una mujer embarazada de perfil, con los ojos cerrados y una mano sobre el vientre",
     pourQui: {
       titulo: "¿Es para mí?",
-      destacado: "Si estás embarazada y tienes ganas de moverte, sí. No hace falta ser fuerte ni flexible, ven como estés :)",
-      invitar: "¿Te reconoces? Dime de cuántas semanas estás y te respondo.",
-      asunto: "Yoga prenatal",
+      destacado: "Si estás embarazada y tienes ganas de moverte, sí.",
     },
-    avisos: [
-        {
-          id: "acuerdo",
-          texto: (
-            <>
-              Con la <Souligne forma="rond">aprobación</Souligne> de tu matrona o de tu ginecóloga.
-            </>
-          ),
-          detalle: "No te pido ningún documento.",
-        },
-        {
-          id: "profesion",
-          texto: (
-            <>
-              No soy <Souligne>fisioterapeuta</Souligne>.
-            </>
-          ),
-          detalle: "Soy profesora de yoga, formada en yoga pre y posnatal.",
-        },
-        {
-          id: "riesgo",
-          texto: (
-            <>
-              En caso de placenta previa o de embarazo <Souligne>de riesgo</Souligne>, no puedo acompañarte.
-            </>
-          ),
-        },
-      ],
+    // what the three boxes say: words the page already had (her answer to «I have never done yoga», the
+    // trimesters' intro and first trimester), put as reasons to come (owner, 2026-12-04)
+    reasons: [
+      {
+        id: "asyouare",
+        texto: (
+          <>
+            Ven <Souligne>como estés</Souligne> :)
+          </>
+        ),
+        detalle: "No hace falta ser fuerte ni flexible.",
+      },
+      {
+        id: "adapts",
+        texto: (
+          <>
+            Cada embarazo es <Souligne>diferente</Souligne>.
+          </>
+        ),
+        detalle: "La práctica se adapta, trimestre a trimestre.",
+      },
+      {
+        id: "gentle",
+        texto: (
+          <>
+            Basta con una práctica <Souligne>suave</Souligne>.
+          </>
+        ),
+        detalle: "También los días difíciles.",
+      },
+    ],
     // the class stop says what the home says of its class preview; the video is Sofia's to send
-    cours: { titulo: "Mira una clase", texto: "Mira cómo es una clase antes de decidirte." },
+    cours: {
+      titulo: "Mira una clase",
+      foto: "Un grupo sentado en círculo en una sala luminosa",
+      boton: "Reservar mi primera clase",
+    },
     // the scene that tells the three trimesters as the page scrolls (TrimesterScene). Our lines, shortened from
     // the list that was here; provisional until Sofia sends hers. No «according to the recommendations»: her word
     escena: {
       titulo: ["Tu cuerpo, trimestre a", "trimestre"],
-      intro: [
-        "Cada embarazo es diferente. Esto es lo que suele cambiar, y cómo se adapta la práctica.",
-        "Siempre con el visto bueno de tu matrona o de tu ginecóloga.",
-      ],
+      intro: "Cada embarazo es diferente. Esto es lo que suele cambiar, y cómo se adapta la práctica.",
       trimestre: "trimestre",
       cuerpo: "Tu cuerpo",
       practica: "La práctica",
@@ -327,18 +329,16 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       trimestresAria: "Los tres trimestres",
     },
     infos: {
-      datos: [
-        { dato: "Dónde", valor: <>En Ginebra. El lugar está <AConfirmer /></> },
-        { dato: "Cuándo", valor: <>El día y el horario están <AConfirmer /></> },
-        { dato: "Desde qué semana", valor: <AConfirmer /> },
-        { dato: "Duración", valor: <AConfirmer /> },
-        { dato: "Tarifa", valor: <AConfirmer /> },
-        { dato: "Pago", valor: <AConfirmer /> },
-        { dato: "Idioma", valor: "Francés" },
-        { dato: "Con quién", valor: "Sofia Costa, profesora de yoga, formada en yoga pre y posnatal" },
+      // one line under the title: her sentence, cut to its first half and its ask (owner, 2026-12-04)
+      lead: "El lugar, el horario y la tarifa llegarán pronto. Mientras tanto, escríbeme.",
+      // four boxes of one shape: a name, what is known in large, one small line. What she has not confirmed shows
+      // the pill; «from which week» and the payment come back as boxes' lines when she gives them
+      boxes: [
+        { mark: "where", title: "Dónde", value: "En Ginebra", detail: <>El lugar está <AConfirmer /></> },
+        { mark: "when", title: "Cuándo", value: <AConfirmer />, detail: "El día, el horario y la duración" },
+        { mark: "price", title: "Tarifa", value: <AConfirmer />, detail: "Las clases no las reembolsa el seguro complementario." },
+        { mark: "who", title: "Con quién", value: "Sofia Costa", detail: "Profesora de yoga, formada en yoga pre y posnatal. En francés." },
       ],
-      nota: "Las clases no las reembolsa el seguro complementario.",
-      pedir: "El lugar, el horario y la tarifa llegarán pronto. Mientras tanto, escríbeme diciéndome de cuántas semanas estás: te respondo con los detalles.",
     },
   },
 };
@@ -346,6 +346,34 @@ const TEXTOS: Record<Idioma, typeof fr> = {
 export async function generateMetadata(): Promise<Metadata> {
   const idioma = await idiomaActual();
   return metadatos(idioma, "/yoga-prenatal-geneve", TEXTOS[idioma].meta);
+}
+
+/** the small drawing over each of the three reasons: a smile, a belly that grows, a leaf */
+function ReasonMark({ id }: { id: string }) {
+  return (
+    <svg viewBox="0 0 56 56" className="h-14 w-14" fill="none" stroke="#7A6193" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="28" cy="28" r="26" fill="#F5EFE9" stroke="none" />
+      {id === "asyouare" && (
+        <>
+          <path d="M19 31 C 22.5 38 33.5 38 37 31" />
+          <path d="M22 22 L 22 24 M 34 22 L 34 24" />
+        </>
+      )}
+      {id === "adapts" && (
+        <>
+          <circle cx="12.5" cy="33" r="4" />
+          <circle cx="24" cy="31" r="6" />
+          <circle cx="39.5" cy="28.5" r="8.5" />
+        </>
+      )}
+      {id === "gentle" && (
+        <>
+          <path d="M17 39 C 17 26 26 17.5 40 16.5 C 40 30 31 39 17 39 Z" />
+          <path d="M17 39 C 23 32 29 26 34.5 21.5" />
+        </>
+      )}
+    </svg>
+  );
 }
 
 export default async function YogaPrenatal() {
@@ -383,52 +411,57 @@ export default async function YogaPrenatal() {
         <LeafCurtain />
       </div>
 
-      <StoryPath>
-        <StoryStop id="pour-qui" quiet>
-          <h2 className="titre text-[clamp(2.3rem,4.8vw,3.8rem)]">{t.pourQui.titulo}</h2>
-          <p className="story-say entra mt-6 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.25]">{t.pourQui.destacado}</p>
-          <ul className="story-then entra mt-9 max-w-[34rem] space-y-3 text-[1.05rem] leading-relaxed">
-            {t.avisos.map((aviso) => (
-              <li key={aviso.id}>
-                {aviso.texto} {aviso.detalle && <span className="opacity-75">{aviso.detalle}</span>}
+      <StoryArrival>
+        <StoryStop id="pour-qui">
+          {/* the question and its yes, between the garden's plants: they stand behind the outer boxes */}
+          <div className="relative w-full">
+            <h2 className="titre text-[clamp(2.3rem,4.8vw,3.8rem)]">{t.pourQui.titulo}</h2>
+            <p className="story-say entra mx-auto mt-5 max-w-[30rem] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.25] text-balance">{t.pourQui.destacado}</p>
+            <SidePlants className="story-plants entra absolute -bottom-[4.6rem] left-0 w-[clamp(9rem,17vw,15rem)] max-lg:hidden" />
+            <SidePlants className="story-plants entra absolute right-0 -bottom-[4.6rem] w-[clamp(9rem,17vw,15rem)] -scale-x-100 max-lg:hidden" />
+          </div>
+          {/* three reasons to come, each in its box, side by side and of one weight */}
+          <ul className="story-then entra relative mt-10 grid w-full gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-6">
+            {t.reasons.map((reason) => (
+              <li key={reason.id} className="flex flex-col items-center rounded-[1.75rem] bg-salvia-clara px-7 py-10 lg:py-14">
+                <ReasonMark id={reason.id} />
+                <p className="mt-5 max-w-[19rem] text-[1.25rem] leading-snug font-medium">{reason.texto}</p>
+                <p className="mt-2 max-w-[19rem] text-[1rem] leading-relaxed opacity-75">{reason.detalle}</p>
               </li>
             ))}
           </ul>
-          <div className="story-then entra mt-9">
-            <p className="text-[1.15rem] leading-relaxed font-bold">{t.pourQui.invitar}</p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-              <Magnetique>
-                <a className="boton" href={enlaceWhatsApp(MENSAJES[idioma].prenatal)} target="_blank" rel="noopener noreferrer">
-                  <IconoWhatsApp className="h-5 w-5" />
-                  {ui.escribirWhatsApp}
-                </a>
-              </Magnetique>
-              <a className="enlace" href={`mailto:${CONTACTO.email}?subject=${encodeURIComponent(t.pourQui.asunto)}`}>
-                {ui.porMail}
+          <div className="story-then entra mt-10 flex flex-col items-center lg:mt-14">
+            <Magnetique>
+              <a className="boton" href={enlaceWhatsApp(MENSAJES[idioma].prenatal)} target="_blank" rel="noopener noreferrer">
+                <IconoWhatsApp className="h-5 w-5" />
+                {ui.escribirWhatsApp}
               </a>
-            </div>
+            </Magnetique>
           </div>
         </StoryStop>
+      </StoryArrival>
 
-        <StoryStop id="cours" flip visual={<VisualDeFlor esterilla className="mx-auto w-[min(62vw,23rem)]" />}>
-          <h2 className="titre text-[clamp(2.3rem,4.8vw,3.8rem)]">{t.cours.titulo}</h2>
-          <p className="story-say entra mt-5 text-[clamp(1.45rem,2.3vw,1.9rem)] leading-[1.25]">{t.cours.texto}</p>
-          <p className="story-then entra mt-6">
-            <AConfirmer />
-          </p>
-        </StoryStop>
-
-        {/* the trimesters' card is a band of its own: the path goes behind it and comes out under it */}
-        <div data-stop className="pt-[clamp(4rem,9vw,6rem)] pb-[clamp(4rem,9vw,6rem)]">
-          <TrimesterScene id="trimestres" t={t.escena} />
-        </div>
-        <div data-stop>
-          <InfosPratiques id="infos" datos={t.infos.datos} nota={t.infos.nota}>
-            <PedirInfos mensaje={MENSAJES[idioma].prenatal} texto={t.infos.pedir} />
-          </InfosPratiques>
-        </div>
-      </StoryPath>
-      <Questions preguntas={PREGUNTAS_PRENATAL[idioma]} />
+      {/* a look at a class, as the home shows it: the wide frame, with this page's question on its button. On a
+          computer the page holds on it, then the trimesters' card rises over it (globals.css): the card's
+          section must come right after it */}
+      <div className="preview-hold">
+        <PreviewClass id="cours" t={t.cours} mensaje="prenatal" detail="flowers" />
+      </div>
+      <TrimesterScene id="trimestres" t={t.escena} />
+      {/* the end of the day at the house: the practical facts in four boxes, and the ask */}
+      <StoryArrival>
+        <ComeHome
+          id="infos"
+          title={ui.infosPratiques}
+          lead={t.infos.lead}
+          boxes={t.infos.boxes}
+          button={ui.preguntarWhatsApp}
+          href={enlaceWhatsApp(MENSAJES[idioma].prenatal)}
+        />
+      </StoryArrival>
+      <StoryArrival>
+        <Questions preguntas={PREGUNTAS_PRENATAL[idioma]} garden />
+      </StoryArrival>
     </main>
   );
 }

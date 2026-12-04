@@ -7,6 +7,7 @@ import { escucharSouffle } from "@/lib/souffle";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { arriveAsDome } from "../programme/arrival";
 import { leaveAsDome } from "../programme/departure";
+import { SidePlants } from "./SidePlants";
 
 export type Step = {
   key: string;
@@ -41,8 +42,6 @@ type Props = {
   /** the card gives the screen back as a dome when its scene is told (programme/departure.ts). Only where the
       next section waits under it, as on the Home: anywhere else it would rise over an empty page */
   leaves: boolean;
-  /** the frame holds little: on a phone it is as tall as what it holds, so no empty band stays in it */
-  short?: boolean;
   /** adds to the timeline what the frame's picture does at each change. Returns how to undo what it set */
   animatePicture: (scene: PictureScene) => () => void;
   /** what the frame holds under its titles: its texts, its picture and, if any, a closing line. A text that
@@ -60,18 +59,17 @@ const SHOWS = { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" };
 const CHANGES: [number, number] = [1, 2.3];
 
 /**
- * A dark card that tells three steps as the page scrolls: it holds the screen (it is pinned), its list on the
- * left fills line by line, and the frame on the right changes its title letter by letter, its texts and its
- * picture. It is the scene of «Ton corps, trimestre par trimestre» on the prenatal page (TrimesterScene) and of
- * the three practices on the Home (PracticesScene): this is what they share, and each brings its texts and its
- * picture. The card arrives as a dome that swells (programme/arrival.ts); if a cover comes right before it (the
+ * A dark card that tells three steps as the page scrolls: it holds the screen (it is pinned), its list of
+ * steps fills line by line, and the frame changes its title letter by letter, its texts and its picture. It is
+ * the scene of «Ton corps, trimestre par trimestre» on the Home and on the prenatal page (TrimesterScene), which
+ * brings the texts and the picture. The card arrives as a dome that swells (programme/arrival.ts); if a cover comes right before it (the
  * Home's hero, `[data-hero]`) the dome rises over it.
  *
- * On a computer the card stays inside the screen, under the menu, and the card itself is what gets pinned; on a
+ * On a computer the card fills the screen and the card itself is what gets pinned; on a
  * phone the scene needs the whole screen, so only the scene is pinned and the card scrolls behind it. With
  * reduced motion nothing is pinned and every step is listed (globals.css)
  */
-export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, short = false, animatePicture, children }: Props) {
+export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, animatePicture, children }: Props) {
   const raiz = useRef<HTMLElement>(null);
   const quieto = useReducedMotion();
 
@@ -92,8 +90,10 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, short 
         const wide = Boolean(context.conditions?.wide);
         const panel = raiz.current?.querySelector<HTMLElement>(".programme-panel");
         if (!panel) return;
-        // where the card rests on a computer: the 6rem of `lg:h-[calc(100svh-7.5rem)]` that go above it
-        const restTop = () => (wide ? parseFloat(getComputedStyle(document.documentElement).fontSize) * 6 : 0);
+        // the room this scene takes was kept by CSS until now (globals.css); from here the pin keeps it
+        panel.dataset.held = "";
+        // where the card rests on a computer: the 1.5rem of `lg:h-[calc(100svh-3rem)]` that go above it
+        const restTop = () => (wide ? parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5 : 0);
         const q = gsap.utils.selector(raiz);
         const backTo = crossedAt;
         crossedAt = null;
@@ -160,8 +160,8 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, short 
         const leavePicture = animatePicture({ timeline, q, changes: CHANGES, frame });
 
         // the card takes the screen as a dome that swells (programme/arrival.ts), over the cover if one comes
-        // right before this section
-        const cover = raiz.current?.previousElementSibling?.querySelector<HTMLElement>("[data-hero]") ?? null;
+        // right before this section: the home's hero, the prenatal page's look at a class
+        const cover = raiz.current?.previousElementSibling?.querySelector<HTMLElement>("[data-hero], [data-cover]") ?? null;
         const body = panel.querySelector<HTMLElement>(".programme-body");
         if (!body) return;
         const copy = cover?.querySelector<HTMLElement>("[data-hero-copy]") ?? null;
@@ -205,33 +205,64 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, short 
   // its width (the svh in each clamp): on a short laptop screen it all gets smaller and still fits the card
   const heading = (
     <>
-      <h2 className="titre text-[clamp(2.4rem,5.4vw,4.4rem)] lg:text-[clamp(2.2rem,min(5.4vw,7.6svh),4.4rem)]">
+      <h2 className="titre text-[clamp(2.4rem,5.4vw,4.4rem)] lg:text-[clamp(2rem,min(4.2vw,6.4svh),3.6rem)]">
         {title[0]} <span className="mano inline-block text-[1.1em] text-salvia">{title[1]}</span>
       </h2>
-      <div className="mt-6 max-w-[30rem] space-y-3 text-[1.1rem] leading-relaxed text-pagina/85 lg:mt-[clamp(0.9rem,2.6svh,1.5rem)] lg:text-[clamp(0.98rem,2.1svh,1.1rem)]">{intro}</div>
+      <div className="mt-6 max-w-[30rem] space-y-3 text-[1.1rem] leading-relaxed text-pagina/85 lg:mx-auto lg:mt-[clamp(0.5rem,1.6svh,1rem)] lg:max-w-none lg:text-[clamp(0.95rem,2.1svh,1.12rem)] lg:text-balance">{intro}</div>
     </>
   );
 
   return (
-    // A dark band with the page showing around it. On a computer it is a card as tall as the screen less the
-    // menu above and some air below (6rem + 1.5rem). It goes above the cover, where one waits behind it
-    // (`.hero-stage` in globals.css). The panel is the box that gets pinned on a computer; its body is what is
-    // seen, and what the arrival moves and clips (programme/arrival.ts). On a phone the scene is pinned inside
-    // the body (`position: fixed`), so there no transform or filter may stay on the body
+    // A dark band with the page showing around it. On a computer it is a card that fills the screen less the
+    // same 1.5rem on its four sides (owner, 2026-12-04: the menu hides on the way down, so it keeps no room). It
+    // goes above the cover, where one waits behind it (`.hero-stage` in globals.css). The panel is the box that
+    // gets pinned on a computer; its body is what is seen, and what the arrival moves and clips
+    // (programme/arrival.ts). On a phone the scene is pinned inside the body (`position: fixed`), so there no
+    // transform or filter may stay on the body
     <section ref={raiz} id={id} className="relative z-10 px-3 pb-3 lg:px-6 lg:pb-6">
-      <div className="programme-panel lg:h-[calc(100svh-7.5rem)]">
-        <div className="programme-body rounded-[2rem] bg-verde text-pagina lg:h-full lg:rounded-[2.75rem]">
+      <div className="programme-panel lg:h-[calc(100svh-3rem)]">
+        <div className="programme-body relative rounded-[2rem] bg-verde text-pagina lg:h-full lg:rounded-[2.75rem]">
+          {/* on a computer, the garden's plants in the card's two lower corners, a little lighter than the card */}
+          <div data-arrive aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] max-lg:hidden">
+            <SidePlants dark className="absolute -bottom-3 left-[1.5%] w-[min(15vw,28svh,14rem)]" />
+            <SidePlants dark className="absolute right-[1.5%] -bottom-3 w-[min(15vw,28svh,14rem)] -scale-x-100" />
+          </div>
+
           <div data-arrive className="contenedor pt-[clamp(5rem,12vw,8rem)] lg:hidden">
             {heading}
           </div>
 
-          <div className="fijo contenedor grid min-h-svh content-center gap-6 py-8 lg:h-full lg:min-h-0 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-0">
-            <div data-arrive className="lg:col-span-5">
-              <div className="hidden lg:block">{heading}</div>
-              <ol className="grid grid-cols-3 gap-3 lg:mt-[clamp(1.25rem,4.5svh,3rem)] lg:grid-cols-1 lg:gap-[clamp(0.6rem,2svh,1.25rem)]" aria-label={stepsLabel}>
+          {/* On a computer it reads down the middle (owner, 2026-12-04): the title, then the picture in its pale
+              frame with a text at each side, then the three steps in a row. On a phone the steps come first and
+              the frame holds the texts too */}
+          <div className="fijo contenedor grid min-h-svh content-center gap-6 py-8 lg:relative lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:items-center lg:justify-center lg:gap-[clamp(1rem,3.4svh,2.25rem)] lg:py-[clamp(1.25rem,3.5svh,2.5rem)]">
+            <div data-arrive className="hidden text-center lg:block">
+              {heading}
+            </div>
+
+            <div data-arrive className="min-w-0 lg:w-full">
+              <div className="marco relative -mx-2 grid h-[min(64svh,38rem)] grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr_auto] gap-x-3 overflow-hidden rounded-[1.6rem] bg-arena p-5 text-verde lg:mx-0 lg:h-auto lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_auto] lg:items-center lg:gap-x-[clamp(1.5rem,3.5vw,3.5rem)] lg:overflow-visible lg:rounded-none lg:bg-transparent lg:p-0">
+                {/* the pale frame behind the step's name and the picture, on a computer */}
+                <div className="col-start-2 row-span-2 row-start-1 self-stretch rounded-[2rem] bg-arena max-lg:hidden" aria-hidden="true" />
+                <div className="marco-titulos titre col-span-2 text-[clamp(2.6rem,7.6vw,6rem)] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:px-[clamp(1.75rem,3vw,3rem)] lg:pt-[clamp(1.25rem,3.4svh,2rem)] lg:text-center lg:text-[clamp(1.9rem,min(3.2vw,5.4svh),3rem)]" aria-hidden="true">
+                  {steps.map((step) => (
+                    <div key={step.key} className="marco-titulo">
+                      <p className="marco-nombre">{step.name}</p>
+                      <p className="marco-mois mt-2 font-sans text-[1rem] font-normal leading-snug tracking-normal normal-case opacity-80 lg:mt-1.5 lg:text-[1.05rem]">
+                        {step.sub}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                {children}
+              </div>
+            </div>
+
+            <div data-arrive className="max-lg:order-first lg:w-[min(46rem,100%)]">
+              <ol className="grid grid-cols-3 gap-3 lg:gap-6" aria-label={stepsLabel}>
                 {steps.map((step) => (
-                  <li key={step.key} className="indice-item">
-                    <span className="titre block text-[1.15rem] lg:text-[clamp(1.25rem,3.2svh,1.7rem)]">
+                  <li key={step.key} className="indice-item lg:text-center">
+                    <span className="titre block text-[1.15rem] lg:text-[clamp(1.1rem,2.7svh,1.45rem)]">
                       {step.href ? (
                         <Link className="transition-colors hover:text-salvia" href={step.href}>
                           {step.name}
@@ -247,22 +278,6 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, short 
                   </li>
                 ))}
               </ol>
-            </div>
-
-            <div data-arrive className="min-w-0 lg:col-span-7">
-              <div className={`marco relative -mx-2 grid ${short ? "lg:h-[min(64svh,38rem)]" : "h-[min(64svh,38rem)]"} grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr_auto] gap-x-3 overflow-hidden rounded-[1.6rem] bg-arena p-5 text-verde lg:mx-0 lg:h-[min(calc(100svh-7.5rem-clamp(3rem,17.3svh,9.5rem)),40rem)] lg:gap-x-4 lg:rounded-[2rem] lg:p-[clamp(1.5rem,4svh,2.5rem)]`}>
-                <div className="marco-titulos titre col-span-2 text-[clamp(2.6rem,7.6vw,6rem)] lg:text-[clamp(2.6rem,min(7.6vw,9svh),6rem)]" aria-hidden="true">
-                  {steps.map((step) => (
-                    <div key={step.key} className="marco-titulo">
-                      <p className="marco-nombre">{step.name}</p>
-                      <p className="marco-mois mt-2 font-sans text-[1rem] font-normal leading-snug tracking-normal normal-case opacity-80 lg:mt-3 lg:text-[1.1rem]">
-                        {step.sub}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-                {children}
-              </div>
             </div>
           </div>
         </div>

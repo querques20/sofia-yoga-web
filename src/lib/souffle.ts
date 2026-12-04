@@ -28,10 +28,22 @@ function avisar() {
   });
 }
 
+// The cycle is slow (ten seconds): told thirty times a second it draws the same pixels as on every frame, for
+// half the work on a 60 Hz screen and an eighth on a 240 Hz one. A breath taken by hand is told on every frame
+const PASO = 1000 / 30;
+let ultimoAviso = 0;
+
+function avisarElCiclo() {
+  const ahora = performance.now();
+  if (ahora - ultimoAviso < PASO - 2) return;
+  ultimoAviso = ahora;
+  avisar();
+}
+
 function arrancarCiclo() {
   ciclo?.kill();
   ciclo = gsap
-    .timeline({ repeat: -1, onUpdate: avisar })
+    .timeline({ repeat: -1, onUpdate: avisarElCiclo })
     .to(estado, { v: 1, duration: INSPIRAR, ease: "sine.inOut" })
     .to(estado, { v: 0, duration: EXPIRAR, ease: "sine.inOut" });
 }
