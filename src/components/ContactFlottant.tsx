@@ -40,14 +40,18 @@ export function ContactFlottant() {
       const tapado = [...document.querySelectorAll("footer")].some((el) => el.getBoundingClientRect().top < alto * 0.92);
       setVisible(window.scrollY > alto * 0.8 && !tapado);
     };
+    // the button only exists on a phone (`lg:hidden`): on a computer a scroll measures nothing
+    const celular = window.matchMedia("(max-width: 63.99rem)");
     const pedir = () => {
-      if (!cuadro) cuadro = requestAnimationFrame(medir);
+      if (!cuadro && celular.matches) cuadro = requestAnimationFrame(medir);
     };
     // la primera medida también va en el próximo cuadro: así la página nueva ya está armada
     pedir();
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", pedir);
+    celular.addEventListener("change", pedir);
     return () => {
+      celular.removeEventListener("change", pedir);
       cancelAnimationFrame(cuadro);
       window.removeEventListener("scroll", pedir);
       window.removeEventListener("resize", pedir);

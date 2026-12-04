@@ -13,18 +13,20 @@ export function FleurQuiRespire({ className }: { className?: string }) {
 
   useGSAP(
     () => {
-      if (quieto || !ref.current) return;
-      const petalos = ref.current.querySelector(".petalos");
-      gsap.set(petalos, { transformOrigin: "50% 50%" });
-      const escala = gsap.quickSetter(petalos, "scale");
-      const giro = gsap.quickSetter(petalos, "rotation", "deg");
+      const flor = ref.current;
+      if (quieto || !flor) return;
+      // the whole drawing turns and swells, not the petals inside it: a transform on the <svg> is the compositor's
+      // work, while one inside it made the page paint again on every frame, on every page (the menu's flower is
+      // always on screen). The drawing is only its petals, so the pixels are the same
+      const escala = gsap.quickSetter(flor, "scale");
+      const giro = gsap.quickSetter(flor, "rotation", "deg");
       return escucharSouffle((v) => {
         escala(0.86 + v * 0.16);
         giro(v * 14);
-      }, ref.current);
+      }, flor);
     },
     { dependencies: [quieto], revertOnUpdate: true },
   );
 
-  return <Fleur ref={ref} className={className} trazo={9} />;
+  return <Fleur ref={ref} className={`will-change-transform ${className ?? ""}`} trazo={9} />;
 }

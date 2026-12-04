@@ -7,7 +7,6 @@ import { LenisProvider } from "@/components/LenisProvider";
 import { MarcasDelDocumento } from "@/components/MarcasDelDocumento";
 import { Nav } from "@/components/Nav";
 import { Pied } from "@/components/Pied";
-import { ScrollFlower } from "@/components/ScrollFlower";
 import { interfaz } from "@/lib/idioma-actual";
 import { IDIOMAS } from "@/lib/idiomas";
 import { SITIO_URL } from "@/lib/sitio";
@@ -58,7 +57,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           </div>
           <Pied />
           <ContactFlottant />
-          <ScrollFlower />
           <SugerenciaDeIdioma />
         </LenisProvider>
       </body>

@@ -201,13 +201,6 @@
     animation: garden-cloud 46s ease-in-out infinite alternate;
   }
 
-  /* the leaves that hang from the top of the page, under the wave of leaves (LeafCurtain) */
-  .curtain-hang > * {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: garden-sway 8s ease-in-out infinite alternate;
-  }
-
   .garden-rest * {
     animation-play-state: paused;
   }
@@ -251,31 +244,6 @@
   }
   to {
     transform: translateX(5vw);
-  }
-}
-
-/* The drawings of the Home's three practices lie in one cell and the scene shows one at a time (PracticesScene).
-   Where nothing moves, only the first one is there */
-.practica-dibujos {
-  display: grid;
-  /* the frame gives the room and the drawing fits in it: left to itself the row would be as tall as the drawing
-     at the column's full width, and on a short screen it would stick out of the frame */
-  grid-template-rows: minmax(0, 1fr);
-}
-
-.practica-dibujos > * {
-  grid-area: 1 / 1;
-  min-height: 0;
-}
-
-.practica-dibujos > *:not(:first-child) {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .js .practica-dibujos > *:not(:first-child) {
-    display: block;
-    visibility: hidden;
   }
 }
 
@@ -370,37 +338,44 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* With a mouse the page draws its own scroll bar (ScrollFlower): the browser's is hidden, and with it the strip
-   kept for it, which showed as a gap beside the scenes that fill the width. Only where the script runs and only
-   for a mouse: a touch screen keeps its own bar, which takes no room */
-.scroll-rail {
-  display: none;
+/* With a mouse the browser's own scroll bar is kept and dressed (owner, 2026-12-04): a sage pill on a track the
+   colour of the page, which turns green under the pointer. It stays the browser's bar, so its length, its clicks
+   and the keyboard work as everywhere. Touch screens keep theirs, which takes no room. Firefox has no pill: it
+   takes the two colours and the thin width */
+@media (hover: hover) and (pointer: fine) {
+  html::-webkit-scrollbar {
+    width: 13px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--color-pagina);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    border: 3.5px solid var(--color-pagina);
+    border-radius: 999px;
+    background: var(--color-salvia);
+  }
+
+  html::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:active {
+    background: var(--color-verde-vivo);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-salvia) var(--color-pagina);
+      scrollbar-width: thin;
+    }
+  }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  html.js {
-    scrollbar-width: none;
-  }
-
-  html.js::-webkit-scrollbar {
-    display: none;
-  }
-
-  .js .scroll-rail {
-    display: block;
-  }
-
-  .scroll-flower svg {
-    transition: scale 0.3s var(--ease-souple);
-  }
-
-  .scroll-rail:hover .scroll-flower svg,
-  .scroll-rail.is-held .scroll-flower svg {
-    scale: 1.25;
-  }
-
-  .scroll-rail.is-held .scroll-flower {
-    cursor: grabbing;
+/* The card that holds the screen while its three steps are told (ThreeSteps) takes 2.8 screens more once its
+   script starts. That room is kept from the first paint, so the page's length, and the scroll bar's, do not change
+   when the page loads; the script takes the room over (it marks the panel `data-held`) */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  .js .programme-panel:not([data-held]) {
+    margin-bottom: 280vh;
   }
 }
 
@@ -1089,6 +1064,28 @@ html:not(.js) .entrada {
   }
 }
 
+/* The prenatal page holds on its look at a class, then the trimesters' card rises over it as a dome, as the
+   programme does over the home's cover (owner, 2026-12-04; programme/arrival.ts): on a computer the frame stays
+   where it is for half a screen of scroll with nothing else moving, then for the screen the card takes to come
+   up, fading as it comes (ThreeSteps finds it as its cover). The room for both is a box after the frame and not
+   padding: a sticky box only moves inside its parent's content. The card's section starts one screen up */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .js .preview-hold::after {
+    display: block;
+    height: 150svh;
+    content: "";
+  }
+
+  .js .preview-hold > [data-cover] {
+    position: sticky;
+    top: 0;
+  }
+
+  .js .preview-hold + section {
+    margin-top: -100svh;
+  }
+}
+
 /* On a computer «Par où commencer ?» waits under the programme's panel: its stage starts one screen up, and it
    stays put for the screen of scroll the panel takes to leave from over it as a dome (programme/departure.ts)
    and for half a screen more, which is the room the stage adds at its foot. Its rows come in as the last of the
@@ -1118,4 +1115,48 @@ html:not(.js) .entrada {
   inset: auto;
   top: 50%;
   left: 50%;
+}
+
+/* the footer's fireflies glow with the site's breath: 4 s in, 6 s out */
+.pie-luz {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pie-luz {
+    animation: pie-luz 10s ease-in-out infinite;
+  }
+}
+
+@keyframes pie-luz {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+/* The sun at the end of a garden page (ComeHome) goes down as its block comes up the screen: the scroll itself
+   drives it, on the compositor, with no script. Where the browser has no scroll timelines it stands half set */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dusk-sun {
+      animation: dusk-sun linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes dusk-sun {
+  from {
+    transform: translateY(-135%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
 }
