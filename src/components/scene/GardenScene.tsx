@@ -309,13 +309,16 @@ export function GardenScene({ children, babyClothes = false }: Props) {
         if (!plant || entrance.isActive()) return;
         const blooms = plant.querySelectorAll(".garden-bloom");
         if (blooms.length && !gsap.isTweening(blooms[0])) gsap.to(blooms, { rotation: "+=60", transformOrigin: "50% 50%", duration: 1, ease: "back.out(2.2)" });
-        if (mouse || gsap.isTweening(plant)) return;
-        const box = plant.getBoundingClientRect();
+        // it is the plant's spot that leans, never the drawing: half the drawings are mirrored, and GSAP reads a
+        // mirrored one as turned half round and flipped, so bringing its turn to 0 stood it on its head
+        const spot = plant.parentElement;
+        if (mouse || !spot || gsap.isTweening(spot)) return;
+        const box = spot.getBoundingClientRect();
         const side = event.clientX < box.left + box.width / 2 ? 1 : -1;
         gsap
           .timeline()
-          .to(plant, { rotation: 10 * side, transformOrigin: "50% 100%", duration: 0.22, ease: "power2.out" })
-          .to(plant, { rotation: 0, duration: 1.6, ease: "elastic.out(1.1, 0.28)" });
+          .to(spot, { rotation: 10 * side, transformOrigin: "50% 100%", duration: 0.22, ease: "power2.out" })
+          .to(spot, { rotation: 0, duration: 1.6, ease: "elastic.out(1.1, 0.28)" });
       });
       scene.addEventListener("pointerover", touch);
 
@@ -343,12 +346,12 @@ export function GardenScene({ children, babyClothes = false }: Props) {
       // and each plant leans away from the pointer while it is near, more the nearer, and stands up again as
       // it goes (owner, 2026-12-04: the grass should answer to the mouse, not fall over once it is touched)
       const plants = mouse
-        ? gsap.utils.toArray<SVGSVGElement>(".garden-plant", scene).map((plant) => ({
-            spot: plant.parentElement ?? plant,
-            lean: gsap.quickTo(plant, "rotation", { duration: 0.7, ease: "power3.out" }),
+        ? gsap.utils.toArray<HTMLElement>(".garden-spot", scene).map((spot) => ({
+            spot,
+            lean: gsap.quickTo(spot, "rotation", { duration: 0.7, ease: "power3.out" }),
           }))
         : [];
-      if (mouse) gsap.set(q(".garden-plant"), { transformOrigin: "50% 100%" });
+      if (mouse) gsap.set(q(".garden-spot"), { transformOrigin: "50% 100%" });
       const shift = (event: PointerEvent) => {
         // nothing to move while the scene is off screen: the listener is the window's, for the whole page
         if (scene.classList.contains("garden-rest")) return;
