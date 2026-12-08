@@ -250,10 +250,12 @@ function Home({ babyClothes }: { babyClothes: boolean }) {
 }
 
 type Props = {
-  /** her drawing, on a `0 0 400 520` canvas */
+  /** her drawing, on a `0 0 400 520` canvas; with `wide`, one that lies wide (the warrior on her mat, `0 0 560 420`) */
   children: ReactNode;
   /** the washing line with the baby's clothes, on the page after the birth */
   babyClothes?: boolean;
+  /** the drawing lies wide: its box is wider and lower, so the mat rests on the near hill (the classes page) */
+  wide?: boolean;
 };
 
 /**
@@ -264,7 +266,7 @@ type Props = {
  * let go (the breath is the site's: `lib/souffle.ts`), the pointer shifts the planes a little, the sun goes down
  * with the scroll. Decoration: only her drawing is announced
  */
-export function GardenScene({ children, babyClothes = false }: Props) {
+export function GardenScene({ children, babyClothes = false, wide = false }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const still = useReducedMotion();
 
@@ -404,7 +406,15 @@ export function GardenScene({ children, babyClothes = false }: Props) {
         </svg>
       </div>
 
-      <div className="garden-figure pointer-events-auto absolute -right-[10%] bottom-[4svh] z-10 aspect-[400/520] h-[42svh] cursor-pointer touch-manipulation select-none lg:right-[1%] lg:bottom-[6svh] lg:h-[66svh]">{children}</div>
+      <div
+        className={`garden-figure pointer-events-auto absolute z-10 cursor-pointer touch-manipulation select-none ${
+          wide
+            ? "-right-[10%] bottom-[7svh] aspect-[560/420] h-[30svh] lg:right-[3%] lg:bottom-[10svh] lg:h-[48svh]"
+            : "-right-[10%] bottom-[4svh] aspect-[400/520] h-[42svh] lg:right-[1%] lg:bottom-[6svh] lg:h-[66svh]"
+        }`}
+      >
+        {children}
+      </div>
 
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0">
         {PLANTS.map((plant) => (

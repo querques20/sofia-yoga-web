@@ -20,10 +20,11 @@ export function enlaceWhatsApp(mensaje?: string) {
 const fr = {
   prenatal: "Bonjour Sofia ! Je suis enceinte de … semaines et j’aimerais en savoir plus sur le yoga prénatal.",
   postPartum: "Bonjour Sofia ! J’ai accouché il y a … semaines et j’aimerais en savoir plus sur le yoga post-partum.",
-  cours: "Bonjour Sofia ! J’aimerais en savoir plus sur tes cours de yoga à Genève.",
+  cours: "Bonjour Sofia ! J’aimerais en savoir plus sur tes cours de yoga.",
   ouQuand: "Bonjour Sofia ! Où et quand ont lieu tes prochains cours ?",
   prive: "Bonjour Sofia ! J’aimerais en savoir plus sur les cours privés.",
   atelier: "Bonjour Sofia ! J’aimerais être prévenu.e du prochain atelier.",
+  entreprise: "Bonjour Sofia ! Je te contacte pour des cours de yoga en entreprise.",
   autre: "Bonjour Sofia !",
 };
 
@@ -34,19 +35,21 @@ export const MENSAJES: Record<Idioma, Record<Tema, string>> = {
   en: {
     prenatal: "Hi Sofia! I’m … weeks pregnant and I’d like to know more about prenatal yoga.",
     postPartum: "Hi Sofia! I gave birth … weeks ago and I’d like to know more about postnatal yoga.",
-    cours: "Hi Sofia! I’d like to know more about your yoga classes in Geneva.",
+    cours: "Hi Sofia! I’d like to know more about your yoga classes.",
     ouQuand: "Hi Sofia! Where and when are your next classes?",
     prive: "Hi Sofia! I’d like to know more about private classes.",
     atelier: "Hi Sofia! I’d like to hear about the next workshop.",
+    entreprise: "Hi Sofia! I’m getting in touch about yoga classes for a company.",
     autre: "Hi Sofia!",
   },
   es: {
     prenatal: "¡Hola, Sofia! Estoy embarazada de … semanas y me gustaría saber más sobre el yoga prenatal.",
     postPartum: "¡Hola, Sofia! Di a luz hace … semanas y me gustaría saber más sobre el yoga posparto.",
-    cours: "¡Hola, Sofia! Me gustaría saber más sobre tus clases de yoga en Ginebra.",
+    cours: "¡Hola, Sofia! Me gustaría saber más sobre tus clases de yoga.",
     ouQuand: "¡Hola, Sofia! ¿Dónde y cuándo son tus próximas clases?",
     prive: "¡Hola, Sofia! Me gustaría saber más sobre las clases privadas.",
     atelier: "¡Hola, Sofia! Me gustaría enterarme del próximo taller.",
+    entreprise: "¡Hola, Sofia! Te escribo por clases de yoga para una empresa.",
     autre: "¡Hola, Sofia!",
   },
 };

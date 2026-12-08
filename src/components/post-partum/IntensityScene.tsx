@@ -82,7 +82,6 @@ export function IntensityScene({ id, t }: { id: string; t: TextosIntensityScene 
         name: etapa.nombre,
         spoken: BOXES.map((box) => `${t[box.key]}. ${etapa[box.key]}`).join(" "),
       }))}
-      leaves={false}
       compact
       animatePicture={animateMother}
     >

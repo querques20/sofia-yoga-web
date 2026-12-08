@@ -50,7 +50,7 @@ const fr = {
   infos: {
     lead: "Les cours de yoga postnatal commencent en 2027. En attendant, écris-moi.",
     boxes: [
-      { mark: "where", title: "Où", value: "À Genève", detail: <>Le lieu est <AConfirmer /></> },
+      { mark: "where", title: "Où", value: <AConfirmer />, detail: "Le lieu du cours" },
       { mark: "when", title: "Quand", value: "En 2027", detail: <>La date de début est <AConfirmer /></> },
       { mark: "price", title: "Tarif", value: <AConfirmer />, detail: "Les cours ne sont pas remboursés par l’assurance complémentaire." },
       { mark: "who", title: "Avec qui", value: "Sofia Costa", detail: "Professeure de yoga, formée en yoga pré et postnatal. En français." },
@@ -141,7 +141,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     infos: {
       lead: "Postnatal yoga classes start in 2027. In the meantime, write to me.",
       boxes: [
-        { mark: "where", title: "Where", value: "In Geneva", detail: <>The venue is <AConfirmer /></> },
+        { mark: "where", title: "Where", value: <AConfirmer />, detail: "The class venue" },
         { mark: "when", title: "When", value: "In 2027", detail: <>The start date is <AConfirmer /></> },
         { mark: "price", title: "Price", value: <AConfirmer />, detail: "The classes are not reimbursed by supplementary health insurance." },
         { mark: "who", title: "With whom", value: "Sofia Costa", detail: "Yoga teacher, trained in pre- and postnatal yoga. In French." },
@@ -229,7 +229,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     infos: {
       lead: "Las clases de yoga posnatal empiezan en 2027. Mientras tanto, escríbeme.",
       boxes: [
-        { mark: "where", title: "Dónde", value: "En Ginebra", detail: <>El lugar está <AConfirmer /></> },
+        { mark: "where", title: "Dónde", value: <AConfirmer />, detail: "El lugar de la clase" },
         { mark: "when", title: "Cuándo", value: "En 2027", detail: <>La fecha de inicio está <AConfirmer /></> },
         { mark: "price", title: "Tarifa", value: <AConfirmer />, detail: "Las clases no las reembolsa el seguro complementario." },
         { mark: "who", title: "Con quién", value: "Sofia Costa", detail: "Profesora de yoga, formada en yoga pre y posnatal. En francés." },

@@ -105,3 +105,66 @@ export function expirarAMano(alTerminar?: () => void) {
     },
   });
 }
+
+/** a breath something can listen to: the site's (`SOUFFLE`) or one of its own (`respiracionPropia`) */
+export type Respiracion = { escuchar: (oyente: Oyente, where?: Element | null) => () => void };
+
+/** the site's breath, as something a component can be handed */
+export const SOUFFLE: Respiracion = { escuchar: escucharSouffle };
+
+/**
+ * A breath of its own, `ritmo` times as quick as the site's and of the same shape: in for INSPIRAR / ritmo seconds,
+ * out for EXPIRAR / ritmo. For what has to move quicker than the site breathes without hurrying everything else
+ * that breathes with it (the classes page's sun salutation: Facundo, 2026-12-08, «un poco más rápido»). Its
+ * listeners share it, so they stay together, it tells them thirty times a second as the site's does, and it rests
+ * while none of them is on screen. It starts with its first listener and stops with its last
+ */
+export function respiracionPropia(ritmo: number): Respiracion {
+  const propio = { v: 0 };
+  const suyos = new Set<Inscripto>();
+  let suFase: Fase = "inspire";
+  let suAnterior = 0;
+  let suUltimo = 0;
+  let suCiclo: gsap.core.Timeline | null = null;
+
+  const contar = () => {
+    const ahora = performance.now();
+    if (ahora - suUltimo < PASO - 2) return;
+    suUltimo = ahora;
+    if (propio.v > suAnterior + 0.0001) suFase = "inspire";
+    else if (propio.v < suAnterior - 0.0001) suFase = "expire";
+    suAnterior = propio.v;
+    suyos.forEach((inscripto) => {
+      if (inscripto.onScreen) inscripto.oyente(propio.v, suFase);
+    });
+  };
+  const alguienMira = () => Array.from(suyos).some((inscripto) => inscripto.onScreen);
+  const acomodar = () => suCiclo?.paused(!alguienMira());
+
+  return {
+    escuchar(oyente, where) {
+      const inscripto: Inscripto = { oyente, onScreen: !where };
+      suyos.add(inscripto);
+      suCiclo ??= gsap
+        .timeline({ repeat: -1, onUpdate: contar })
+        .to(propio, { v: 1, duration: INSPIRAR / ritmo, ease: "sine.inOut" })
+        .to(propio, { v: 0, duration: EXPIRAR / ritmo, ease: "sine.inOut" });
+      acomodar();
+      oyente(propio.v, suFase);
+      const stopWatching = where
+        ? watchOnScreen(where, (onScreen) => {
+            inscripto.onScreen = onScreen;
+            acomodar();
+            if (onScreen) oyente(propio.v, suFase);
+          })
+        : null;
+      return () => {
+        stopWatching?.();
+        suyos.delete(inscripto);
+        if (suyos.size) return acomodar();
+        suCiclo?.kill();
+        suCiclo = null;
+      };
+    },
+  };
+}

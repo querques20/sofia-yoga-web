@@ -6,7 +6,6 @@ import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { escucharSouffle } from "@/lib/souffle";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { arriveAsDome } from "../programme/arrival";
-import { leaveAsDome } from "../programme/departure";
 import { SidePlants } from "./SidePlants";
 
 export type Step = {
@@ -39,9 +38,6 @@ type Props = {
   stepsLabel: string;
   /** three of them: the scene's timeline is written for three */
   steps: Step[];
-  /** the card gives the screen back as a dome when its scene is told (programme/departure.ts). Only where the
-      next section waits under it, as on the Home: anywhere else it would rise over an empty page */
-  leaves: boolean;
   /** the step's name is long and the card holds more text (the postnatal card): on a phone the name is smaller
       and leaves its right for the picture, which the caller places there */
   compact?: boolean;
@@ -64,16 +60,16 @@ const CHANGES: [number, number] = [1, 2.3];
 /**
  * A dark card that tells three steps as the page scrolls: it holds the screen (it is pinned), its list of
  * steps fills line by line, and the frame changes its title letter by letter, its texts and its picture. It is
- * the scene of «Ton corps, trimestre par trimestre» on the Home and on the prenatal page (TrimesterScene), which
- * brings the texts and the picture, and of «Une intensité progressive» on the postnatal page (IntensityScene),
- * whose frame holds a picture and no texts. The card arrives as a dome that swells (programme/arrival.ts); if a cover comes right before it (the
- * Home's hero, `[data-hero]`) the dome rises over it.
+ * the scene of «Ton corps, trimestre par trimestre» on the prenatal page (TrimesterScene), which brings the
+ * texts and the picture, and of «Une intensité progressive» on the postnatal page (IntensityScene), whose
+ * frame holds a picture and no texts. The card arrives as a dome that swells (programme/arrival.ts); if a
+ * cover comes right before it (the class pages' look at a class, `[data-cover]`) the dome rises over it.
  *
  * On a computer the card fills the screen and the card itself is what gets pinned; on a
  * phone the scene needs the whole screen, so only the scene is pinned and the card scrolls behind it. With
  * reduced motion nothing is pinned and every step is listed (globals.css)
  */
-export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, compact = false, animatePicture, children }: Props) {
+export function ThreeSteps({ id, title, intro, stepsLabel, steps, compact = false, animatePicture, children }: Props) {
   const raiz = useRef<HTMLElement>(null);
   const quieto = useReducedMotion();
 
@@ -163,15 +159,12 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, compac
         const leavePicture = animatePicture({ timeline, q, changes: CHANGES, frame });
 
         // the card takes the screen as a dome that swells (programme/arrival.ts), over the cover if one comes
-        // right before this section: the home's hero, the prenatal page's look at a class
-        const cover = raiz.current?.previousElementSibling?.querySelector<HTMLElement>("[data-hero], [data-cover]") ?? null;
+        // right before this section: the class pages' look at a class
+        const cover = raiz.current?.previousElementSibling?.querySelector<HTMLElement>("[data-cover]") ?? null;
         const body = panel.querySelector<HTMLElement>(".programme-body");
         if (!body) return;
-        const copy = cover?.querySelector<HTMLElement>("[data-hero-copy]") ?? null;
         const riders = q("[data-arrive]") as HTMLElement[];
-        const leaveArrival = arriveAsDome(body, { box: panel, riders, restTop, cover, copy, lands: wide });
-        // and gives it back the same way, once its scene is told: the next scene waits under it (departure.ts)
-        const leaveDeparture = leaves && raiz.current ? leaveAsDome(body, { box: raiz.current, riders, takesOff: wide }) : () => {};
+        const leaveArrival = arriveAsDome(body, { box: panel, riders, restTop, cover, copy: null, lands: wide });
 
         // the small shapes beside the frame's labels breathe against each other, where the frame has them
         const breathe = shapes.map((shape) => gsap.quickSetter(shape, "scale"));
@@ -190,7 +183,6 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, compac
         return () => {
           crossedAt = lastScroll;
           stopBreathing();
-          leaveDeparture();
           leaveArrival();
           leavePicture();
           splits.forEach((split) => split.revert());
@@ -201,7 +193,7 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, compac
         mm.revert();
       };
     },
-    { scope: raiz, dependencies: [quieto, leaves, animatePicture], revertOnUpdate: true },
+    { scope: raiz, dependencies: [quieto, animatePicture], revertOnUpdate: true },
   );
 
   // On a computer the card is as tall as the screen, so what it holds is sized by the screen's height as well as
@@ -218,7 +210,7 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, leaves, compac
   return (
     // A dark band with the page showing around it. On a computer it is a card that fills the screen less the
     // same 1.5rem on its four sides (owner, 2026-12-04: the menu hides on the way down, so it keeps no room). It
-    // goes above the cover, where one waits behind it (`.hero-stage` in globals.css). The panel is the box that
+    // goes above the cover, where one waits behind it (`.preview-hold` in globals.css). The panel is the box that
     // gets pinned on a computer; its body is what is seen, and what the arrival moves and clips
     // (programme/arrival.ts). On a phone the scene is pinned inside the body (`position: fixed`), so there no
     // transform or filter may stay on the body

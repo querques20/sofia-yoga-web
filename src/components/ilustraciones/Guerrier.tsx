@@ -1,6 +1,9 @@
-import { BOCA, CARA, Oreja } from "./cara";
+import { CabezaDeGuerrera } from "./cara";
 
 // la chica en guerrero II (ilustraciones/cours-postura.svg), partida en grupos: la esterilla aparte, así se desenrolla.
+// Los brazos, el pecho y la cabeza van en grupos propios para que respire (IlustracionQueRespira): al inspirar los
+// brazos suben apenas desde el hombro (`data-hombro`, `data-alza` dice hacia qué lado gira cada uno para subir), el
+// pecho se ensancha y la cabeza sube un poquito.
 // Sin el filtro de grano: la página ya tiene el suyo encima. La cara y la oreja son las de la embarazada
 export function Guerrier() {
   return (
@@ -142,20 +145,22 @@ export function Guerrier() {
         <path d="M238 260 C 213 274.6 187 290.6 162 306.6 C 142 318.6 118 334.4 99.6 348.4" fill="none" stroke="#F5EFE9" strokeWidth="1" strokeLinecap="round" opacity="0.14"/>
         <path fill="#F5EFE9" opacity="0.06" d="M196 290 C 186 296 176 302 166 308 C 158 313 150 317 142 321 C 150 315 160 309 168 304 C 178 298 188 293 196 290 Z"/>
 
-        {/* brazo de atrás, estirado hacia atrás */}
-        <path fill="#E6D8C7" d="M251 122.9 C 243 122 232 123.5 222 127 C 210 130 188 130.5 166 131 C 152 130.5 134 131 118 132.2 L 104 133 L 104 144 C 118 145 136 147.5 151 147.2 C 158 147 163 146.5 166 146.3 C 182 147.5 200 150 214 152 C 226 154 238 156 245 157.5 C 248 146 250 134 251 122.9 Z"/>
-        <path fill="#E6D8C7" d="M107 132.8 C 100 131.6 92 131.2 85 131.8 C 78 132.4 71 133.8 65.5 136 C 62 137.4 60.8 139.8 63 141 C 64.5 141.7 66 141.6 67.4 141.4 C 66.6 142.6 67.4 143.6 69.4 143.6 C 74 143.6 78 143.2 80.6 143.2 C 79.4 144.4 79.6 146 81.6 146.8 C 85 147.8 92 147.6 98 146.8 C 102 146.2 105 145.4 107 144.4 Z"/>
-        <g clipPath="url(#cg-recorte-brazo-fondo)">
-          {/* más lejos: todo el brazo un poquito más oscuro */}
-          <path fill="#39463A" opacity="0.07" d="M40 100 L 260 100 L 260 170 L 40 170 Z"/>
-          {/* la panza del brazo en sombra */}
-          <path fill="#39463A" opacity="0.1" d="M247 153 C 234 149.5 218 147.6 202 146.6 C 184 145.4 168 143.4 152 144.4 C 136 145.2 118 142.6 102 141.4 L 60 141 L 60 160 L 247 168 Z"/>
-        </g>
-        <g fill="none" stroke="#39463A" strokeLinecap="round" opacity="0.3" strokeWidth="0.9">
-          <path d="M100.5 144.2 C 95 145 88.5 144.8 80.8 143.4"/>
-          <path d="M82 138.8 C 76 139.4 71 140.2 67.4 141.3"/>
-          <path d="M81 136 C 75 136.4 69.4 137.4 65 139"/>
-          <path d="M169 138.6 C 167 140 164.4 140 162.4 138.8" opacity="0.8"/>
+        <g className="ilus-brazo" data-hombro="252 128" data-alza="1">
+          {/* brazo de atrás, estirado hacia atrás */}
+          <path fill="#E6D8C7" d="M251 122.9 C 243 122 232 123.5 222 127 C 210 130 188 130.5 166 131 C 152 130.5 134 131 118 132.2 L 104 133 L 104 144 C 118 145 136 147.5 151 147.2 C 158 147 163 146.5 166 146.3 C 182 147.5 200 150 214 152 C 226 154 238 156 245 157.5 C 248 146 250 134 251 122.9 Z"/>
+          <path fill="#E6D8C7" d="M107 132.8 C 100 131.6 92 131.2 85 131.8 C 78 132.4 71 133.8 65.5 136 C 62 137.4 60.8 139.8 63 141 C 64.5 141.7 66 141.6 67.4 141.4 C 66.6 142.6 67.4 143.6 69.4 143.6 C 74 143.6 78 143.2 80.6 143.2 C 79.4 144.4 79.6 146 81.6 146.8 C 85 147.8 92 147.6 98 146.8 C 102 146.2 105 145.4 107 144.4 Z"/>
+          <g clipPath="url(#cg-recorte-brazo-fondo)">
+            {/* más lejos: todo el brazo un poquito más oscuro */}
+            <path fill="#39463A" opacity="0.07" d="M40 100 L 260 100 L 260 170 L 40 170 Z"/>
+            {/* la panza del brazo en sombra */}
+            <path fill="#39463A" opacity="0.1" d="M247 153 C 234 149.5 218 147.6 202 146.6 C 184 145.4 168 143.4 152 144.4 C 136 145.2 118 142.6 102 141.4 L 60 141 L 60 160 L 247 168 Z"/>
+          </g>
+          <g fill="none" stroke="#39463A" strokeLinecap="round" opacity="0.3" strokeWidth="0.9">
+            <path d="M100.5 144.2 C 95 145 88.5 144.8 80.8 143.4"/>
+            <path d="M82 138.8 C 76 139.4 71 140.2 67.4 141.3"/>
+            <path d="M81 136 C 75 136.4 69.4 137.4 65 139"/>
+            <path d="M169 138.6 C 167 140 164.4 140 162.4 138.8" opacity="0.8"/>
+          </g>
         </g>
 
         {/* cuello, hombros y escote: baja por debajo de la musculosa */}
@@ -171,49 +176,11 @@ export function Guerrier() {
           <path fill="#39463A" opacity="0.08" d="M207 133 C 214 139 227 140 235 136 C 231 141 224 144 216 144 C 211 142 208 138 207 133 Z"/>
         </g>
 
-        {/* cabeza, cara, pelo y oreja: la misma de la referencia, girada a mirar la mano de adelante */}
-        <g transform="translate(85.8 -18.2) scale(0.9)">
-          {/* rodete atrás de la cabeza */}
-          <path fill="#39463A" d="M186 64 C 183 53 171 49 162 54 C 153 59 150 71 155 80 C 160 89 173 92 181 86 C 188 81 189 72 186 64 Z"/>
-          {/* un mechoncito corto que se escapa del rodete */}
-          <path d="M159 83 C 155.5 88 154.6 93.5 156.4 99" fill="none" stroke="#39463A" strokeWidth="1.6" strokeLinecap="round"/>
-
-          {/* cabeza de perfil */}
-          <path fill="#E6D8C7" d={CARA}/>
-
-          {/* cara: ojo abierto mirando la mano, ceja, sonrisa apenas y color en la mejilla */}
-          <ellipse cx="229" cy="112" rx="5" ry="3.1" fill="#7A6193" opacity="0.17"/>
-          <g fill="none" stroke="#39463A" strokeLinecap="round">
-            <path d="M226.5 101 C 229.5 98 234 97.6 237.5 99.8" strokeWidth="1.7"/>
-            <path d="M227 100.6 C 225.8 99.6 225 98.6 224.6 97.6" strokeWidth="1.2"/>
-            <path d="M227 92.5 C 231 90 235 90 238.5 92" strokeWidth="1.5" opacity="0.85"/>
-            <path d={BOCA} strokeWidth="1.2" opacity="0.65"/>
+        <g className="ilus-cabeza">
+          {/* cabeza, cara, pelo y oreja: la misma de la referencia, girada a mirar la mano de adelante */}
+          <g transform="translate(85.8 -18.2) scale(0.9)">
+            <CabezaDeGuerrera />
           </g>
-          <ellipse cx="234.3" cy="101.4" rx="1.5" ry="2" fill="#39463A"/>
-
-          {/* pelo tirante hacia atrás */}
-          <path fill="#39463A" d="M241 88 C 240 70 222 59 204 61 C 190 62.5 182 74 183 90 C 184 104 188 116 196 126 C 199 130 203 133 206 134 C 206 128 205 120 204.5 112 C 204.5 104 207 98 213 95 C 219 89 230 84 241 88 Z"/>
-          {/* brillo en la coronilla y mechones claros que van hacia el rodete */}
-          <g fill="none" stroke="#A9BCA1" strokeLinecap="round">
-            <path d="M201 68 C 210.5 64.8 221.5 65.2 231.5 70.6" strokeWidth="3.2" opacity="0.6"/>
-            <path d="M237 84 C 225 77 209 74 192 76" strokeWidth="1.5" opacity="0.4"/>
-            <path d="M222 90 C 212 86 200 84.5 189 86" strokeWidth="1.4" opacity="0.32"/>
-            <path d="M197 120 C 191 110 188 98 189 88" strokeWidth="1.4" opacity="0.32"/>
-            <path d="M163 61 C 170 56 179 58 182 66" strokeWidth="1.6" opacity="0.45"/>
-            <path d="M158 74 C 162 82 171 86 178 83" strokeWidth="1.6" opacity="0.4"/>
-          </g>
-          {/* la gomita violeta, abrazando la base del rodete */}
-          <path fill="#7A6193" d="M182 59.5 C 188 63 191 72 189.5 81 C 189 84 187.5 86.5 185.5 88 C 184 86.5 183.6 84.5 184 82.5 C 185.6 75 184.6 67.5 180.6 62 C 180.6 60.8 181.2 60 182 59.5 Z"/>
-          <g fill="none" stroke="#39463A" strokeWidth="0.9" strokeLinecap="round" opacity="0.3">
-            <path d="M184.4 65 L 187.2 64.2"/>
-            <path d="M186.2 71.2 L 189.4 70.8"/>
-            <path d="M186.4 77.4 L 189.6 77.8"/>
-          </g>
-          {/* un pelito suelto en la nuca */}
-          <path d="M200 128 C 198 133 198.4 137 200.6 141" fill="none" stroke="#39463A" strokeWidth="1.4" strokeLinecap="round"/>
-
-          {/* oreja con borde suave y el aro colgando del lóbulo */}
-          <Oreja />
         </g>
 
         {/* pie de adelante: lo vemos de costado, del lado del arco */}
@@ -238,45 +205,49 @@ export function Guerrier() {
           </g>
         </g>
 
-        {/* musculosa salvia con puntitos */}
-        <path fill="#A9BCA1" d="M251 122.9 C 255 121.6 259 120 263 118.7 C 266 130 273 138.5 282 138.5 C 291 138.5 298 130 301 118.7 C 305 120 309 121.6 313 122.9 C 314 134 316 146 319 157.5 C 324 166 323.5 180 318 191 C 313.5 200 311 210 313 221 C 314.6 228 318 233.6 320.5 237.5 C 299 241.5 265 241.5 243.5 237.5 C 246 233.6 249.4 228 251 221 C 253 210 250.5 200 246 191 C 240.5 180 240 166 245 157.5 C 248 146 250 134 251 122.9 Z"/>
-        <g clipPath="url(#cg-recorte-top)">
-          <path fill="url(#cg-puntos)" opacity="0.6" d="M240 110 L 330 110 L 330 250 L 240 250 Z"/>
-          {/* volumen: costado de atrás, debajo del pecho, la axila y el ruedo */}
-          <g fill="#39463A" opacity="0.11">
-            <path d="M245 157.5 C 240 166 240.5 180 246 191 C 250.5 200 253 210 251 221 L 243.5 240 L 258 240 C 260 222 261.5 206 257.5 192 C 253 180 252 166 255.5 153 Z"/>
-            <path d="M246 177 C 252 186 263 190 275 187 C 267 192.5 254 191.5 247 185 Z"/>
-            <path d="M319 157.5 C 323.5 166 323.6 177 319.4 187 L 313.6 181 C 315.6 171 315.6 163 319 157.5 Z"/>
-            <path d="M243 235.5 C 264 238.6 300 238.6 321 235 L 321 243 L 243 243 Z"/>
-          </g>
-          <path fill="#39463A" opacity="0.07" d="M289 187 C 300 190 311 186 317 178 C 315 186 305 192.5 290 190 Z"/>
-          {/* luz suave sobre el pecho, del lado de adelante */}
-          <ellipse cx="302" cy="164" rx="12" ry="8.5" transform="rotate(-24 302 164)" fill="#F5EFE9" opacity="0.09"/>
-          {/* ribete del escote */}
-          <path d="M263.5 120 C 266.5 131 273.5 136.5 282 136.5 C 290.5 136.5 297.5 131 300.5 120" fill="none" stroke="#F5EFE9" strokeWidth="1.6" strokeLinecap="round" opacity="0.5"/>
-          {/* pliegues finos en la cintura */}
-          <g fill="none" stroke="#39463A" strokeWidth="1.6" strokeLinecap="round" opacity="0.13">
-            <path d="M254 210 C 258 212.5 263 213 268 212"/>
-            <path d="M310 206 C 306 209 301 210.5 296 210.5"/>
+        <g className="ilus-torso">
+          {/* musculosa salvia con puntitos */}
+          <path fill="#A9BCA1" d="M251 122.9 C 255 121.6 259 120 263 118.7 C 266 130 273 138.5 282 138.5 C 291 138.5 298 130 301 118.7 C 305 120 309 121.6 313 122.9 C 314 134 316 146 319 157.5 C 324 166 323.5 180 318 191 C 313.5 200 311 210 313 221 C 314.6 228 318 233.6 320.5 237.5 C 299 241.5 265 241.5 243.5 237.5 C 246 233.6 249.4 228 251 221 C 253 210 250.5 200 246 191 C 240.5 180 240 166 245 157.5 C 248 146 250 134 251 122.9 Z"/>
+          <g clipPath="url(#cg-recorte-top)">
+            <path fill="url(#cg-puntos)" opacity="0.6" d="M240 110 L 330 110 L 330 250 L 240 250 Z"/>
+            {/* volumen: costado de atrás, debajo del pecho, la axila y el ruedo */}
+            <g fill="#39463A" opacity="0.11">
+              <path d="M245 157.5 C 240 166 240.5 180 246 191 C 250.5 200 253 210 251 221 L 243.5 240 L 258 240 C 260 222 261.5 206 257.5 192 C 253 180 252 166 255.5 153 Z"/>
+              <path d="M246 177 C 252 186 263 190 275 187 C 267 192.5 254 191.5 247 185 Z"/>
+              <path d="M319 157.5 C 323.5 166 323.6 177 319.4 187 L 313.6 181 C 315.6 171 315.6 163 319 157.5 Z"/>
+              <path d="M243 235.5 C 264 238.6 300 238.6 321 235 L 321 243 L 243 243 Z"/>
+            </g>
+            <path fill="#39463A" opacity="0.07" d="M289 187 C 300 190 311 186 317 178 C 315 186 305 192.5 290 190 Z"/>
+            {/* luz suave sobre el pecho, del lado de adelante */}
+            <ellipse cx="302" cy="164" rx="12" ry="8.5" transform="rotate(-24 302 164)" fill="#F5EFE9" opacity="0.09"/>
+            {/* ribete del escote */}
+            <path d="M263.5 120 C 266.5 131 273.5 136.5 282 136.5 C 290.5 136.5 297.5 131 300.5 120" fill="none" stroke="#F5EFE9" strokeWidth="1.6" strokeLinecap="round" opacity="0.5"/>
+            {/* pliegues finos en la cintura */}
+            <g fill="none" stroke="#39463A" strokeWidth="1.6" strokeLinecap="round" opacity="0.13">
+              <path d="M254 210 C 258 212.5 263 213 268 212"/>
+              <path d="M310 206 C 306 209 301 210.5 296 210.5"/>
+            </g>
           </g>
         </g>
 
-        {/* brazo de adelante, estirado hacia la mano que mira; nace del hombro, debajo del bretel */}
-        <path fill="#E6D8C7" d="M313 122.9 C 321 122 332 123.5 342 127 C 354 130 376 130.5 398 131 C 412 130.5 430 131 446 132.2 L 460 133 L 460 144 C 446 145 428 147.5 413 147.2 C 406 147 401 146.5 398 146.3 C 382 147.5 364 150 350 152 C 338 154 326 156 319 157.5 C 316 146 314 134 313 122.9 Z"/>
-        <g clipPath="url(#cg-recorte-brazo)">
-          <path fill="#39463A" opacity="0.1" d="M317 153 C 330 149.5 346 147.6 362 146.6 C 380 145.4 396 143.4 412 144.4 C 428 145.2 446 142.6 462 141.4 L 462 152 L 317 168 Z"/>
-          <path fill="#F5EFE9" opacity="0.3" d="M316 124 C 326 123 336 124.6 345 128.4 C 335 127.6 324 127 316 127.8 Z"/>
+        <g className="ilus-brazo" data-hombro="312 128" data-alza="-1">
+          {/* brazo de adelante, estirado hacia la mano que mira; nace del hombro, debajo del bretel */}
+          <path fill="#E6D8C7" d="M313 122.9 C 321 122 332 123.5 342 127 C 354 130 376 130.5 398 131 C 412 130.5 430 131 446 132.2 L 460 133 L 460 144 C 446 145 428 147.5 413 147.2 C 406 147 401 146.5 398 146.3 C 382 147.5 364 150 350 152 C 338 154 326 156 319 157.5 C 316 146 314 134 313 122.9 Z"/>
+          <g clipPath="url(#cg-recorte-brazo)">
+            <path fill="#39463A" opacity="0.1" d="M317 153 C 330 149.5 346 147.6 362 146.6 C 380 145.4 396 143.4 412 144.4 C 428 145.2 446 142.6 462 141.4 L 462 152 L 317 168 Z"/>
+            <path fill="#F5EFE9" opacity="0.3" d="M316 124 C 326 123 336 124.6 345 128.4 C 335 127.6 324 127 316 127.8 Z"/>
+          </g>
+          {/* mano de adelante, palma hacia abajo, el pulgar adelante */}
+          <path fill="#E6D8C7" d="M457 132.8 C 464 131.6 472 131.2 479 131.8 C 486 132.4 493 133.8 498.5 136 C 502 137.4 503.2 139.8 501 141 C 499.5 141.7 498 141.6 496.6 141.4 C 497.4 142.6 496.6 143.6 494.6 143.6 C 490 143.6 486 143.2 483.4 143.2 C 484.6 144.4 484.4 146 482.4 146.8 C 479 147.8 472 147.6 466 146.8 C 462 146.2 459 145.4 457 144.4 Z"/>
+          <g fill="none" stroke="#39463A" strokeLinecap="round" opacity="0.3" strokeWidth="0.9">
+            <path d="M463.5 144.2 C 469 145 475.5 144.8 483.2 143.4"/>
+            <path d="M482 138.8 C 488 139.4 493 140.2 496.6 141.3"/>
+            <path d="M483 136 C 489 136.4 494.6 137.4 499 139"/>
+            <path d="M395 138.6 C 397 140 399.6 140 401.6 138.8" opacity="0.8"/>
+          </g>
+          {/* pulsera */}
+          <path d="M452 132.6 C 450.4 136.2 450.4 140.4 452 144.4" fill="none" stroke="#7A6193" strokeWidth="2.2" strokeLinecap="round"/>
         </g>
-        {/* mano de adelante, palma hacia abajo, el pulgar adelante */}
-        <path fill="#E6D8C7" d="M457 132.8 C 464 131.6 472 131.2 479 131.8 C 486 132.4 493 133.8 498.5 136 C 502 137.4 503.2 139.8 501 141 C 499.5 141.7 498 141.6 496.6 141.4 C 497.4 142.6 496.6 143.6 494.6 143.6 C 490 143.6 486 143.2 483.4 143.2 C 484.6 144.4 484.4 146 482.4 146.8 C 479 147.8 472 147.6 466 146.8 C 462 146.2 459 145.4 457 144.4 Z"/>
-        <g fill="none" stroke="#39463A" strokeLinecap="round" opacity="0.3" strokeWidth="0.9">
-          <path d="M463.5 144.2 C 469 145 475.5 144.8 483.2 143.4"/>
-          <path d="M482 138.8 C 488 139.4 493 140.2 496.6 141.3"/>
-          <path d="M483 136 C 489 136.4 494.6 137.4 499 139"/>
-          <path d="M395 138.6 C 397 140 399.6 140 401.6 138.8" opacity="0.8"/>
-        </g>
-        {/* pulsera */}
-        <path d="M452 132.6 C 450.4 136.2 450.4 140.4 452 144.4" fill="none" stroke="#7A6193" strokeWidth="2.2" strokeLinecap="round"/>
 
         {/* dedos de los pies y tobillos */}
         <g fill="none" stroke="#39463A" strokeLinecap="round" opacity="0.3" strokeWidth="0.9">

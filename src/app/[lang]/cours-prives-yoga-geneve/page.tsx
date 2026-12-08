@@ -60,7 +60,7 @@ const fr = {
   // lo práctico: casi todo por confirmar con Sofía
   datos: [
     { dato: "Styles", valor: "Vinyasa, yoga flow et yoga dynamique" },
-    { dato: "Où", valor: <>À Genève. Le lieu est <AConfirmer /></> },
+    { dato: "Où", valor: <>Le lieu est <AConfirmer /></> },
     { dato: "Durée", valor: <AConfirmer /> },
     { dato: "Tarif", valor: <AConfirmer /> },
     { dato: "Paiement", valor: <AConfirmer /> },
@@ -114,7 +114,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     ],
     datos: [
       { dato: "Styles", valor: "Vinyasa, yoga flow and dynamic yoga" },
-      { dato: "Where", valor: <>In Geneva. The location is <AConfirmer /></> },
+      { dato: "Where", valor: <>The location is <AConfirmer /></> },
       { dato: "Length", valor: <AConfirmer /> },
       { dato: "Price", valor: <AConfirmer /> },
       { dato: "Payment", valor: <AConfirmer /> },
@@ -165,7 +165,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     ],
     datos: [
       { dato: "Estilos", valor: "Vinyasa, yoga flow y yoga dinámico" },
-      { dato: "Dónde", valor: <>En Ginebra. El lugar está <AConfirmer /></> },
+      { dato: "Dónde", valor: <>El lugar está <AConfirmer /></> },
       { dato: "Duración", valor: <AConfirmer /> },
       { dato: "Precio", valor: <AConfirmer /> },
       { dato: "Pago", valor: <AConfirmer /> },

@@ -1,13 +1,20 @@
+import { Figure } from "../cours/Figure";
+import type { PoseId } from "../cours/poses";
 import { Line } from "./WashingLine";
 
-export type Bring = { id: "breath" | "back" | "strength" | "calm" | "you" | "floor"; titulo: string; texto: string };
+/** `pose`: the mark is a figure in that pose instead of the drawing of its id (the classes page), growing from her
+ *  feet as the stop arrives */
+export type Bring = { id: "breath" | "back" | "strength" | "calm" | "you" | "floor"; pose?: PoseId; titulo: string; texto: string };
 export type TextosWhatItBrings = { titulo: string; items: Bring[] };
 
 /** the small drawing over each line, by hand: the breath's two waves, the back's curve, a tree for strength, a
  *  moon for calm, a heart for the moment of one's own, a hammock for the pelvic floor */
-function BringMark({ id, bare = false }: { id: Bring["id"]; bare?: boolean }) {
+function BringMark({ id, pose, bare = false }: { id: Bring["id"]; pose?: PoseId; bare?: boolean }) {
   return (
     <span className={bare ? "flex" : "flex h-16 w-16 items-center justify-center rounded-full bg-salvia-clara ring-[0.4rem] ring-pagina"} aria-hidden="true">
+      {pose ? (
+        <Figure pose={pose} grow className="h-14 w-14" />
+      ) : (
       <svg viewBox="0 0 32 32" className={`text-violeta ${bare ? "h-9 w-9" : "h-8 w-8"}`} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
         {id === "breath" && (
           <>
@@ -37,6 +44,7 @@ function BringMark({ id, bare = false }: { id: Bring["id"]; bare?: boolean }) {
           </>
         )}
       </svg>
+      )}
     </span>
   );
 }
@@ -57,6 +65,27 @@ function Bud({ at }: { at: string }) {
   );
 }
 
+/** the classes page's bough: a branch of the park's tree, which stands off the page at the left, running across the
+ *  five marks with a leaf between each two and ending in a cluster of leaves. Drawn from the tree when the stop
+ *  arrives (`story-draw`); its leaves open along it */
+function Bough() {
+  return (
+    <>
+      <path className="story-draw" d="M-30 28 C 40 42 110 60 200 60 Q 300 70 400 60 T 600 60 T 800 60 T 1000 60 C 1060 60 1112 70 1150 92" fill="none" stroke="#B59C80" strokeWidth="6" strokeLinecap="round" />
+      {[300, 500, 700, 900].map((x, i) => (
+        <g key={x} transform={`translate(${x} ${i % 2 ? 67 : 53}) scale(1.15 ${i % 2 ? -1.15 : 1.15})`}>
+          <path className="story-grow" d={LEAF} fill={i % 2 ? "#8CA688" : "#A9BCA1"} />
+        </g>
+      ))}
+      <g className="story-grow" transform="translate(1150 92)">
+        <path d={LEAF} fill="#A9BCA1" transform="rotate(-20) scale(1.2)" />
+        <path d={LEAF} fill="#8CA688" transform="rotate(40) scale(1.1 -1.1)" />
+        <path d={LEAF} fill="#C5D2BF" transform="rotate(-70) scale(0.9)" />
+      </g>
+    </>
+  );
+}
+
 // the upright stem of a phone, in px of a 16 px root: a room for the bud, one row of ROW per line, a room for the
 // hill. The rows are that tall in the page too (`h-[7.5rem]`, `pt-[5rem]`, `pb-[4rem]`), so each mark sits on it
 const TOP = 80;
@@ -67,7 +96,7 @@ const FOOT = 64;
  *  ends in a bud. On a computer it runs across, from the hill at the left to the bud at the right, and is drawn
  *  from its start when the stop arrives (`story-draw`); on a phone five do not fit across, so it stands upright
  *  and grows from its foot (`story-grow`). Decoration */
-function Stem({ rows }: { rows: number }) {
+function Stem({ rows, across = "stem" }: { rows: number; across?: "stem" | "branch" }) {
   const height = TOP + rows * ROW + FOOT;
   const foot = height - 14;
   // one bend per row, to one side and then the other (each `T` mirrors the bend before it), up to the bud
@@ -86,16 +115,22 @@ function Stem({ rows }: { rows: number }) {
       </svg>
       {/* across: the marks stand at 200, 400… of its 1200, the middles of the five columns between its two rooms */}
       <svg viewBox="0 0 1200 120" data-grow-along className="story-plants entra pointer-events-none absolute inset-x-0 top-[10.25rem] w-full -translate-y-1/2 overflow-visible max-lg:hidden" aria-hidden="true">
-        <path d="M-24 122 C 6 68 112 68 142 122 Z" className="fill-salvia-clara" />
-        <path className="story-draw" d="M58 100 C 92 72 140 58 200 60 Q 300 46 400 60 T 600 60 T 800 60 T 1000 60 C 1050 54 1112 62 1142 42" fill="none" stroke="#8CA688" strokeWidth="3.5" strokeLinecap="round" />
-        {[300, 500, 700, 900].map((x, i) => (
-          <g key={x} transform={`translate(${x} ${i % 2 ? 66 : 54}) scale(1 ${i % 2 ? -1 : 1})`}>
-            <path className="story-grow" d={LEAF} fill={i % 2 ? "#8CA688" : "#A9BCA1"} />
-          </g>
-        ))}
-        <g className="story-grow">
-          <Bud at="translate(1142 42) rotate(52)" />
-        </g>
+        {across === "stem" ? (
+          <>
+            <path d="M-24 122 C 6 68 112 68 142 122 Z" className="fill-salvia-clara" />
+            <path className="story-draw" d="M58 100 C 92 72 140 58 200 60 Q 300 46 400 60 T 600 60 T 800 60 T 1000 60 C 1050 54 1112 62 1142 42" fill="none" stroke="#8CA688" strokeWidth="3.5" strokeLinecap="round" />
+            {[300, 500, 700, 900].map((x, i) => (
+              <g key={x} transform={`translate(${x} ${i % 2 ? 66 : 54}) scale(1 ${i % 2 ? -1 : 1})`}>
+                <path className="story-grow" d={LEAF} fill={i % 2 ? "#8CA688" : "#A9BCA1"} />
+              </g>
+            ))}
+            <g className="story-grow">
+              <Bud at="translate(1142 42) rotate(52)" />
+            </g>
+          </>
+        ) : (
+          <Bough />
+        )}
       </svg>
     </>
   );
@@ -134,26 +169,27 @@ const PEG = "absolute -top-3 h-6 w-[0.4rem] rounded-[0.15rem] bg-[#CBB8A2]";
  * of text boxes (stayveluwe.com, hibobbie.com): docs/research/2026-12-03-prenatal-postnatal-experience.md.
  * `stem`, the prenatal page: one plant from a hill to a bud, the five marks on it, the lines over and under it
  * in turn. `line`, the postnatal page: its washing line, tied to two plants in flower, the five marks on small
- * cloths pegged to it, the lines under them. On a phone five do not fit across: the stem stands upright with the
+ * cloths pegged to it, the lines under them. `branch`, the classes page: a bough of the park's tree running across,
+ * the five marks along it, the lines over and under it as on the stem. On a phone five do not fit across: the stem stands upright with the
  * lines at its right, and the cloths hang in twos. The lines are ours and provisional until Sofia reads them:
  * they stay with what a mother feels and does and with what she has said of her exercises, and none needs a
  * source (her rule). It is the whole of the page's information: the small section that closed it (`Avant de
  * venir`, `Périnée et diastase`) was taken out, to be settled with Sofia (owner, 2026-12-04). A stop of
  * `StoryArrival`
  */
-export function WhatItBrings({ id, t, kind }: { id: string; t: TextosWhatItBrings; kind: "stem" | "line" }) {
+export function WhatItBrings({ id, t, kind }: { id: string; t: TextosWhatItBrings; kind: "stem" | "line" | "branch" }) {
   return (
     <section id={id} data-stop className="scroll-mt-24 py-[clamp(4.5rem,10vw,8rem)]">
       <div className="mx-auto flex w-full max-w-[78rem] flex-col items-center px-6">
         <h2 className="titre text-center text-[clamp(2.3rem,4.8vw,3.8rem)] text-balance">{t.titulo}</h2>
-        {kind === "stem" ? (
+        {kind !== "line" ? (
           <div className="relative mt-8 w-full max-w-[22rem] lg:mt-6 lg:max-w-none">
-            <Stem rows={t.items.length} />
+            <Stem rows={t.items.length} across={kind} />
             <ul className="relative pt-[5rem] pb-[4rem] lg:grid lg:grid-cols-5 lg:px-[8.333%] lg:py-0">
               {t.items.map((item, i) => (
                 <li key={item.id} className="story-then entra grid h-[7.5rem] grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-4 lg:h-auto lg:grid-cols-1 lg:grid-rows-[8rem_4.5rem_8rem] lg:justify-items-center lg:gap-x-0 lg:text-center">
                   <span className="flex justify-center lg:row-start-2">
-                    <BringMark id={item.id} />
+                    <BringMark id={item.id} pose={item.pose} />
                   </span>
                   <div className={i % 2 ? "lg:row-start-1 lg:self-end lg:pb-3" : "lg:row-start-3 lg:self-start lg:pt-3"}>
                     <h3 className="titre text-[clamp(1.4rem,1.9vw,1.75rem)] text-balance">{item.titulo}</h3>
@@ -177,7 +213,7 @@ export function WhatItBrings({ id, t, kind }: { id: string; t: TextosWhatItBring
                   <span className={`relative flex h-[5.5rem] w-[5.5rem] items-center justify-center rounded-[1.1rem] bg-salvia-clara ${TILT[i % TILT.length]}`}>
                     <span className={`${PEG} left-4`} aria-hidden="true" />
                     <span className={`${PEG} right-4`} aria-hidden="true" />
-                    <BringMark id={item.id} bare />
+                    <BringMark id={item.id} pose={item.pose} bare />
                   </span>
                   <h3 className="titre mt-4 text-[clamp(1.4rem,1.9vw,1.75rem)] text-balance">{item.titulo}</h3>
                   <p className="mt-1.5 max-w-[13rem] text-[1rem] leading-snug text-balance opacity-80 lg:max-w-none lg:px-1 lg:text-[clamp(0.9rem,1.2vw,1rem)]">{item.texto}</p>

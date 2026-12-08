@@ -3,6 +3,7 @@ import { idiomaActual } from "@/lib/idioma-actual";
 import { rutaEn } from "@/lib/idiomas";
 import { CLASES, PAGINAS } from "@/lib/navegacion";
 import { PUERTAS } from "../hero/puertas";
+import { PILL } from "./pill";
 import { Trait } from "./Trait";
 import { WhereToStartScene } from "./WhereToStartScene";
 
@@ -19,18 +20,12 @@ type Situacion = { frase: string; detalle: string };
 // thing taken three ways, so that row links to the three (their names and routes are the hero's doors)
 const DESTINOS = ["/yoga-prenatal-geneve", "/yoga-post-partum-geneve", "/cours-de-yoga-geneve"] as const;
 
-// the site's outlined pill (the 404's, «Sur cette page»), 3rem tall here: it is what the visitor taps to go on.
-// The arrow says it leads somewhere, and steps forward under the pointer
-const PILL =
-  "group/pill inline-flex min-h-12 items-center gap-2 rounded-full border border-verde/25 px-5 text-[1.02rem] font-bold whitespace-nowrap transition-colors duration-300 hover:bg-salvia-clara";
-
 /**
- * The Home's scene after the programme: what Sofia offers, sorted by who is reading. The hero shows six doors of
+ * The Home's scene after the cover: what Sofia offers, sorted by who is reading. The hero shows six doors of
  * the same weight; here they fall into three situations, and group, private and park show as three ways to take
- * the same class. Text only: the photos are the hero's. It is large and airy, a little taller than a screen. On
- * a computer it waits under the programme's panel while the panel leaves from over it, and then goes on with the
- * page (`.ou-stage`, globals.css). How its title and rows come in is WhereToStartScene's. The links are the
- * site's outlined pills, tall enough for a thumb; a row that leads to one page is that link from edge to edge
+ * the same class. Text only: the photos are the hero's. It is large and airy, a little taller than a screen, and
+ * goes with the page. How its title and rows come in is WhereToStartScene's. The links are the site's outlined
+ * pills, tall enough for a thumb; a row that leads to one page is that link from edge to edge
  */
 export async function WhereToStart({ t }: { t: TextosWhereToStart }) {
   const idioma = await idiomaActual();
