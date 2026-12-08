@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { telonAbierto } from "@/lib/entrada";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { escucharSouffle } from "@/lib/souffle";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -13,13 +13,17 @@ type Props = {
   className?: string;
   /** dónde se apoya el torso al respirar, si la ilustración lo tiene separado (la embarazada) */
   torso?: string;
+  /** when the entrance plays: once the curtain opens (a page's header) or when the drawing comes on screen (a
+      drawing further down a page, as the home's courses), where the first would have played unseen */
+  entrance?: "curtain" | "scroll";
 };
 
 /**
  * Las ilustraciones de las páginas, armadas igual que la del inicio: el fondo aparece, las ramas crecen,
- * las flores se dibujan y ella llega (si hay esterilla, primero se desenrolla). Después respira con la web
+ * las flores se dibujan y ella llega (si hay esterilla, primero se desenrolla). Después respira con la web: el pecho
+ * se ensancha (`torso`), la cabeza sube y, si los tiene sueltos (la guerrera), los brazos suben apenas desde el hombro
  */
-export function IlustracionQueRespira({ children, viewBox, etiqueta, className, torso }: Props) {
+export function IlustracionQueRespira({ children, viewBox, etiqueta, className, torso, entrance = "curtain" }: Props) {
   const raiz = useRef<HTMLDivElement>(null);
   const quieto = useReducedMotion();
 
@@ -56,11 +60,11 @@ export function IlustracionQueRespira({ children, viewBox, etiqueta, className, 
       // mientras el telón está cerrado queda todo en su punto de partida
       entrada.progress(0.001).pause();
       let vivo = true;
-      telonAbierto().then(
-        contextSafe!(() => {
-          if (vivo) entrada.play(0);
-        }),
-      );
+      const play = contextSafe!(() => {
+        if (vivo) entrada.play(0);
+      });
+      const trigger = entrance === "scroll" ? ScrollTrigger.create({ trigger: raiz.current, start: "top 85%", once: true, onEnter: play }) : null;
+      if (!trigger) telonAbierto().then(play);
 
       const escalaSalvia = gsap.quickSetter(salvia, "scale");
       const escalaCeleste = gsap.quickSetter(celeste, "scale");
@@ -69,6 +73,10 @@ export function IlustracionQueRespira({ children, viewBox, etiqueta, className, 
       const altoPecho = pecho && torso ? gsap.quickSetter(pecho, "scaleY") : null;
       const subeCabeza = cabeza ? gsap.quickSetter(cabeza, "y", "px") : null;
       const anchoSombra = sombra ? gsap.quickSetter(sombra, "scaleX") : null;
+      // the arms that breathe (the warrior's): each turns from its shoulder, the way that lifts it
+      const brazos = gsap.utils.toArray<SVGGElement>(".ilus-brazo", raiz.current);
+      brazos.forEach((brazo) => gsap.set(brazo, { svgOrigin: brazo.dataset.hombro }));
+      const alzar = brazos.map((brazo) => ({ girar: gsap.quickSetter(brazo, "rotation", "deg"), lado: Number(brazo.dataset.alza) || 1 }));
 
       const dejar = escucharSouffle((v) => {
         escalaSalvia(0.96 + v * 0.07);
@@ -78,13 +86,15 @@ export function IlustracionQueRespira({ children, viewBox, etiqueta, className, 
         altoPecho?.(1 + v * 0.008);
         subeCabeza?.(-v * 1.6);
         anchoSombra?.(1 + v * 0.05);
+        alzar.forEach(({ girar, lado }) => girar(v * 2.4 * lado));
       }, raiz.current);
       return () => {
         vivo = false;
+        trigger?.kill();
         dejar();
       };
     },
-    { scope: raiz, dependencies: [quieto, torso], revertOnUpdate: true },
+    { scope: raiz, dependencies: [quieto, torso, entrance], revertOnUpdate: true },
   );
 
   return (

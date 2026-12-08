@@ -137,7 +137,7 @@ const fr = {
     // four boxes of one shape: a name, what is known in large, one small line. What she has not confirmed shows
     // the pill; «from which week» and the payment come back as boxes' lines when she gives them
     boxes: [
-      { mark: "where", title: "Où", value: "À Genève", detail: <>Le lieu est <AConfirmer /></> },
+      { mark: "where", title: "Où", value: <AConfirmer />, detail: "Le lieu du cours" },
       { mark: "when", title: "Quand", value: <AConfirmer />, detail: "Le jour, l’horaire et la durée" },
       { mark: "price", title: "Tarif", value: <AConfirmer />, detail: "Les cours ne sont pas remboursés par l’assurance complémentaire." },
       { mark: "who", title: "Avec qui", value: "Sofia Costa", detail: "Professeure de yoga, formée en yoga pré et postnatal. En français." },
@@ -256,7 +256,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       // four boxes of one shape: a name, what is known in large, one small line. What she has not confirmed shows
       // the pill; «from which week» and the payment come back as boxes' lines when she gives them
       boxes: [
-        { mark: "where", title: "Where", value: "In Geneva", detail: <>The venue is <AConfirmer /></> },
+        { mark: "where", title: "Where", value: <AConfirmer />, detail: "The class venue" },
         { mark: "when", title: "When", value: <AConfirmer />, detail: "The day, time and duration" },
         { mark: "price", title: "Price", value: <AConfirmer />, detail: "The classes are not reimbursed by supplementary health insurance." },
         { mark: "who", title: "With whom", value: "Sofia Costa", detail: "Yoga teacher, trained in pre- and postnatal yoga. In French." },
@@ -372,7 +372,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       // four boxes of one shape: a name, what is known in large, one small line. What she has not confirmed shows
       // the pill; «from which week» and the payment come back as boxes' lines when she gives them
       boxes: [
-        { mark: "where", title: "Dónde", value: "En Ginebra", detail: <>El lugar está <AConfirmer /></> },
+        { mark: "where", title: "Dónde", value: <AConfirmer />, detail: "El lugar de la clase" },
         { mark: "when", title: "Cuándo", value: <AConfirmer />, detail: "El día, el horario y la duración" },
         { mark: "price", title: "Tarifa", value: <AConfirmer />, detail: "Las clases no las reembolsa el seguro complementario." },
         { mark: "who", title: "Con quién", value: "Sofia Costa", detail: "Profesora de yoga, formada en yoga pre y posnatal. En francés." },

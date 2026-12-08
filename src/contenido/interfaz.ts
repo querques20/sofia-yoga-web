@@ -24,7 +24,7 @@ const fr = {
   },
   pie: {
     navegacion: "Navigation du pied de page",
-    descripcion: "Yoga prénatal, post-partum et cours de yoga dynamique à Genève, en groupe, en privé ou au parc.",
+    descripcion: "Yoga prénatal, post-partum et cours de yoga dynamique, en groupe, en privé ou au parc.",
     lema: "Ateliers et cours de yoga pour toutes et tous.",
     privados: "Cours privés",
     derechos: "© 2026 Sofia Yoga, Genève",
@@ -65,7 +65,7 @@ const en: Interfaz = {
   },
   pie: {
     navegacion: "Footer navigation",
-    descripcion: "Prenatal yoga, postnatal yoga and dynamic yoga classes in Geneva, in a group, one-to-one or in the park.",
+    descripcion: "Prenatal yoga, postnatal yoga and dynamic yoga classes, in a group, one-to-one or in the park.",
     lema: "Yoga workshops and classes for everyone.",
     privados: "Private classes",
     derechos: "© 2026 Sofia Yoga, Geneva",
@@ -102,7 +102,7 @@ const es: Interfaz = {
   },
   pie: {
     navegacion: "Navegación del pie de página",
-    descripcion: "Yoga prenatal, posparto y clases de yoga dinámico en Ginebra, en grupo, en privado o en el parque.",
+    descripcion: "Yoga prenatal, posparto y clases de yoga dinámico, en grupo, en privado o en el parque.",
     lema: "Talleres y clases de yoga para todo el mundo.",
     privados: "Clases privadas",
     derechos: "© 2026 Sofia Yoga, Ginebra",

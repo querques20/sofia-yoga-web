@@ -1029,27 +1029,8 @@ html:not(.js) .entrada {
   }
 }
 
-/* On a computer the cover stays where it is for one screen of scroll while the programme's panel rises over it
-   as a dome (programme/arrival.ts): the stage is two screens tall, the cover sticks to its top and the panel
-   starts one screen up. The photos leave at their own speeds meanwhile (the cover's parallax) and the cover
-   fades, as the panel at rest is a card with the page around it. Without motion the page is a plain column */
-@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
-  .js .hero-stage {
-    height: 200svh;
-  }
-
-  .js .hero-stage > [data-hero] {
-    position: sticky;
-    top: 0;
-  }
-
-  .js .hero-stage + section {
-    margin-top: -100svh;
-  }
-}
-
 /* On a computer the look at a class fills one screen and stays where it is while the closing band rises over
-   it as a dome, as the cover does for the programme (programme/arrival.ts). It stops first: the band starts
+   it as a dome (programme/arrival.ts). It stops first: the band starts
    half a screen further down the page, so the scroll holds on the look at a class before the band shows. On a
    screen too short for it, it waits with its foot at the foot of the screen: Closing measures that and gives it
    as --cover-top. Without motion, and on a phone, the page is a plain column */
@@ -1064,8 +1045,8 @@ html:not(.js) .entrada {
   }
 }
 
-/* The prenatal page holds on its look at a class, then the trimesters' card rises over it as a dome, as the
-   programme does over the home's cover (owner, 2026-12-04; programme/arrival.ts): on a computer the frame stays
+/* The prenatal page holds on its look at a class, then the trimesters' card rises over it as a dome (owner,
+   2026-12-04; programme/arrival.ts): on a computer the frame stays
    where it is for half a screen of scroll with nothing else moving, then for the screen the card takes to come
    up, fading as it comes (ThreeSteps finds it as its cover). The room for both is a box after the frame and not
    padding: a sticky box only moves inside its parent's content. The card's section starts one screen up */
@@ -1083,29 +1064,6 @@ html:not(.js) .entrada {
 
   .js .preview-hold + section {
     margin-top: -100svh;
-  }
-}
-
-/* On a computer «Par où commencer ?» waits under the programme's panel: its stage starts one screen up, and it
-   stays put for the screen of scroll the panel takes to leave from over it as a dome (programme/departure.ts)
-   and for half a screen more, which is the room the stage adds at its foot. Its rows come in as the last of the
-   dome goes (WhereToStartScene), and the half screen is for them: the scene is not seen arriving and scrolling
-   at once. It is taller than the screen: after that it goes on with the page. With reduced motion it is a plain
-   column */
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  .js .ou-stage {
-    margin-top: -100svh;
-  }
-
-  .js .ou-stage::after {
-    display: block;
-    height: 150svh;
-    content: "";
-  }
-
-  .js .ou-stage > [data-stage] {
-    position: sticky;
-    top: 0;
   }
 }
 
