@@ -314,7 +314,9 @@ export default async function Accueil() {
   return (
     <main>
       <DatosEstructurados datos={[persona(idioma), negocio(idioma)]} />
-      <Hero t={t.hero} />
+      <div className="hero-stage">
+        <Hero t={t.hero} />
+      </div>
       <Courses t={t.pratiques} />
       <WhereToStart t={t.ou} />
       <Invitation t={t.invitation} />
