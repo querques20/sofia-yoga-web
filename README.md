@@ -14,8 +14,8 @@ French is the base language and has no URL prefix. English and Spanish live unde
 | Route | Content |
 | --- | --- |
 | `/` | Home: the flower intro that opens into six photos (one door to each page), her three practices, where to start, Sofia's invitation, a look at a class, the testimonials and class photos, how to write to her and the word strip |
-| `/yoga-prenatal-geneve` | Prenatal yoga: the breathing pregnant figure, before you come, signs to stop, trimester by trimester |
-| `/yoga-post-partum-geneve` | Postnatal yoga: when to return, what insurance covers in Switzerland, pelvic floor and diastasis |
+| `/yoga-prenatal-geneve` | Prenatal yoga: the garden opening with the pregnant woman, who it is for, a look at a class, trimester by trimester, what the practice brings, the practical facts at the house at dusk and the questions |
+| `/yoga-post-partum-geneve` | Postnatal yoga: the garden opening with the mother and her baby, who it is for and when to return, a look at a class, the three stages by intensity, what the practice brings, the practical facts at the house at dusk and the questions |
 | `/cours-de-yoga-geneve` | Classes: the garden opening with the warrior on her mat, three doors (group, park, private), what she teaches, a stop for the group class and one for the park, a look at a class, what the practice brings, the practical facts at the house, questions |
 | `/cours-prives-yoga-geneve` | Private classes: why a private class, and its practical info |
 | `/ateliers-evenements` | Workshops: the ticket for the next workshop |
