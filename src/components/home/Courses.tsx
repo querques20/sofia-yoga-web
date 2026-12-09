@@ -61,7 +61,8 @@ const PRACTICES: { clave: ClavePractica; ruta: string; viewBox: string; torso?: 
  * under it when it is for, the name, one sentence re-cut from its page, and the outlined pill. The whole card is
  * the link. No photos: the photos are the hero's. Group, private and park are not cards of their own: they stay on
  * «Par où commencer ?»'s classes row. On a phone the frame stands beside the name, and the sentence and the pill
- * go under both. Why this and not a pinned card or a running strip:
+ * go under both. On a computer the three cards are one height and each pill stands at the foot of its card, so the
+ * three line up whatever the length of the sentence above them. Why this and not a pinned card or a running strip:
  * docs/superpowers/specs/2026-12-08-home-courses-section-design.md
  */
 export async function Courses({ t }: { t: TextosCourses }) {
@@ -81,7 +82,7 @@ export async function Courses({ t }: { t: TextosCourses }) {
           {PRACTICES.map(({ clave, ruta, viewBox, torso, Drawing, flower }) => {
             const item = t.items[clave];
             return (
-              <li key={clave} data-rise className="group relative grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-5 gap-y-5 pt-6 lg:block">
+              <li key={clave} data-rise className="group relative grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-5 gap-y-5 pt-6 lg:flex lg:flex-col lg:gap-y-0">
                 <Trait />
                 {/* the frame clips the drawing to its corners; the flower stands on the frame, so it is outside it */}
                 <div className="relative">
@@ -92,13 +93,13 @@ export async function Courses({ t }: { t: TextosCourses }) {
                   </div>
                   <Bloom className={flower} />
                 </div>
-                <div className="self-center lg:mt-6">
+                <div className="self-center lg:mt-6 lg:self-stretch">
                   <p className="text-[1rem] leading-snug opacity-75">{item.para}</p>
                   <h3 className="titre mt-1 text-[clamp(1.9rem,6vw,2.4rem)] lg:text-[clamp(1.9rem,2.4vw,2.6rem)]">{item.nombre}</h3>
                 </div>
-                <div className="col-span-2 lg:col-span-1">
+                <div className="col-span-2 lg:flex lg:flex-1 lg:flex-col">
                   <p className="max-w-[26rem] text-[1.1rem] leading-relaxed">{item.texto}</p>
-                  <p className="mt-5">
+                  <p className="mt-5 lg:mt-auto lg:pt-5">
                     <Link className={`${PILL} after:absolute after:inset-0`} href={rutaEn(idioma, ruta)}>
                       {item.ver}
                       <span className="transition-transform duration-300 ease-souple group-hover/pill:translate-x-1" aria-hidden="true">
