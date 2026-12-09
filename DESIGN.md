@@ -43,6 +43,8 @@ The decisions a change made about how the site looks and where a piece goes, one
 
 ### Every page
 
+- 2026-12-09 — The questions at the foot of the class pages keep only what the page above them does not already answer: nine of twenty-five stay (prenatal 4, postnatal 3, classes 2), the same in the three languages. Out: the ones a section above answers (never done yoga, beginners, styles, private classes, when to return), the insurance one on each page (its price box says it once), and every one that cited the WHO, the HAS, the ACOG, the HUG or Santé publique France or stated a health fact (Sofia, 2026-12-01: no sources); the perineum answer keeps its yes and its why without the hospital's figures. From the content audit of the first four pages (Facundo, 2026-12-09). (held by owner)
+
 - 2026-12-08 — Geneva is said once at the top of each page, in its title, and once in the footer's © line (Facundo: «se nombra demasiado a Ginebra»: it was read up to six times on the classes page). The footer's description, the home's presentation under the invitation (the title over the cover says it), the companies line, the park's places, the practical «where» boxes (now «à confirmer» with what is to be confirmed) and the classes' written WhatsApp message no longer say it. What search engines read keeps it: every page's title and description, the structured data and the URLs. (held by owner)
 
 - 2026-11-25 — What moves on its own (the breath, the hero's floating photos, the word strip, the rows of cards and photos) rests while it is off screen (`lib/on-screen.ts`); the grain over the page is a plain overlay, not a blend. Both for slow computers: 30–43 fps became 48–56 on the Home with the CPU slowed 12×. (held by gate: none, measured by hand)
