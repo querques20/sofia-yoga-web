@@ -1029,6 +1029,26 @@ html:not(.js) .entrada {
   }
 }
 
+/* On a computer the cover stays where it is for one screen of scroll while the green card of her three practices
+   rises over it as a dome, as the trimesters' card does on the prenatal page (programme/arrival.ts; Facundo,
+   2026-12-09): the stage is two screens tall, the cover sticks to its top and the card starts one screen up. The
+   photos leave at their own speeds meanwhile (the cover's parallax) and the cover fades, as the card at rest has
+   the page around it. Without motion the page is a plain column */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .js .hero-stage {
+    height: 200svh;
+  }
+
+  .js .hero-stage > [data-hero] {
+    position: sticky;
+    top: 0;
+  }
+
+  .js .hero-stage + section {
+    margin-top: -100svh;
+  }
+}
+
 /* On a computer the look at a class fills one screen and stays where it is while the closing band rises over
    it as a dome (programme/arrival.ts). It stops first: the band starts
    half a screen further down the page, so the scroll holds on the look at a class before the band shows. On a
