@@ -97,7 +97,7 @@ export function Doors({ t, idioma, entreprise }: { t: TextosDoors; idioma: Idiom
                     <OnTheMat id={door.id} />
                   </div>
                   <h3 className="titre mt-5 text-[clamp(1.9rem,3.2vw,2.6rem)]">{door.titulo}</h3>
-                  <p className="mt-2 max-w-[19rem] text-[1.05rem] leading-relaxed opacity-80">{door.texto}</p>
+                  <p className="mt-2 max-w-[19rem] text-[1.05rem] leading-relaxed opacity-85">{door.texto}</p>
                   <span className="mt-6 inline-flex items-center gap-2 text-[1.02rem] font-bold">
                     {door.ver}
                     <span className="transition-transform duration-300 ease-souple group-hover:translate-x-1" aria-hidden="true">

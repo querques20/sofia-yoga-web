@@ -409,7 +409,7 @@ export function GardenScene({ children, babyClothes = false, wide = false }: Pro
       <div
         className={`garden-figure pointer-events-auto absolute z-10 cursor-pointer touch-manipulation select-none ${
           wide
-            ? "-right-[10%] bottom-[7svh] aspect-[560/420] h-[30svh] lg:right-[3%] lg:bottom-[10svh] lg:h-[48svh]"
+            ? "-right-[10%] bottom-[7svh] aspect-[560/420] h-[30svh] lg:right-[2%] lg:bottom-[10svh] lg:h-[44svh]"
             : "-right-[10%] bottom-[4svh] aspect-[400/520] h-[42svh] lg:right-[1%] lg:bottom-[6svh] lg:h-[66svh]"
         }`}
       >

@@ -201,7 +201,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     ],
     // the class stop says what the home says of its class preview; the video is Sofia's to send
     cours: {
-      titulo: "Preview a class",
+      titulo: "A look at a class",
       foto: "A group sitting in a circle in a bright room",
       boton: "Book my first class",
     },
@@ -317,7 +317,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     ],
     // the class stop says what the home says of its class preview; the video is Sofia's to send
     cours: {
-      titulo: "Mira una clase",
+      titulo: "Un vistazo a una clase",
       foto: "Un grupo sentado en círculo en una sala luminosa",
       boton: "Reservar mi primera clase",
     },
@@ -439,7 +439,7 @@ export default async function YogaPrenatal() {
               <li key={reason.id} className="story-then entra flex flex-col items-center rounded-t-[50%_4.5rem] rounded-b-[1.75rem] bg-salvia-clara px-7 pt-14 pb-10 lg:pt-[4.5rem] lg:pb-14">
                 <ReasonMark id={reason.id} />
                 <p className="mt-5 max-w-[19rem] text-[1.25rem] leading-snug font-medium">{reason.texto}</p>
-                <p className="mt-2 max-w-[19rem] text-[1rem] leading-relaxed opacity-75">{reason.detalle}</p>
+                <p className="mt-2 max-w-[19rem] text-[1rem] leading-relaxed opacity-85">{reason.detalle}</p>
               </li>
             ))}
           </ul>

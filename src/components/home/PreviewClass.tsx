@@ -20,8 +20,8 @@ export type TextosPreviewClass = {
  * on the left and the button on the right, in line with the frame's edges (the line under the title went on
  * 2026-12-04, the owner's word), and a small drawing on two corners of the frame. Sofia has
  * not given a video yet, so the frame holds a placeholder photo (README § photos), large enough for a wide
- * screen. The play mark is a drawing, not a button: there is nothing to play, and nothing on the frame says so
- * (the owner's word, 2026-11-24). When her video arrives it takes the frame, with a still of it as its poster.
+ * screen. It shows no play mark until there is a video: a play that played nothing read as a broken button
+ * (Facundo, 2026-12-09, after the audit). When her video arrives it takes the frame, with a still as its poster.
  * On a computer the whole of it fits one screen (the frame takes the room the text leaves), and it is the
  * cover the closing band rises over: it stops there for a moment, then the band comes up (Closing, globals.css).
  * The prenatal page shows it too, under «Is it for me?», with its own question written and her flowers where
@@ -66,11 +66,6 @@ export async function PreviewClass({ t, id = "apercu", mensaje = "cours", detail
           <div className="relative aspect-[4/5] max-h-[82svh] w-full overflow-hidden rounded-[2rem] bg-arena sm:aspect-video lg:aspect-auto lg:max-h-none lg:min-h-[18rem] lg:flex-1 lg:rounded-[2.75rem]">
             <Image src="/inicio/apercu-cours-yoga-geneve.jpg" alt={t.foto} fill sizes="(min-width: 40rem) 100vw, 190vw" className="object-cover" />
             <span className="absolute inset-0 bg-verde/25" aria-hidden="true" />
-            <span className="absolute top-1/2 left-1/2 grid h-[clamp(4.5rem,9vw,7rem)] w-[clamp(4.5rem,9vw,7rem)] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-pagina/90" aria-hidden="true">
-              <svg viewBox="0 0 24 24" className="ml-[6%] h-[38%] w-[38%] fill-verde">
-                <path d="M6 3.5v17L20.5 12z" />
-              </svg>
-            </span>
           </div>
           {detail === "leaves" && (
             <>

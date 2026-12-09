@@ -94,7 +94,7 @@ export async function Courses({ t }: { t: TextosCourses }) {
                   <Bloom className={flower} />
                 </div>
                 <div className="self-center lg:mt-6 lg:self-stretch">
-                  <p className="text-[1rem] leading-snug opacity-75">{item.para}</p>
+                  <p className="text-[1rem] leading-snug opacity-85">{item.para}</p>
                   <h3 className="titre mt-1 text-[clamp(1.9rem,6vw,2.4rem)] lg:text-[clamp(1.9rem,2.4vw,2.6rem)]">{item.nombre}</h3>
                 </div>
                 <div className="col-span-2 lg:flex lg:flex-1 lg:flex-col">

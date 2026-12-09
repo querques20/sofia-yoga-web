@@ -188,7 +188,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       ateliers: { texto: "There are events and workshops too. None is announced for now.", enlace: "See the events" },
     },
     apercu: {
-      titulo: "Preview a class",
+      titulo: "A look at a class",
       foto: "A group sitting in a circle in a bright room",
       boton: "Book my first class",
     },
@@ -279,7 +279,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       ateliers: { texto: "También hay eventos y talleres. Por ahora no hay ninguno anunciado.", enlace: "Ver los eventos" },
     },
     apercu: {
-      titulo: "Mira una clase",
+      titulo: "Un vistazo a una clase",
       foto: "Un grupo sentado en círculo en una sala luminosa",
       boton: "Reservar mi primera clase",
     },
