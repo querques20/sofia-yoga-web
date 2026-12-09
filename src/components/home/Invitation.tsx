@@ -106,7 +106,7 @@ export function Invitation({ t }: { t: TextosInvitation }) {
             <div data-resto className="lg:col-span-6 lg:col-start-6">
               <p className="max-w-[36rem] text-[1.12rem] leading-relaxed">{t.ensenanza}</p>
               <p className="mt-6">
-                <Link className="enlace font-bold" href={rutaEn(idioma, "/a-propos")}>
+                <Link className="enlace -my-2.5 inline-block py-2.5 font-bold" href={rutaEn(idioma, "/a-propos")}>
                   {t.historia}
                 </Link>
               </p>

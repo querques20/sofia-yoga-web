@@ -174,7 +174,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     // the look at a class, as on the prenatal page (owner, 2026-12-04: it goes in though the class has not started).
     // The button writes to her and does not say «book»: there is no postnatal class to book before 2027
     cours: {
-      titulo: "Preview a class",
+      titulo: "A look at a class",
       foto: "A group sitting in a circle in a bright room",
       boton: "Message me on WhatsApp",
     },
@@ -262,7 +262,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     // the look at a class, as on the prenatal page (owner, 2026-12-04: it goes in though the class has not started).
     // The button writes to her and does not say «book»: there is no postnatal class to book before 2027
     cours: {
-      titulo: "Mira una clase",
+      titulo: "Un vistazo a una clase",
       foto: "Un grupo sentado en círculo en una sala luminosa",
       boton: "Escribir por WhatsApp",
     },

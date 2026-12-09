@@ -30,7 +30,7 @@ function Inside({ item, ordered, arrow }: { item: Item; ordered: boolean; arrow:
     <>
       {item.mark}
       <p className={ordered ? "titre mt-5 max-w-[19rem] text-[1.7rem]" : "mt-5 max-w-[19rem] text-[1.25rem] leading-snug font-medium"}>{item.lead}</p>
-      <p className="mt-2 max-w-[19rem] text-[1rem] leading-relaxed opacity-75">{item.detail}</p>
+      <p className="mt-2 max-w-[19rem] text-[1rem] leading-relaxed opacity-85">{item.detail}</p>
       {/* the way to the next step, drawn across the gap between two boxes */}
       {arrow && (
         <svg viewBox="0 0 48 24" className="absolute top-1/2 -right-9 z-10 h-6 w-12 -translate-y-1/2 text-violeta max-lg:hidden" aria-hidden="true">

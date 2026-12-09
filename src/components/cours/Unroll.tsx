@@ -30,7 +30,7 @@ export function Unroll({ children, className = "" }: { children: ReactNode; clas
         const roll = rolls[i];
         if (roll) unroll.to(roll, { top: "100%", duration: 1.1 }, at).to(roll, { opacity: 0, duration: 0.3 }, at + 0.9);
       });
-      const trigger = ScrollTrigger.create({ trigger: box, start: "top 72%", once: true, onEnter: () => unroll.play() });
+      const trigger = ScrollTrigger.create({ trigger: box, start: "top 90%", once: true, onEnter: () => unroll.play() });
       return () => {
         trigger.kill();
         unroll.kill();

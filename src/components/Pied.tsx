@@ -159,7 +159,7 @@ export function Pied() {
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {SECUNDARIAS.map((enlace) => (
               <li key={enlace.href}>
-                <Link className="enlace" href={rutaEn(idioma, enlace.href)}>
+                <Link className="enlace inline-block py-2.5 lg:py-0" href={rutaEn(idioma, enlace.href)}>
                   {t.pie[enlace.clave]}
                 </Link>
               </li>

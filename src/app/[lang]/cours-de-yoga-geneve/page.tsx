@@ -340,7 +340,7 @@ const TEXTOS: Record<Idioma, typeof fr> = {
       boxes: [
         { mark: "where", title: "Dónde", value: <AConfirmer />, detail: "Los lugares de las clases" },
         { mark: "when", title: "Cuándo", value: <AConfirmer />, detail: "Los días, los horarios y la duración" },
-        { mark: "price", title: "Precio", value: <AConfirmer />, detail: "El seguro complementario no reembolsa las clases." },
+        { mark: "price", title: "Tarifa", value: <AConfirmer />, detail: "El seguro complementario no reembolsa las clases." },
         { mark: "who", title: "Con quién", value: "Sofia Costa", detail: "Profesora de yoga formada en la India y en Suiza. En francés." },
       ],
     },
@@ -371,9 +371,9 @@ function Format({ id, t, drawing, action, plants = false }: { id: string; t: Tex
       <ul className="relative mt-10 grid w-full gap-4 sm:grid-cols-3 lg:mt-12 lg:gap-5">
         {t.facts.map((fact) => (
           <li key={fact.title} className="story-then entra flex flex-col items-center rounded-[1.75rem] bg-arena px-6 py-8 lg:py-10">
-            <h3 className="text-[0.85rem] font-bold tracking-[0.08em] uppercase opacity-70">{fact.title}</h3>
+            <h3 className="text-[0.85rem] font-bold tracking-[0.08em] uppercase opacity-85">{fact.title}</h3>
             <p className="titre mt-3 flex min-h-[2.4rem] items-center text-[clamp(1.6rem,2.2vw,2rem)] normal-case">{fact.value}</p>
-            <p className="mt-2 max-w-[15rem] text-[1rem] leading-snug opacity-80">{fact.detail}</p>
+            <p className="mt-2 max-w-[15rem] text-[1rem] leading-snug opacity-85">{fact.detail}</p>
           </li>
         ))}
       </ul>

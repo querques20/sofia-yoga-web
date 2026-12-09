@@ -59,7 +59,8 @@ const CHANGES: [number, number] = [1, 2.3];
 
 /**
  * A dark card that tells three steps as the page scrolls: it holds the screen (it is pinned), its list of
- * steps fills line by line, and the frame changes its title letter by letter, its texts and its picture. It is
+ * steps fills line by line, and the frame changes its title letter by letter, its texts and its picture. The
+ * scroll picks the step and each change plays through on its own, so the card never rests between two steps. It is
  * the scene of «Ton corps, trimestre par trimestre» on the prenatal page (TrimesterScene), which brings the
  * texts and the picture, and of «Une intensité progressive» on the postnatal page (IntensityScene), whose
  * frame holds a picture and no texts. The card arrives as a dome that swells (programme/arrival.ts); if a
@@ -120,25 +121,9 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, compact = fals
         if (stacks.length) gsap.set([...of(1), ...of(2)], { autoAlpha: 0, y: 8 });
         if (closing.length) gsap.set(closing, { opacity: 0, y: 8 });
 
-        const timeline = gsap
-          .timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: wide ? panel : q(".fijo")[0],
-              start: () => `top ${restTop()}px`,
-              end: () => "+=" + window.innerHeight * 2.8,
-              pin: true,
-              // measured before every scene below it, whatever the order they were set up in (this one is set
-              // up again when the window crosses from phone to computer): they all count on the room it takes
-              refreshPriority: 1,
-              scrub: 0.7,
-              invalidateOnRefresh: true,
-              // pinning a little early hides the late pin of a touch scroll, but it moves what it pins to its
-              // place in one frame: the card would jump the last stretch of its way up. Only the phone's scene
-              anticipatePin: wide ? 0 : 1,
-            },
-          })
-          .to(lines[0], { scaleX: 1, duration: 1 }, 0);
+        // told by time, not by the scroll: the scroll only says which step is on (the trigger set up below), and
+        // the change to it plays through on its own
+        const timeline = gsap.timeline({ paused: true, defaults: { ease: "none" } }).to(lines[0], { scaleX: 1, duration: 1 }, 0);
         // from each step to the next: the letters and the small line change, then the texts, a little later
         CHANGES.forEach((at, from) => {
           const to = from + 1;
@@ -157,6 +142,39 @@ export function ThreeSteps({ id, title, intro, stepsLabel, steps, compact = fals
         timeline.to({}, { duration: 0.35 });
 
         const leavePicture = animatePicture({ timeline, q, changes: CHANGES, frame });
+
+        // The card holds the screen for 2.8 screens and the scroll picks the step: once it crosses a change (a
+        // little past where the change starts), the card plays it through to the next step and rests there whole.
+        // Scrubbed, a reader who stopped halfway found two titles over each other and the next step lit before
+        // its texts came (the audit, 2026-12-09). Each step rests where it is fully told: the first and the second
+        // just before the next change, the third at the end, with what holds for the three
+        const rests = [CHANGES[0], CHANGES[1], timeline.duration()];
+        const takesOver = CHANGES.map((at) => (at + 0.3) / timeline.duration());
+        let shown = -1;
+        let playing: gsap.core.Tween | null = null;
+        const show = (step: number) => {
+          if (step === shown) return;
+          shown = step;
+          const to = step < 0 ? 0 : rests[step];
+          playing?.kill();
+          // about three quarters of a second for a step, half a second for the first line, never more than 1.1
+          const duration = gsap.utils.clamp(0.45, 1.1, Math.abs(to - timeline.time()) * 0.55);
+          playing = timeline.tweenTo(to, { duration, ease: "power1.inOut" });
+        };
+        ScrollTrigger.create({
+          trigger: wide ? panel : q(".fijo")[0],
+          start: () => `top ${restTop()}px`,
+          end: () => "+=" + window.innerHeight * 2.8,
+          pin: true,
+          // measured before every scene below it, whatever the order they were set up in (this one is set up
+          // again when the window crosses from phone to computer): they all count on the room it takes
+          refreshPriority: 1,
+          // pinning a little early hides the late pin of a touch scroll, but it moves what it pins to its place
+          // in one frame: the card would jump the last stretch of its way up. Only the phone's scene
+          anticipatePin: wide ? 0 : 1,
+          onUpdate: ({ progress }) => show(progress <= 0 ? -1 : progress < takesOver[0] ? 0 : progress < takesOver[1] ? 1 : 2),
+          onLeaveBack: () => show(-1),
+        });
 
         // the card takes the screen as a dome that swells (programme/arrival.ts), over the cover if one comes
         // right before this section: the class pages' look at a class

@@ -186,7 +186,7 @@ export function MenuMovil() {
                             if (puerta.ancla) cutToSectionIfHere(aqui, puerta.ancla)(e);
                             else backToTopIfCurrent(aqui)(e);
                           }}
-                          className="block py-1 aria-[current=page]:text-salvia"
+                          className="flex min-h-11 items-center aria-[current=page]:text-salvia"
                         >
                           {clase.texto[idioma]}
                         </Link>

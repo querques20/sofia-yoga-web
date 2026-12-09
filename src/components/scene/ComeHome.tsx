@@ -129,7 +129,7 @@ export function ComeHome({ id, title, lead, boxes, button, href }: Props) {
             {boxes.map((box) => (
               <li key={box.mark} className="story-then entra flex flex-col items-center rounded-[1.75rem] bg-pagina px-6 py-9 lg:py-11">
                 <FactMark id={box.mark} />
-                <h3 className="mt-5 text-[0.85rem] font-bold tracking-[0.08em] uppercase opacity-70">{box.title}</h3>
+                <h3 className="mt-5 text-[0.85rem] font-bold tracking-[0.08em] uppercase opacity-85">{box.title}</h3>
                 <p className="titre mt-3 flex min-h-[2.4rem] items-center text-[clamp(1.7rem,2.3vw,2.1rem)] normal-case">{box.value}</p>
                 <p className="mt-3 max-w-[15rem] text-[1rem] leading-snug opacity-80">{box.detail}</p>
               </li>

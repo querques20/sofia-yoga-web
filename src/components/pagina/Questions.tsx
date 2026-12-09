@@ -74,7 +74,7 @@ export function Questions({ preguntas, garden = false }: Props) {
           className={`grid transition-[grid-template-rows] duration-500 ease-souple motion-reduce:transition-none ${abierto ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
         >
           <div className="overflow-hidden">
-            <div className={garden ? "mx-auto max-w-[36rem] px-6 pb-7 text-[1.08rem] leading-relaxed text-balance" : "max-w-[40rem] pb-6 text-[1.1rem] leading-relaxed"}>
+            <div className={garden ? "mx-auto max-w-[36rem] px-6 pb-7 text-left text-[1.08rem] leading-relaxed text-balance lg:text-center" : "max-w-[40rem] pb-6 text-[1.1rem] leading-relaxed"}>
               {p.respuesta}
             </div>
           </div>
