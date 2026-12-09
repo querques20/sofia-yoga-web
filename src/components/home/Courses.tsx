@@ -17,7 +17,6 @@ export type ClavePractica = "prenatal" | "postPartum" | "dynamique";
 export type TextosCourses = {
   /** the title in two parts: the second is written by hand */
   titulo: [string, string];
-  intro: string;
   /** how the list of practices is named for a screen reader */
   aria: string;
   /** each practice: when it is for (a small line), its name, one sentence, the link's words and what its drawing
@@ -81,7 +80,6 @@ export async function Courses({ t }: { t: TextosCourses }) {
           <h2 className="titre text-[clamp(2.6rem,6.4vw,5rem)]">
             {t.titulo[0]} <span className="mano inline-block text-[1.1em] text-salvia">{t.titulo[1]}</span>
           </h2>
-          <p className="mt-5 max-w-[34rem] text-[1.15rem] leading-relaxed text-pagina/85">{t.intro}</p>
         </div>
         <ul className="mt-10 grid gap-y-10 lg:mt-14 lg:grid-cols-3 lg:gap-x-6" aria-label={t.aria}>
           {PRACTICES.map(({ clave, ruta, viewBox, torso, Drawing, flower }) => {

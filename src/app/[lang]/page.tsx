@@ -55,7 +55,6 @@ const fr = {
   // sentence re-cuts its page's own opening lines. Sofia's words replace them when they come
   pratiques: {
     titulo: ["Un yoga pour chaque", "moment"],
-    intro: "Pendant la grossesse, après la naissance et tous les jours\u00a0: trois pratiques, à ton rythme.",
     aria: "Les trois pratiques",
     items: {
       prenatal: {
@@ -152,7 +151,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     },
     pratiques: {
       titulo: ["A yoga for every", "moment"],
-      intro: "During pregnancy, after the birth and every day: three practices, at your own pace.",
       aria: "The three practices",
       items: {
         prenatal: {
@@ -243,7 +241,6 @@ const TEXTOS: Record<Idioma, typeof fr> = {
     },
     pratiques: {
       titulo: ["Un yoga para cada", "momento"],
-      intro: "Durante el embarazo, después del parto y todos los días: tres prácticas, a tu ritmo.",
       aria: "Las tres prácticas",
       items: {
         prenatal: {
